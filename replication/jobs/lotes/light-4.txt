@@ -1,0 +1,13 @@
+# Lista de datasets para --datasets-file (uno por línea; # = comentario).
+# Lote 4 de 4 de las series ligeras (S1, S3, S4, S5–S8): los 40 datasets repartidos por instancias en serpentina.
+# Instancias del lote: 169.918
+connect-4
+otto
+gesture-phase
+usps
+philippine
+optdigits
+dna
+madeline
+steel-plates-fault
+semeion

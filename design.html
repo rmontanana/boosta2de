@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design — BoostA2DE</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="design">
+    <main class="container" id="main-content">
+        <div class="page-header">
+            <h1 data-i18n="des.header"></h1>
+            <p data-i18n="des.subtitle"></p>
+        </div>
+
+        <div class="with-toc">
+            <nav class="toc" id="des-toc"></nav>
+
+            <div class="prose">
+
+                <!-- ============================ METHOD ============================ -->
+                <h2 id="method" data-i18n="des.toc.method"></h2>
+                <div class="l-en">
+                    <p><strong>AODE</strong> averages <em>n</em> one-dependence estimators (SPODE), one for each attribute acting as
+                        superparent of all the others. <strong>A2DE</strong> does the same with <em>pairs</em> of superparents: C(n,2) = n(n−1)/2
+                        sub-models (SP2DE), each with a table whose size grows with the cube of the number of values of the attributes.
+                        It is more accurate than AODE on many problems, but with a few hundred attributes it needs hundreds of gigabytes,
+                        and beyond that it cannot be run.</p>
+                    <p><strong>BoostA2DE</strong> builds an ensemble of SP2DE one sub-model at a time, as <strong>BoostAODE</strong> does
+                        with SPODE. In each round:</p>
+                    <ol>
+                        <li>Every unused pair of attributes (i, j) is scored with the current instance weights w, using weighted mutual information:
+                            <div class="formula">score<sub>β</sub>(i, j) = I<sub>w</sub>(X<sub>i</sub>; C) + I<sub>w</sub>(X<sub>j</sub>; C) + β · [ I<sub>w</sub>(X<sub>i</sub>; X<sub>j</sub> | C) − I<sub>w</sub>(X<sub>i</sub>; X<sub>j</sub>) ]</div>
+                            With β = 1, the default, the score is the joint relevance I(X<sub>i</sub>, X<sub>j</sub>; C); with β = 0, the sum of the
+                            marginal relevances; with a large β, the synergy of the pair. Ties are broken by the indices, so the ranking is deterministic.</li>
+                        <li>The SP2DE of the best pair is fitted on the weighted training data and its weighted error ε<sub>t</sub> is measured.
+                            If ε<sub>t</sub> &gt; 0.5 the process ends. Otherwise the sub-model gets the vote α<sub>t</sub> = ½ ln((1 − ε<sub>t</sub>)/ε<sub>t</sub>)
+                            and the instance weights are updated as in AdaBoost: up for the misclassified instances, down for the rest.</li>
+                        <li>The ensemble predicts with the average of the posteriors of its sub-models weighted by α<sub>t</sub>.</li>
+                    </ol>
+                    <p><strong>Stopping rule.</strong> The training fold is split 80/20 (stratified, fixed seed); the 20 % is an internal validation set.
+                        After each package of sub-models the accuracy of the ensemble on it is measured. If it does not improve by at least 10<sup>−4</sup>,
+                        a tolerance counter grows and the next package doubles in size (1, 2, 4, 8 sub-models); when the counter exceeds 3 the
+                        training stops and the sub-models added since the last improvement are removed. One consequence: the boosted models fit
+                        their tables on 80 % of the training fold, while AODE and A2DE use all of it.</p>
+                    <p>The four classifiers are run with their <strong>default hyperparameters</strong>, with no tuning:
+                        <code>beta=1</code>, <code>order=desc</code>, <code>convergence=true</code>, <code>maxTolerance=3</code>,
+                        <code>weightless=false</code>, <code>predict_voting=false</code>, no memory budget. The implementations are the
+                        flat-table ones of the BayesNet library (<code>XA1DE</code>, <code>XA2DE</code>, <code>XBAODE</code>, <code>XBA2DE</code>).</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>AODE</strong> promedia <em>n</em> estimadores de una dependencia (SPODE), uno por cada atributo actuando como
+                        superpadre de todos los demás. <strong>A2DE</strong> hace lo mismo con <em>pares</em> de superpadres: C(n,2) = n(n−1)/2
+                        submodelos (SP2DE), cada uno con una tabla cuyo tamaño crece con el cubo del número de valores de los atributos.
+                        Acierta más que AODE en muchos problemas, pero con unos cientos de atributos necesita cientos de gigabytes,
+                        y más allá no se puede ejecutar.</p>
+                    <p><strong>BoostA2DE</strong> construye un ensemble de SP2DE de submodelo en submodelo, como hace <strong>BoostAODE</strong>
+                        con los SPODE. En cada ronda:</p>
+                    <ol>
+                        <li>Se puntúa cada par de atributos (i, j) no usado con los pesos actuales de las instancias w, usando información mutua ponderada:
+                            <div class="formula">score<sub>β</sub>(i, j) = I<sub>w</sub>(X<sub>i</sub>; C) + I<sub>w</sub>(X<sub>j</sub>; C) + β · [ I<sub>w</sub>(X<sub>i</sub>; X<sub>j</sub> | C) − I<sub>w</sub>(X<sub>i</sub>; X<sub>j</sub>) ]</div>
+                            Con β = 1, el valor por defecto, la puntuación es la relevancia conjunta I(X<sub>i</sub>, X<sub>j</sub>; C); con β = 0, la suma de
+                            las relevancias marginales; con β grande, la sinergia del par. Los empates se rompen por los índices, así que la ordenación es determinista.</li>
+                        <li>Se ajusta el SP2DE del mejor par sobre los datos de entrenamiento ponderados y se mide su error ponderado ε<sub>t</sub>.
+                            Si ε<sub>t</sub> &gt; 0,5 el proceso termina. Si no, el submodelo recibe el voto α<sub>t</sub> = ½ ln((1 − ε<sub>t</sub>)/ε<sub>t</sub>)
+                            y los pesos de las instancias se actualizan como en AdaBoost: suben los de las mal clasificadas y bajan los del resto.</li>
+                        <li>El ensemble predice con el promedio de las posteriores de sus submodelos ponderado por α<sub>t</sub>.</li>
+                    </ol>
+                    <p><strong>Regla de parada.</strong> El fold de entrenamiento se divide 80/20 (estratificado, semilla fija); el 20 % es una validación interna.
+                        Tras cada paquete de submodelos se mide en ella el acierto del ensemble. Si no mejora al menos 10<sup>−4</sup>,
+                        crece un contador de tolerancia y el siguiente paquete duplica su tamaño (1, 2, 4, 8 submodelos); cuando el contador pasa de 3,
+                        el entrenamiento se detiene y se eliminan los submodelos añadidos desde la última mejora. Una consecuencia: los modelos con
+                        boosting ajustan sus tablas con el 80 % del fold de entrenamiento, mientras que AODE y A2DE lo usan entero.</p>
+                    <p>Los cuatro clasificadores se ejecutan con sus <strong>hiperparámetros por defecto</strong>, sin ajuste:
+                        <code>beta=1</code>, <code>order=desc</code>, <code>convergence=true</code>, <code>maxTolerance=3</code>,
+                        <code>weightless=false</code>, <code>predict_voting=false</code>, sin presupuesto de memoria. Las implementaciones son las
+                        de tablas planas de la biblioteca BayesNet (<code>XA1DE</code>, <code>XA2DE</code>, <code>XBAODE</code>, <code>XBA2DE</code>).</p>
+                </div>
+
+                <!-- ============================ QUESTIONS ============================ -->
+                <h2 id="questions" data-i18n="des.toc.questions"></h2>
+                <div class="table-wrapper" id="des-rqs"></div>
+                <div class="l-en">
+                    <p>The confirmatory comparisons are those of BoostA2DE with the two models it descends from: A2DE (same order, no selection)
+                        and BoostAODE (same selection, lower order). The hypotheses, in the order of the study:</p>
+                    <ul>
+                        <li><strong>H1 (size).</strong> BoostA2DE uses a small fraction of the C(n,2) sub-models of A2DE, and the compression grows with n. It is quantified; no test is needed.</li>
+                        <li><strong>H2 (accuracy against A2DE).</strong> BoostA2DE is not inferior to A2DE: the median of the differences per dataset is not below −δ, with δ = 0.01. That it is also superior is a secondary hypothesis.</li>
+                        <li><strong>H3 (accuracy against BoostAODE).</strong> BoostA2DE is superior to BoostAODE. If it is not, the conclusion is that the extra size is not justified.</li>
+                        <li><strong>H4 (trade-off).</strong> BoostA2DE dominates A2DE in CLC<sub>α</sub> for every α &lt; 1.</li>
+                        <li><strong>H5 (pair criterion and weights).</strong> Joint relevance (β = 1) is not worse than β = 0, β = 5 or random order; without the boosting weights, accuracy falls below that of A2DE.</li>
+                    </ul>
+                </div>
+                <div class="l-es">
+                    <p>Las comparaciones confirmatorias son las de BoostA2DE con los dos modelos de los que desciende: A2DE (mismo orden, sin selección)
+                        y BoostAODE (misma selección, orden inferior). Las hipótesis, en el orden del estudio:</p>
+                    <ul>
+                        <li><strong>H1 (tamaño).</strong> BoostA2DE usa una fracción pequeña de los C(n,2) submodelos de A2DE, y la compresión crece con n. Se cuantifica; no requiere test.</li>
+                        <li><strong>H2 (acierto frente a A2DE).</strong> BoostA2DE no es inferior a A2DE: la mediana de las diferencias por dataset no es menor que −δ, con δ = 0,01. Que además sea superior es una hipótesis secundaria.</li>
+                        <li><strong>H3 (acierto frente a BoostAODE).</strong> BoostA2DE es superior a BoostAODE. Si no lo es, la conclusión es que el tamaño adicional no se justifica.</li>
+                        <li><strong>H4 (compromiso).</strong> BoostA2DE domina a A2DE en CLC<sub>α</sub> para todo α &lt; 1.</li>
+                        <li><strong>H5 (criterio de pares y pesos).</strong> La relevancia conjunta (β = 1) no es peor que β = 0, β = 5 ni el orden aleatorio; sin los pesos del boosting, el acierto cae por debajo del de A2DE.</li>
+                    </ul>
+                </div>
+
+                <!-- ============================ DATASETS ============================ -->
+                <h2 id="datasets" data-i18n="des.toc.datasets"></h2>
+                <div class="l-en">
+                    <p>Forty datasets from <a href="https://www.openml.org" target="_blank" rel="noopener">OpenML</a>, twenty per band of
+                        dimensionality, chosen with criteria fixed before running anything:</p>
+                    <ol>
+                        <li>at least 1,000 instances, no missing values, and at least 100 instances per class on average;</li>
+                        <li>majority class not above 0.90, so that accuracy is informative;</li>
+                        <li>original variables, with no dimensionality created by one-hot encoding;</li>
+                        <li>one view per data source;</li>
+                        <li>exclusion only by properties of the data, never by the observed accuracy of any classifier;</li>
+                        <li>no more than 150,000 instances, for cost;</li>
+                        <li>between 30 and 1,000 attributes, in two bands: <strong>A</strong> (30–99) and <strong>B</strong> (100–1,000).</li>
+                    </ol>
+                    <p>Dimensionality is the design variable because the compression and the advantage of boosting grow with the number of
+                        attributes; small datasets are left out on purpose. The files are published on Zenodo
+                        (<a href="https://doi.org/10.5281/zenodo.24691391" target="_blank" rel="noopener">doi:10.5281/zenodo.24691391</a>) with their SHA-256;
+                        ten of the forty cannot be redistributed and are rebuilt from OpenML by a script (see <a href="replicate.html#data">Replicate</a>).</p>
+                </div>
+                <div class="l-es">
+                    <p>Cuarenta datasets de <a href="https://www.openml.org" target="_blank" rel="noopener">OpenML</a>, veinte por banda de
+                        dimensionalidad, elegidos con criterios fijados antes de ejecutar nada:</p>
+                    <ol>
+                        <li>al menos 1.000 instancias, sin valores ausentes y al menos 100 instancias por clase de media;</li>
+                        <li>clase mayoritaria no superior a 0,90, para que el acierto sea informativo;</li>
+                        <li>variables originales, sin dimensionalidad creada por codificación one-hot;</li>
+                        <li>una sola vista por fuente de datos;</li>
+                        <li>exclusión solo por propiedades de los datos, nunca por el acierto observado de ningún clasificador;</li>
+                        <li>no más de 150.000 instancias, por coste;</li>
+                        <li>entre 30 y 1.000 atributos, en dos bandas: <strong>A</strong> (30–99) y <strong>B</strong> (100–1.000).</li>
+                    </ol>
+                    <p>La dimensionalidad es la variable de diseño porque la compresión y la ventaja del boosting crecen con el número de
+                        atributos; los datasets pequeños quedan fuera a propósito. Los ficheros están publicados en Zenodo
+                        (<a href="https://doi.org/10.5281/zenodo.24691391" target="_blank" rel="noopener">doi:10.5281/zenodo.24691391</a>) con su SHA-256;
+                        diez de los cuarenta no se pueden redistribuir y se reconstruyen desde OpenML con un script (véase <a href="replicate.html#data">Replicar</a>).</p>
+                </div>
+                <div class="controls-bar">
+                    <div class="radio-group">
+                        <input type="radio" name="band" id="band-all" value="all" checked><label for="band-all" data-i18n="common.all"></label>
+                        <input type="radio" name="band" id="band-A" value="A"><label for="band-A" data-i18n="common.bandA"></label>
+                        <input type="radio" name="band" id="band-B" value="B"><label for="band-B" data-i18n="common.bandB"></label>
+                    </div>
+                    <div class="flex-1"></div>
+                    <button class="btn btn-secondary btn-sm" id="des-export"><span data-i18n="common.exportCSV"></span></button>
+                </div>
+                <div class="table-wrapper" id="des-datasets"></div>
+                <p class="table-note" data-i18n-html="des.ds.note"></p>
+
+                <!-- ============================ PROTOCOL ============================ -->
+                <h2 id="protocol" data-i18n="des.toc.protocol"></h2>
+                <div class="l-en">
+                    <h3>Discretisation</h3>
+                    <p>The four classifiers need discrete attributes. Numeric attributes are discretised into equal-frequency intervals
+                        with a logarithmic variant of proportional discretisation (<code>pkilog</code>, library fimdlp):</p>
+                    <div class="formula">b = max(3, ⌊ln N<sub>tr</sub>⌋) intervals, N<sub>tr</sub> = instances of the training fold</div>
+                    <p>For the sizes of the study, b is between 6 and 11. The cut points are learned <strong>only on the training fold</strong> and
+                        applied to the test fold, in each of the 25 folds, so there is no leakage. The same discretisation is used for the four models.
+                        The reason for a coarse discretisation is memory: the tables of A2DE grow with the cube of the cardinality of the attributes,
+                        and with finer schemes A2DE does not fit in most of the datasets.</p>
+                    <h3>Validation</h3>
+                    <ul>
+                        <li><strong>Stratified 5-fold cross-validation repeated with 5 seeds</strong> (42, 123, 456, 789, 1024): 25 evaluations per
+                            (classifier, dataset). The partitions are identical for every classifier, which makes the comparison paired by fold.</li>
+                        <li>The result of a dataset is the <strong>mean of the 25 evaluations</strong>; it is the unit of every statistical analysis.
+                            Folds are not independent observations and are never used as such in a test.</li>
+                        <li>Smoothing of the probability tables: pseudo-count 1/N<sub>tr</sub> in the four models.</li>
+                        <li>No model sees the test fold before the evaluation; the internal 80/20 split of the boosted models is made inside the training fold.</li>
+                    </ul>
+                </div>
+                <div class="l-es">
+                    <h3>Discretización</h3>
+                    <p>Los cuatro clasificadores necesitan atributos discretos. Los numéricos se discretizan en intervalos de igual frecuencia
+                        con una variante logarítmica de la discretización proporcional (<code>pkilog</code>, biblioteca fimdlp):</p>
+                    <div class="formula">b = max(3, ⌊ln N<sub>tr</sub>⌋) intervalos, N<sub>tr</sub> = instancias del fold de entrenamiento</div>
+                    <p>Para los tamaños del estudio, b está entre 6 y 11. Los puntos de corte se aprenden <strong>solo en el fold de entrenamiento</strong> y
+                        se aplican al de test, en cada uno de los 25 folds, así que no hay fuga de información. La discretización es la misma para los cuatro modelos.
+                        La razón de una discretización gruesa es la memoria: las tablas de A2DE crecen con el cubo de la cardinalidad de los atributos,
+                        y con esquemas más finos A2DE no cabe en la mayoría de los datasets.</p>
+                    <h3>Validación</h3>
+                    <ul>
+                        <li><strong>Validación cruzada estratificada de 5 particiones repetida con 5 semillas</strong> (42, 123, 456, 789, 1024): 25 evaluaciones por
+                            par (clasificador, dataset). Las particiones son idénticas para todos los clasificadores, lo que hace la comparación pareada por fold.</li>
+                        <li>El resultado de un dataset es la <strong>media de las 25 evaluaciones</strong>; es la unidad de todos los análisis estadísticos.
+                            Los folds no son observaciones independientes y no se usan como tales en ningún test.</li>
+                        <li>Suavizado de las tablas de probabilidad: pseudocuenta 1/N<sub>tr</sub> en los cuatro modelos.</li>
+                        <li>Ningún modelo ve el fold de test antes de la evaluación; la partición interna 80/20 de los modelos con boosting se hace dentro del fold de entrenamiento.</li>
+                    </ul>
+                </div>
+
+                <!-- ============================ MEASURES ============================ -->
+                <h2 id="measures" data-i18n="des.toc.measures"></h2>
+                <div class="table-wrapper" id="des-measures"></div>
+
+                <!-- ============================ SERIES ============================ -->
+                <h2 id="series" data-i18n="des.toc.series"></h2>
+                <div class="table-wrapper" id="des-series"></div>
+                <div class="l-en">
+                    <p>In total, 7,950 trainings: 8 series × 40 datasets × 25 evaluations, minus the 50 of A2DE on <code>har</code> and
+                        <code>isolet</code>, where it would need about 3 TB and 10 TB of memory. That A2DE cannot be run there is a result of the study, not a missing value.</p>
+                </div>
+                <div class="l-es">
+                    <p>En total, 7.950 entrenamientos: 8 series × 40 datasets × 25 evaluaciones, menos los 50 de A2DE en <code>har</code> e
+                        <code>isolet</code>, donde necesitaría unos 3 TB y 10 TB de memoria. Que A2DE no se pueda ejecutar ahí es un resultado del estudio, no un dato ausente.</p>
+                </div>
+
+                <!-- ============================ ANALYSIS ============================ -->
+                <h2 id="analysis" data-i18n="des.toc.analysis"></h2>
+                <div class="l-en">
+                    <p>The research questions, the hypotheses and the statistical procedure were written down and <strong>frozen on 2026-10-31</strong>,
+                        before any definitive series was run. Any analysis that is not in the plan is presented as post hoc. The plan, with its
+                        three amendments appended at the end, is in the repository
+                        (<a href="replication/docs/P3_analisis_estadistico.md"><code>replication/docs/P3_analisis_estadistico.md</code></a>, in Spanish;
+                        SHA-256 <code class="mono">65ff8928…53988819a</code>).</p>
+                    <ul>
+                        <li><strong>Paired comparisons</strong> (BoostA2DE against A2DE, BoostAODE and AODE): two-sided Wilcoxon signed-rank test at 0.05,
+                            ties (|d| &lt; 10<sup>−4</sup>) excluded; Holm correction over the three comparisons; Hodges–Lehmann estimator with its 95 % confidence
+                            interval and rank-biserial correlation as effect sizes.</li>
+                        <li><strong>Non-inferiority</strong> (against A2DE only): one-sided Wilcoxon test on d + δ, with the margin δ = 0.01 fixed in advance.</li>
+                        <li><strong>Bayesian signed-rank test</strong> with a region of practical equivalence of ±0.01 and a reading rule with threshold 0.95.</li>
+                        <li><strong>Global comparison</strong>: Friedman test with the Iman–Davenport statistic over the 38 datasets where the four models run, and over the
+                            40 without A2DE; post hoc of Holm with BoostA2DE as control; a sensitivity analysis gives A2DE the worst rank where it is not executable.</li>
+                        <li><strong>Trade-off</strong>: CLC<sub>α</sub> of BoostA2DE against A2DE for α from 0.5 to 1.0, and the break-even α of each dataset.</li>
+                        <li><strong>Ablation</strong>: Friedman over the five configurations, in accuracy and in number of sub-models, with Holm post hoc against the default.</li>
+                        <li><strong>Bands</strong> (exploratory) and <strong>times</strong> (descriptive): no confirmatory tests.</li>
+                        <li><strong>Complementary measures</strong>: macro F1 and balanced accuracy are reported in an annex, with no tests.</li>
+                    </ul>
+                    <h3>Amendments</h3>
+                    <ul>
+                        <li><strong>Amendment 1 (2026-11-07).</strong> A defect of BayesNet read out of range the values of an attribute not seen in training.
+                            The 42 affected (dataset, series) pairs of the first execution were repeated with the corrected version. Superseded by amendment 2.</li>
+                        <li><strong>Amendment 2 (2026-11-29).</strong> Three more software defects were found after the first execution: the boosted ensembles kept the
+                            sub-model that AdaBoost rejects (which inflated T and, on two datasets, produced a constant predictor); the prediction opened
+                            threads according to the CPUs of the node and not those of the process, which inflated the times of the boosted models; and the
+                            confusion matrices were not saved. With the three corrected, <strong>the whole experiment was run again</strong>, and that second
+                            execution is the only one analysed. The plan did not change in anything that decides a conclusion. The amendment declares that it
+                            was written after accuracy results of the first execution had been seen, and why the decision does not depend on them: everything
+                            was repeated, with no choice of pairs or series, and the second execution replaces the first one entirely.</li>
+                        <li><strong>Amendment 3 (2026-11-29).</strong> The plan named three imbalanced datasets that are not in the final selection. They were replaced
+                            by an objective criterion that uses only the class distribution (imbalance ratio n<sub>max</sub>/n<sub>min</sub> ≥ 4, ten datasets), and
+                            «changing the reading» was defined: opposite sign to the accuracy difference and absolute value above 0.01. Written before any
+                            result of the second execution existed.</li>
+                    </ul>
+                </div>
+                <div class="l-es">
+                    <p>Las preguntas de investigación, las hipótesis y el procedimiento estadístico se escribieron y se <strong>congelaron el 2026-10-31</strong>,
+                        antes de ejecutar ninguna serie definitiva. Cualquier análisis que no esté en el plan se presenta como post hoc. El plan, con sus
+                        tres enmiendas añadidas al final, está en el repositorio
+                        (<a href="replication/docs/P3_analisis_estadistico.md"><code>replication/docs/P3_analisis_estadistico.md</code></a>;
+                        SHA-256 <code class="mono">65ff8928…53988819a</code>).</p>
+                    <ul>
+                        <li><strong>Comparaciones pareadas</strong> (BoostA2DE frente a A2DE, BoostAODE y AODE): test bilateral de Wilcoxon de rangos con signo al 0,05,
+                            empates (|d| &lt; 10<sup>−4</sup>) excluidos; corrección de Holm sobre las tres comparaciones; estimador de Hodges–Lehmann con su intervalo de
+                            confianza al 95 % y correlación rango-biserial como tamaños del efecto.</li>
+                        <li><strong>No inferioridad</strong> (solo frente a A2DE): Wilcoxon unilateral sobre d + δ, con el margen δ = 0,01 fijado de antemano.</li>
+                        <li><strong>Test bayesiano de rangos con signo</strong> con una región de equivalencia práctica de ±0,01 y una regla de lectura con umbral 0,95.</li>
+                        <li><strong>Comparación global</strong>: test de Friedman con el estadístico de Iman–Davenport sobre los 38 datasets donde corren los cuatro modelos, y sobre
+                            los 40 sin A2DE; post hoc de Holm con BoostA2DE como control; un análisis de sensibilidad da a A2DE el peor rango donde no es ejecutable.</li>
+                        <li><strong>Compromiso</strong>: CLC<sub>α</sub> de BoostA2DE frente a A2DE para α de 0,5 a 1,0, y el α de equilibrio de cada dataset.</li>
+                        <li><strong>Ablación</strong>: Friedman sobre las cinco configuraciones, en acierto y en número de submodelos, con post hoc de Holm frente a la de por defecto.</li>
+                        <li><strong>Bandas</strong> (exploratorio) y <strong>tiempos</strong> (descriptivo): sin tests confirmatorios.</li>
+                        <li><strong>Medidas complementarias</strong>: F1 macro y acierto balanceado se reportan en un anexo, sin tests.</li>
+                    </ul>
+                    <h3>Enmiendas</h3>
+                    <ul>
+                        <li><strong>Enmienda 1 (2026-11-07).</strong> Un defecto de BayesNet leía fuera de rango los valores de un atributo no vistos en entrenamiento.
+                            Los 42 pares (dataset, serie) afectados de la primera ejecución se repitieron con la versión corregida. La enmienda 2 la sustituye.</li>
+                        <li><strong>Enmienda 2 (2026-11-29).</strong> Tras la primera ejecución se encontraron otros tres defectos del software: los ensembles con boosting conservaban
+                            el submodelo que AdaBoost rechaza (lo que inflaba T y, en dos datasets, producía un predictor constante); la predicción abría hilos
+                            según las CPUs del nodo y no las del proceso, lo que inflaba los tiempos de los modelos con boosting; y no se guardaban las matrices
+                            de confusión. Con los tres corregidos, <strong>se volvió a ejecutar el experimento completo</strong>, y esa segunda ejecución es la única
+                            que se analiza. El plan no cambió en nada de lo que decide una conclusión. La enmienda declara que se escribió después de haber visto
+                            resultados de acierto de la primera ejecución, y por qué la decisión no depende de ellos: se repitió todo, sin elegir pares ni series,
+                            y la segunda ejecución sustituye entera a la primera.</li>
+                        <li><strong>Enmienda 3 (2026-11-29).</strong> El plan nombraba tres datasets desbalanceados que no están en la selección final. Se sustituyeron
+                            por un criterio objetivo que solo usa la distribución de la clase (razón de desbalance n<sub>max</sub>/n<sub>min</sub> ≥ 4, diez datasets), y se
+                            definió «cambiar la lectura»: signo contrario a la diferencia de acierto y valor absoluto por encima de 0,01. Se escribió antes de que
+                            existiera ningún resultado de la segunda ejecución.</li>
+                    </ul>
+                </div>
+
+                <!-- ============================ EXECUTION ============================ -->
+                <h2 id="execution" data-i18n="des.toc.execution"></h2>
+                <div class="l-en">
+                    <p>The whole experiment runs on <strong>one node</strong>, so that every model is measured on the same hardware: two AMD EPYC 9655
+                        (192 cores, 384 threads) and 377 GiB of RAM, used exclusively. The tasks (dataset × seed × fold) are distributed with MPI; each
+                        process runs one task with 8 logical CPUs.</p>
+                    <ul>
+                        <li>AODE, BoostAODE, BoostA2DE and its variants need less than 4 GB per task and run with 40 simultaneous processes, in batches of
+                            10 datasets <strong>in rotation</strong>: batch k of every model before batch k + 1, so that the four classifiers of a dataset are
+                            measured within a few hours of each other.</li>
+                        <li>A2DE runs in three groups by memory: 25 datasets under 6 GB with the light series; 5 datasets of 11–46 GB with four simultaneous
+                            tasks; and 8 datasets of 70–329 GB one task at a time.</li>
+                        <li>Every launch is recorded (job, node, series, batch, processes, hyperparameters and result file), and the title of each result
+                            file carries the same information.</li>
+                    </ul>
+                    <p>The second execution ran from 2026-11-29 15:45 UTC to 2026-12-03 11:11 UTC (3.8 days): 40 launches, all finished without error.
+                        Software: BayesNet 1.5.1 and Platform 1.1.8. Details in <a href="replicate.html">Replicate</a>.</p>
+                    <div class="note"><strong>About the first execution.</strong> The eight series were first run from 2026-11-03 to 2026-11-07 with
+                        BayesNet 1.4.1. Its results are not used: they are affected by the defects described in the amendments, and the second execution
+                        replaces it entirely. Its result files are kept in the repository of the experiment and enter no test.</div>
+                </div>
+                <div class="l-es">
+                    <p>Todo el experimento se ejecuta en <strong>un único nodo</strong>, para que todos los modelos se midan sobre el mismo hardware: dos AMD EPYC 9655
+                        (192 núcleos, 384 hilos) y 377 GiB de RAM, en exclusiva. Las tareas (dataset × semilla × fold) se reparten con MPI; cada
+                        proceso ejecuta una tarea con 8 CPUs lógicas.</p>
+                    <ul>
+                        <li>AODE, BoostAODE, BoostA2DE y sus variantes necesitan menos de 4 GB por tarea y corren con 40 procesos simultáneos, en lotes de
+                            10 datasets <strong>en rotación</strong>: el lote k de todos los modelos antes que el lote k + 1, de modo que los cuatro clasificadores
+                            de un dataset se miden con pocas horas de diferencia.</li>
+                        <li>A2DE se ejecuta en tres grupos por memoria: 25 datasets de menos de 6 GB junto a las series ligeras; 5 datasets de 11–46 GB con cuatro
+                            tareas simultáneas; y 8 datasets de 70–329 GB con una tarea cada vez.</li>
+                        <li>Cada lanzamiento queda registrado (trabajo, nodo, serie, lote, procesos, hiperparámetros y fichero de resultados), y el título de cada
+                            fichero de resultados lleva la misma información.</li>
+                    </ul>
+                    <p>La segunda ejecución corrió del 2026-11-29 a las 15:45 UTC al 2026-12-03 a las 11:11 UTC (3,8 días): 40 lanzamientos, todos terminados sin error.
+                        Software: BayesNet 1.5.1 y Platform 1.1.8. El detalle está en <a href="replicate.html">Replicar</a>.</p>
+                    <div class="note"><strong>Sobre la primera ejecución.</strong> Las ocho series se ejecutaron por primera vez del 2026-11-03 al 2026-11-07 con
+                        BayesNet 1.4.1. Sus resultados no se usan: están afectados por los defectos descritos en las enmiendas, y la segunda ejecución
+                        la sustituye entera. Sus ficheros de resultados se conservan en el repositorio del experimento y no entran en ningún test.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/design.js"></script>
+</body>
+</html>

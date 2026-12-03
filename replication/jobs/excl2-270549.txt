@@ -1,0 +1,138 @@
+=== Trabajo 270549 en n013, 2026-11-29 15:45:53: 8 CPUs lógicas, 8 hilos por proceso ===
+MemTotal:       395340492 kB
+MemAvailable:   363657296 kB
+Platform: 1.1.8; repositorio e2219db docs: enmienda 2 de la P3 (segunda ejecución completa de S1-S8); mpirun (Open MPI) 4.1.6
+Lanzamientos ya hechos (se saltan): 
+
+2026-11-29 15:45:58 [humo] b_main TAN (versión de BayesNet) y XBAODE (hilos) en steel-plates-fault, 1 seed, guardados en /home/rmontanana/experiments/boosta2de/jobs/.estado-e2-270549/humo-version
+2026-11-29 15:46:01 [humo] Platform 1.1.8, BayesNet 1.5.1; XBAODE atado a 8 CPUs: máximo de 16 hilos vivos
+2026-11-29 15:46:01 [humo] b_main XA2DE steel-plates-fault, 1 seed (sin guardar)
+2026-11-29 15:46:02 [humo] CPUs del grupo H (taskset): 188,380,189,381,190,382,191,383 → Cpus_allowed_list:	188-191,380-383
+2026-11-29 15:46:02 [humo] CPUs de los ranks: rank 0: Cpus_allowed_list:	0-3,192-195;rank 1: Cpus_allowed_list:	4-7,196-199
+2026-11-29 15:46:03 [humo] mpirun -np 4 b_grid XA1DE qsar-biodeg + steel-plates-fault + splice, 1 seed (sin guardar)
+2026-11-29 15:46:04 [humo] OK (JSON de la prueba apartados en /home/rmontanana/experiments/boosta2de/jobs/old/humo)
+
+2026-11-29 15:46:04 [S1-1] inicio: E2 | S1 AODE | S1-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: ninguno (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S1-1-270549.txt)
+2026-11-29 15:46:04 [S2H-scene] inicio: E2 | S2 A2DE grupo H | S2H-scene | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: scene (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-scene-270549.txt)
+2026-11-29 15:46:13 [S1-1] fin rc=0 json=results_accuracy_XA1DE_WareWulf_2026-11-29_15:46:04_1_DMle8.json
+2026-11-29 15:46:13 [S3-1] inicio: E2 | S3 BoostAODE | S3-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: scene (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S3-1-270549.txt)
+2026-11-29 15:49:09 [S3-1] fin rc=0 json=results_accuracy_XBAODE_WareWulf_2026-11-29_15:46:13_1_u5Ow2.json
+2026-11-29 15:49:09 [S4-1] inicio: E2 | S4 BoostA2DE | S4-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: scene (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S4-1-270549.txt)
+2026-11-29 16:03:55 [S4-1] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-29_15:49:09_1_plDCm.json
+2026-11-29 16:03:55 [S2L-1] inicio: E2 | S2 A2DE grupo L | S2L-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: scene (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2L-1-270549.txt)
+2026-11-29 16:23:51 [S2L-1] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-29_16:03:55_1_fjFqg.json
+2026-11-29 16:23:51 [S1-2] inicio: E2 | S1 AODE | S1-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: scene (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S1-2-270549.txt)
+2026-11-29 16:24:41 [S1-2] fin rc=0 json=results_accuracy_XA1DE_WareWulf_2026-11-29_16:23:51_1_bffFr.json
+2026-11-29 16:24:41 [S3-2] inicio: E2 | S3 BoostAODE | S3-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: scene (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S3-2-270549.txt)
+2026-11-29 16:32:51 [S3-2] fin rc=0 json=results_accuracy_XBAODE_WareWulf_2026-11-29_16:24:41_1_rZ587.json
+2026-11-29 16:32:51 [S4-2] inicio: E2 | S4 BoostA2DE | S4-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: scene (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S4-2-270549.txt)
+2026-11-29 18:24:23 [S2H-scene] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-29_15:46:04_1_rlJkK.json
+2026-11-29 18:24:23 [S2H-mfeat-factors] inicio: E2 | S2 A2DE grupo H | S2H-mfeat-factors | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: mfeat-factors (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-mfeat-factors-270549.txt)
+2026-11-29 19:40:52 [S2H-mfeat-factors] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-29_18:24:23_1_BdUOe.json
+2026-11-29 19:40:52 [S2H-volkert] inicio: E2 | S2 A2DE grupo H | S2H-volkert | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-volkert-270549.txt)
+2026-11-29 20:21:54 [S4-2] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-29_16:32:52_1_L7Xlg.json
+2026-11-29 20:21:54 [S2L-2] inicio: E2 | S2 A2DE grupo L | S2L-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2L-2-270549.txt)
+2026-11-29 20:36:05 [S2L-2] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-29_20:21:54_1_HX9CG.json
+2026-11-29 20:36:05 [S1-3] inicio: E2 | S1 AODE | S1-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S1-3-270549.txt)
+2026-11-29 20:36:42 [S1-3] fin rc=0 json=results_accuracy_XA1DE_WareWulf_2026-11-29_20:36:05_1_41rZ5.json
+2026-11-29 20:36:42 [S3-3] inicio: E2 | S3 BoostAODE | S3-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S3-3-270549.txt)
+2026-11-29 20:38:49 [S3-3] fin rc=0 json=results_accuracy_XBAODE_WareWulf_2026-11-29_20:36:42_1_pwfDR.json
+2026-11-29 20:38:49 [S4-3] inicio: E2 | S4 BoostA2DE | S4-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S4-3-270549.txt)
+2026-11-29 22:06:12 [S4-3] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-29_20:38:49_1_W2UKO.json
+2026-11-29 22:06:12 [S2L-3] inicio: E2 | S2 A2DE grupo L | S2L-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2L-3-270549.txt)
+2026-11-29 22:10:45 [S2L-3] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-29_22:06:12_1_uCVVq.json
+2026-11-29 22:10:45 [S1-4] inicio: E2 | S1 AODE | S1-4 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S1-4-270549.txt)
+2026-11-29 22:10:57 [S1-4] fin rc=0 json=results_accuracy_XA1DE_WareWulf_2026-11-29_22:10:46_1_lgnaK.json
+2026-11-29 22:10:57 [S3-4] inicio: E2 | S3 BoostAODE | S3-4 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S3-4-270549.txt)
+2026-11-29 22:13:38 [S3-4] fin rc=0 json=results_accuracy_XBAODE_WareWulf_2026-11-29_22:10:57_1_nMBDq.json
+2026-11-29 22:13:38 [S4-4] inicio: E2 | S4 BoostA2DE | S4-4 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S4-4-270549.txt)
+2026-11-29 22:32:40 [S4-4] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-29_22:13:38_1_xMt1s.json
+2026-11-29 22:32:40 [S2M] inicio: E2 | S2 A2DE grupo M | S2M | n013 exclusivo trabajo 270549 | 4 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2M-270549.txt)
+2026-11-30 03:50:15 [S2M] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-29_22:32:41_1_PyoqS.json
+2026-11-30 03:50:15 [S5-1] inicio: E2 | S5 BoostA2DE beta=0 | S5-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S5-1-270549.txt)
+2026-11-30 04:04:13 [S5-1] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_03:50:15_1_2lJtN.json
+2026-11-30 04:04:13 [S6-1] inicio: E2 | S6 BoostA2DE beta=5 | S6-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S6-1-270549.txt)
+2026-11-30 04:20:22 [S6-1] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_04:04:13_1_0NV9n.json
+2026-11-30 04:20:22 [S7-1] inicio: E2 | S7 BoostA2DE order=rand | S7-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S7-1-270549.txt)
+2026-11-30 04:38:03 [S7-1] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_04:20:23_1_ldPlH.json
+2026-11-30 04:38:03 [S8-1] inicio: E2 | S8 BoostA2DE weightless | S8-1 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S8-1-270549.txt)
+2026-11-30 04:59:42 [S8-1] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_04:38:03_1_NCvXD.json
+2026-11-30 04:59:42 [S5-2] inicio: E2 | S5 BoostA2DE beta=0 | S5-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S5-2-270549.txt)
+2026-11-30 07:48:34 [S5-2] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_04:59:42_1_bkLoi.json
+2026-11-30 07:48:34 [S6-2] inicio: E2 | S6 BoostA2DE beta=5 | S6-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S6-2-270549.txt)
+2026-11-30 10:27:03 [S6-2] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_07:48:35_1_KOGvC.json
+2026-11-30 10:27:03 [S7-2] inicio: E2 | S7 BoostA2DE order=rand | S7-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: volkert (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S7-2-270549.txt)
+2026-11-30 12:35:49 [S2H-volkert] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-29_19:40:52_1_sK6wf.json
+2026-11-30 12:35:49 [S2H-philippine] inicio: E2 | S2 A2DE grupo H | S2H-philippine | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: philippine (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-philippine-270549.txt)
+2026-11-30 13:30:00 [S7-2] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_10:27:03_1_IGdaA.json
+2026-11-30 13:30:00 [S8-2] inicio: E2 | S8 BoostA2DE weightless | S8-2 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: philippine (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S8-2-270549.txt)
+2026-11-30 16:47:32 [S8-2] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_13:30:00_1_Ce8v7.json
+2026-11-30 16:47:33 [S5-3] inicio: E2 | S5 BoostA2DE beta=0 | S5-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: philippine (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S5-3-270549.txt)
+2026-11-30 18:43:55 [S5-3] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_16:47:33_1_HaYYv.json
+2026-11-30 18:43:55 [S6-3] inicio: E2 | S6 BoostA2DE beta=5 | S6-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: philippine (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S6-3-270549.txt)
+2026-11-30 19:43:58 [S2H-philippine] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-30_12:35:50_1_8NFrK.json
+2026-11-30 19:43:58 [S2H-indian-pines] inicio: E2 | S2 A2DE grupo H | S2H-indian-pines | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: indian-pines (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-indian-pines-270549.txt)
+2026-11-30 21:35:38 [S6-3] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_18:43:55_1_GaqKW.json
+2026-11-30 21:35:38 [S7-3] inicio: E2 | S7 BoostA2DE order=rand | S7-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: indian-pines (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S7-3-270549.txt)
+2026-11-30 23:15:51 [S7-3] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_21:35:38_1_G0g4w.json
+2026-11-30 23:15:51 [S8-3] inicio: E2 | S8 BoostA2DE weightless | S8-3 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: indian-pines (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S8-3-270549.txt)
+2026-12-01 01:02:10 [S2H-indian-pines] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-11-30_19:43:58_1_hQQKD.json
+2026-12-01 01:02:10 [S2H-cnae-9] inicio: E2 | S2 A2DE grupo H | S2H-cnae-9 | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: cnae-9 (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-cnae-9-270549.txt)
+2026-12-01 01:42:54 [S8-3] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-11-30_23:15:52_1_3Lv2T.json
+2026-12-01 01:42:54 [S5-4] inicio: E2 | S5 BoostA2DE beta=0 | S5-4 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: cnae-9 (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S5-4-270549.txt)
+2026-12-01 02:02:50 [S5-4] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-12-01_01:42:55_1_KiRE5.json
+2026-12-01 02:02:50 [S6-4] inicio: E2 | S6 BoostA2DE beta=5 | S6-4 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: cnae-9 (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S6-4-270549.txt)
+2026-12-01 02:21:23 [S6-4] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-12-01_02:02:50_1_teLpJ.json
+2026-12-01 02:21:23 [S7-4] inicio: E2 | S7 BoostA2DE order=rand | S7-4 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: cnae-9 (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S7-4-270549.txt)
+2026-12-01 02:46:19 [S7-4] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-12-01_02:21:24_1_UAx3g.json
+2026-12-01 02:46:19 [S8-4] inicio: E2 | S8 BoostA2DE weightless | S8-4 | n013 exclusivo trabajo 270549 | 40 ranks x 8 hilos | H activo: cnae-9 (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S8-4-270549.txt)
+2026-12-01 03:16:01 [S8-4] fin rc=0 json=results_accuracy_XBA2DE_WareWulf_2026-12-01_02:46:20_1_2uiLd.json
+2026-12-01 03:16:01 [ligeras] series ligeras terminadas; esperando al grupo H
+2026-12-01 23:25:21 [S2H-cnae-9] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-12-01_01:02:10_1_wrh6d.json
+2026-12-01 23:25:21 [S2H-usps] inicio: E2 | S2 A2DE grupo H | S2H-usps | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: usps (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-usps-270549.txt)
+2026-12-02 14:35:45 [S2H-usps] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-12-01_23:25:21_1_7ur6s.json
+2026-12-02 14:35:45 [S2H-madelon] inicio: E2 | S2 A2DE grupo H | S2H-madelon | n013 exclusivo trabajo 270549 | 1 ranks x 8 hilos | H activo: madelon (log /home/rmontanana/experiments/boosta2de/jobs/logs/e2/S2H-madelon-270549.txt)
+2026-12-03 11:11:10 [S2H-madelon] fin rc=0 json=results_accuracy_XA2DE_WareWulf_2026-12-02_14:35:47_1_J1ApO.json
+2026-12-03 11:11:10 [H] grupo H terminado
+
+=== Fin del trabajo 270549, 2026-12-03 11:11:10 ===
+S1-1       rc=0   results_accuracy_XA1DE_WareWulf_2026-11-29_15:46:04_1_DMle8.json
+S3-1       rc=0   results_accuracy_XBAODE_WareWulf_2026-11-29_15:46:13_1_u5Ow2.json
+S4-1       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-29_15:49:09_1_plDCm.json
+S2L-1      rc=0   results_accuracy_XA2DE_WareWulf_2026-11-29_16:03:55_1_fjFqg.json
+S1-2       rc=0   results_accuracy_XA1DE_WareWulf_2026-11-29_16:23:51_1_bffFr.json
+S3-2       rc=0   results_accuracy_XBAODE_WareWulf_2026-11-29_16:24:41_1_rZ587.json
+S2H-scene  rc=0   results_accuracy_XA2DE_WareWulf_2026-11-29_15:46:04_1_rlJkK.json
+S2H-mfeat-factors rc=0   results_accuracy_XA2DE_WareWulf_2026-11-29_18:24:23_1_BdUOe.json
+S4-2       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-29_16:32:52_1_L7Xlg.json
+S2L-2      rc=0   results_accuracy_XA2DE_WareWulf_2026-11-29_20:21:54_1_HX9CG.json
+S1-3       rc=0   results_accuracy_XA1DE_WareWulf_2026-11-29_20:36:05_1_41rZ5.json
+S3-3       rc=0   results_accuracy_XBAODE_WareWulf_2026-11-29_20:36:42_1_pwfDR.json
+S4-3       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-29_20:38:49_1_W2UKO.json
+S2L-3      rc=0   results_accuracy_XA2DE_WareWulf_2026-11-29_22:06:12_1_uCVVq.json
+S1-4       rc=0   results_accuracy_XA1DE_WareWulf_2026-11-29_22:10:46_1_lgnaK.json
+S3-4       rc=0   results_accuracy_XBAODE_WareWulf_2026-11-29_22:10:57_1_nMBDq.json
+S4-4       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-29_22:13:38_1_xMt1s.json
+S2M        rc=0   results_accuracy_XA2DE_WareWulf_2026-11-29_22:32:41_1_PyoqS.json
+S5-1       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_03:50:15_1_2lJtN.json
+S6-1       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_04:04:13_1_0NV9n.json
+S7-1       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_04:20:23_1_ldPlH.json
+S8-1       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_04:38:03_1_NCvXD.json
+S5-2       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_04:59:42_1_bkLoi.json
+S6-2       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_07:48:35_1_KOGvC.json
+S2H-volkert rc=0   results_accuracy_XA2DE_WareWulf_2026-11-29_19:40:52_1_sK6wf.json
+S7-2       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_10:27:03_1_IGdaA.json
+S8-2       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_13:30:00_1_Ce8v7.json
+S5-3       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_16:47:33_1_HaYYv.json
+S2H-philippine rc=0   results_accuracy_XA2DE_WareWulf_2026-11-30_12:35:50_1_8NFrK.json
+S6-3       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_18:43:55_1_GaqKW.json
+S7-3       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_21:35:38_1_G0g4w.json
+S2H-indian-pines rc=0   results_accuracy_XA2DE_WareWulf_2026-11-30_19:43:58_1_hQQKD.json
+S8-3       rc=0   results_accuracy_XBA2DE_WareWulf_2026-11-30_23:15:52_1_3Lv2T.json
+S5-4       rc=0   results_accuracy_XBA2DE_WareWulf_2026-12-01_01:42:55_1_KiRE5.json
+S6-4       rc=0   results_accuracy_XBA2DE_WareWulf_2026-12-01_02:02:50_1_teLpJ.json
+S7-4       rc=0   results_accuracy_XBA2DE_WareWulf_2026-12-01_02:21:24_1_UAx3g.json
+S8-4       rc=0   results_accuracy_XBA2DE_WareWulf_2026-12-01_02:46:20_1_2uiLd.json
+S2H-cnae-9 rc=0   results_accuracy_XA2DE_WareWulf_2026-12-01_01:02:10_1_wrh6d.json
+S2H-usps   rc=0   results_accuracy_XA2DE_WareWulf_2026-12-01_23:25:21_1_7ur6s.json
+S2H-madelon rc=0   results_accuracy_XA2DE_WareWulf_2026-12-02_14:35:47_1_J1ApO.json

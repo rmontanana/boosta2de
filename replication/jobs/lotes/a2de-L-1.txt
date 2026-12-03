@@ -1,0 +1,12 @@
+# Lista de datasets para --datasets-file (uno por línea; # = comentario).
+# Lote 1 de 3 de A2DE grupo L (<= 6 GB por tarea), repartidos por memoria estimada en serpentina.
+# Memoria A2DE máxima del lote: 5,38 GB
+semeion
+texture
+miniboone
+satimage
+dota2
+cardiotocography
+spambase
+kr-vs-kp
+phishing-websites

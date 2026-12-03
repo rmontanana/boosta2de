@@ -1,0 +1,81 @@
+evento	fecha	trabajo	nodo	clave	serie	modelo	lote	ranks	hilos	hiperparametros	H_activo	rc	json
+inicio	2026-11-29 15:46:04	270549	n013	S1-1	S1 AODE	XA1DE	light-1	40	8	{}	ninguno		
+inicio	2026-11-29 15:46:04	270549	n013	S2H-scene	S2 A2DE grupo H	XA2DE	scene	1	8	{}	scene		
+fin	2026-11-29 15:46:13	270549	n013	S1-1	S1 AODE	XA1DE	light-1	40	8	{}	scene	0	results_accuracy_XA1DE_WareWulf_2026-11-29_15:46:04_1_DMle8.json
+inicio	2026-11-29 15:46:13	270549	n013	S3-1	S3 BoostAODE	XBAODE	light-1	40	8	{}	scene		
+fin	2026-11-29 15:49:09	270549	n013	S3-1	S3 BoostAODE	XBAODE	light-1	40	8	{}	scene	0	results_accuracy_XBAODE_WareWulf_2026-11-29_15:46:13_1_u5Ow2.json
+inicio	2026-11-29 15:49:09	270549	n013	S4-1	S4 BoostA2DE	XBA2DE	light-1	40	8	{}	scene		
+fin	2026-11-29 16:03:55	270549	n013	S4-1	S4 BoostA2DE	XBA2DE	light-1	40	8	{}	scene	0	results_accuracy_XBA2DE_WareWulf_2026-11-29_15:49:09_1_plDCm.json
+inicio	2026-11-29 16:03:55	270549	n013	S2L-1	S2 A2DE grupo L	XA2DE	a2de-L-1	40	8	{}	scene		
+fin	2026-11-29 16:23:51	270549	n013	S2L-1	S2 A2DE grupo L	XA2DE	a2de-L-1	40	8	{}	scene	0	results_accuracy_XA2DE_WareWulf_2026-11-29_16:03:55_1_fjFqg.json
+inicio	2026-11-29 16:23:51	270549	n013	S1-2	S1 AODE	XA1DE	light-2	40	8	{}	scene		
+fin	2026-11-29 16:24:41	270549	n013	S1-2	S1 AODE	XA1DE	light-2	40	8	{}	scene	0	results_accuracy_XA1DE_WareWulf_2026-11-29_16:23:51_1_bffFr.json
+inicio	2026-11-29 16:24:41	270549	n013	S3-2	S3 BoostAODE	XBAODE	light-2	40	8	{}	scene		
+fin	2026-11-29 16:32:51	270549	n013	S3-2	S3 BoostAODE	XBAODE	light-2	40	8	{}	scene	0	results_accuracy_XBAODE_WareWulf_2026-11-29_16:24:41_1_rZ587.json
+inicio	2026-11-29 16:32:51	270549	n013	S4-2	S4 BoostA2DE	XBA2DE	light-2	40	8	{}	scene		
+fin	2026-11-29 18:24:23	270549	n013	S2H-scene	S2 A2DE grupo H	XA2DE	scene	1	8	{}	scene	0	results_accuracy_XA2DE_WareWulf_2026-11-29_15:46:04_1_rlJkK.json
+inicio	2026-11-29 18:24:23	270549	n013	S2H-mfeat-factors	S2 A2DE grupo H	XA2DE	mfeat-factors	1	8	{}	mfeat-factors		
+fin	2026-11-29 19:40:52	270549	n013	S2H-mfeat-factors	S2 A2DE grupo H	XA2DE	mfeat-factors	1	8	{}	mfeat-factors	0	results_accuracy_XA2DE_WareWulf_2026-11-29_18:24:23_1_BdUOe.json
+inicio	2026-11-29 19:40:52	270549	n013	S2H-volkert	S2 A2DE grupo H	XA2DE	volkert	1	8	{}	volkert		
+fin	2026-11-29 20:21:54	270549	n013	S4-2	S4 BoostA2DE	XBA2DE	light-2	40	8	{}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-29_16:32:52_1_L7Xlg.json
+inicio	2026-11-29 20:21:54	270549	n013	S2L-2	S2 A2DE grupo L	XA2DE	a2de-L-2	40	8	{}	volkert		
+fin	2026-11-29 20:36:05	270549	n013	S2L-2	S2 A2DE grupo L	XA2DE	a2de-L-2	40	8	{}	volkert	0	results_accuracy_XA2DE_WareWulf_2026-11-29_20:21:54_1_HX9CG.json
+inicio	2026-11-29 20:36:05	270549	n013	S1-3	S1 AODE	XA1DE	light-3	40	8	{}	volkert		
+fin	2026-11-29 20:36:42	270549	n013	S1-3	S1 AODE	XA1DE	light-3	40	8	{}	volkert	0	results_accuracy_XA1DE_WareWulf_2026-11-29_20:36:05_1_41rZ5.json
+inicio	2026-11-29 20:36:42	270549	n013	S3-3	S3 BoostAODE	XBAODE	light-3	40	8	{}	volkert		
+fin	2026-11-29 20:38:49	270549	n013	S3-3	S3 BoostAODE	XBAODE	light-3	40	8	{}	volkert	0	results_accuracy_XBAODE_WareWulf_2026-11-29_20:36:42_1_pwfDR.json
+inicio	2026-11-29 20:38:49	270549	n013	S4-3	S4 BoostA2DE	XBA2DE	light-3	40	8	{}	volkert		
+fin	2026-11-29 22:06:12	270549	n013	S4-3	S4 BoostA2DE	XBA2DE	light-3	40	8	{}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-29_20:38:49_1_W2UKO.json
+inicio	2026-11-29 22:06:12	270549	n013	S2L-3	S2 A2DE grupo L	XA2DE	a2de-L-3	40	8	{}	volkert		
+fin	2026-11-29 22:10:45	270549	n013	S2L-3	S2 A2DE grupo L	XA2DE	a2de-L-3	40	8	{}	volkert	0	results_accuracy_XA2DE_WareWulf_2026-11-29_22:06:12_1_uCVVq.json
+inicio	2026-11-29 22:10:45	270549	n013	S1-4	S1 AODE	XA1DE	light-4	40	8	{}	volkert		
+fin	2026-11-29 22:10:57	270549	n013	S1-4	S1 AODE	XA1DE	light-4	40	8	{}	volkert	0	results_accuracy_XA1DE_WareWulf_2026-11-29_22:10:46_1_lgnaK.json
+inicio	2026-11-29 22:10:57	270549	n013	S3-4	S3 BoostAODE	XBAODE	light-4	40	8	{}	volkert		
+fin	2026-11-29 22:13:38	270549	n013	S3-4	S3 BoostAODE	XBAODE	light-4	40	8	{}	volkert	0	results_accuracy_XBAODE_WareWulf_2026-11-29_22:10:57_1_nMBDq.json
+inicio	2026-11-29 22:13:38	270549	n013	S4-4	S4 BoostA2DE	XBA2DE	light-4	40	8	{}	volkert		
+fin	2026-11-29 22:32:40	270549	n013	S4-4	S4 BoostA2DE	XBA2DE	light-4	40	8	{}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-29_22:13:38_1_xMt1s.json
+inicio	2026-11-29 22:32:40	270549	n013	S2M	S2 A2DE grupo M	XA2DE	a2de-M	4	8	{}	volkert		
+fin	2026-11-30 03:50:15	270549	n013	S2M	S2 A2DE grupo M	XA2DE	a2de-M	4	8	{}	volkert	0	results_accuracy_XA2DE_WareWulf_2026-11-29_22:32:41_1_PyoqS.json
+inicio	2026-11-30 03:50:15	270549	n013	S5-1	S5 BoostA2DE beta=0	XBA2DE	light-1	40	8	{"beta": 0}	volkert		
+fin	2026-11-30 04:04:13	270549	n013	S5-1	S5 BoostA2DE beta=0	XBA2DE	light-1	40	8	{"beta": 0}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_03:50:15_1_2lJtN.json
+inicio	2026-11-30 04:04:13	270549	n013	S6-1	S6 BoostA2DE beta=5	XBA2DE	light-1	40	8	{"beta": 5}	volkert		
+fin	2026-11-30 04:20:22	270549	n013	S6-1	S6 BoostA2DE beta=5	XBA2DE	light-1	40	8	{"beta": 5}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_04:04:13_1_0NV9n.json
+inicio	2026-11-30 04:20:22	270549	n013	S7-1	S7 BoostA2DE order=rand	XBA2DE	light-1	40	8	{"order": "rand"}	volkert		
+fin	2026-11-30 04:38:03	270549	n013	S7-1	S7 BoostA2DE order=rand	XBA2DE	light-1	40	8	{"order": "rand"}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_04:20:23_1_ldPlH.json
+inicio	2026-11-30 04:38:03	270549	n013	S8-1	S8 BoostA2DE weightless	XBA2DE	light-1	40	8	{"weightless": true}	volkert		
+fin	2026-11-30 04:59:42	270549	n013	S8-1	S8 BoostA2DE weightless	XBA2DE	light-1	40	8	{"weightless": true}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_04:38:03_1_NCvXD.json
+inicio	2026-11-30 04:59:42	270549	n013	S5-2	S5 BoostA2DE beta=0	XBA2DE	light-2	40	8	{"beta": 0}	volkert		
+fin	2026-11-30 07:48:34	270549	n013	S5-2	S5 BoostA2DE beta=0	XBA2DE	light-2	40	8	{"beta": 0}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_04:59:42_1_bkLoi.json
+inicio	2026-11-30 07:48:34	270549	n013	S6-2	S6 BoostA2DE beta=5	XBA2DE	light-2	40	8	{"beta": 5}	volkert		
+fin	2026-11-30 10:27:03	270549	n013	S6-2	S6 BoostA2DE beta=5	XBA2DE	light-2	40	8	{"beta": 5}	volkert	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_07:48:35_1_KOGvC.json
+inicio	2026-11-30 10:27:03	270549	n013	S7-2	S7 BoostA2DE order=rand	XBA2DE	light-2	40	8	{"order": "rand"}	volkert		
+fin	2026-11-30 12:35:49	270549	n013	S2H-volkert	S2 A2DE grupo H	XA2DE	volkert	1	8	{}	volkert	0	results_accuracy_XA2DE_WareWulf_2026-11-29_19:40:52_1_sK6wf.json
+inicio	2026-11-30 12:35:49	270549	n013	S2H-philippine	S2 A2DE grupo H	XA2DE	philippine	1	8	{}	philippine		
+fin	2026-11-30 13:30:00	270549	n013	S7-2	S7 BoostA2DE order=rand	XBA2DE	light-2	40	8	{"order": "rand"}	philippine	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_10:27:03_1_IGdaA.json
+inicio	2026-11-30 13:30:00	270549	n013	S8-2	S8 BoostA2DE weightless	XBA2DE	light-2	40	8	{"weightless": true}	philippine		
+fin	2026-11-30 16:47:32	270549	n013	S8-2	S8 BoostA2DE weightless	XBA2DE	light-2	40	8	{"weightless": true}	philippine	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_13:30:00_1_Ce8v7.json
+inicio	2026-11-30 16:47:33	270549	n013	S5-3	S5 BoostA2DE beta=0	XBA2DE	light-3	40	8	{"beta": 0}	philippine		
+fin	2026-11-30 18:43:55	270549	n013	S5-3	S5 BoostA2DE beta=0	XBA2DE	light-3	40	8	{"beta": 0}	philippine	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_16:47:33_1_HaYYv.json
+inicio	2026-11-30 18:43:55	270549	n013	S6-3	S6 BoostA2DE beta=5	XBA2DE	light-3	40	8	{"beta": 5}	philippine		
+fin	2026-11-30 19:43:58	270549	n013	S2H-philippine	S2 A2DE grupo H	XA2DE	philippine	1	8	{}	philippine	0	results_accuracy_XA2DE_WareWulf_2026-11-30_12:35:50_1_8NFrK.json
+inicio	2026-11-30 19:43:58	270549	n013	S2H-indian-pines	S2 A2DE grupo H	XA2DE	indian-pines	1	8	{}	indian-pines		
+fin	2026-11-30 21:35:38	270549	n013	S6-3	S6 BoostA2DE beta=5	XBA2DE	light-3	40	8	{"beta": 5}	indian-pines	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_18:43:55_1_GaqKW.json
+inicio	2026-11-30 21:35:38	270549	n013	S7-3	S7 BoostA2DE order=rand	XBA2DE	light-3	40	8	{"order": "rand"}	indian-pines		
+fin	2026-11-30 23:15:51	270549	n013	S7-3	S7 BoostA2DE order=rand	XBA2DE	light-3	40	8	{"order": "rand"}	indian-pines	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_21:35:38_1_G0g4w.json
+inicio	2026-11-30 23:15:51	270549	n013	S8-3	S8 BoostA2DE weightless	XBA2DE	light-3	40	8	{"weightless": true}	indian-pines		
+fin	2026-12-01 01:02:10	270549	n013	S2H-indian-pines	S2 A2DE grupo H	XA2DE	indian-pines	1	8	{}	indian-pines	0	results_accuracy_XA2DE_WareWulf_2026-11-30_19:43:58_1_hQQKD.json
+inicio	2026-12-01 01:02:10	270549	n013	S2H-cnae-9	S2 A2DE grupo H	XA2DE	cnae-9	1	8	{}	cnae-9		
+fin	2026-12-01 01:42:54	270549	n013	S8-3	S8 BoostA2DE weightless	XBA2DE	light-3	40	8	{"weightless": true}	cnae-9	0	results_accuracy_XBA2DE_WareWulf_2026-11-30_23:15:52_1_3Lv2T.json
+inicio	2026-12-01 01:42:54	270549	n013	S5-4	S5 BoostA2DE beta=0	XBA2DE	light-4	40	8	{"beta": 0}	cnae-9		
+fin	2026-12-01 02:02:50	270549	n013	S5-4	S5 BoostA2DE beta=0	XBA2DE	light-4	40	8	{"beta": 0}	cnae-9	0	results_accuracy_XBA2DE_WareWulf_2026-12-01_01:42:55_1_KiRE5.json
+inicio	2026-12-01 02:02:50	270549	n013	S6-4	S6 BoostA2DE beta=5	XBA2DE	light-4	40	8	{"beta": 5}	cnae-9		
+fin	2026-12-01 02:21:23	270549	n013	S6-4	S6 BoostA2DE beta=5	XBA2DE	light-4	40	8	{"beta": 5}	cnae-9	0	results_accuracy_XBA2DE_WareWulf_2026-12-01_02:02:50_1_teLpJ.json
+inicio	2026-12-01 02:21:23	270549	n013	S7-4	S7 BoostA2DE order=rand	XBA2DE	light-4	40	8	{"order": "rand"}	cnae-9		
+fin	2026-12-01 02:46:19	270549	n013	S7-4	S7 BoostA2DE order=rand	XBA2DE	light-4	40	8	{"order": "rand"}	cnae-9	0	results_accuracy_XBA2DE_WareWulf_2026-12-01_02:21:24_1_UAx3g.json
+inicio	2026-12-01 02:46:19	270549	n013	S8-4	S8 BoostA2DE weightless	XBA2DE	light-4	40	8	{"weightless": true}	cnae-9		
+fin	2026-12-01 03:16:01	270549	n013	S8-4	S8 BoostA2DE weightless	XBA2DE	light-4	40	8	{"weightless": true}	cnae-9	0	results_accuracy_XBA2DE_WareWulf_2026-12-01_02:46:20_1_2uiLd.json
+fin	2026-12-01 23:25:21	270549	n013	S2H-cnae-9	S2 A2DE grupo H	XA2DE	cnae-9	1	8	{}	cnae-9	0	results_accuracy_XA2DE_WareWulf_2026-12-01_01:02:10_1_wrh6d.json
+inicio	2026-12-01 23:25:21	270549	n013	S2H-usps	S2 A2DE grupo H	XA2DE	usps	1	8	{}	usps		
+fin	2026-12-02 14:35:45	270549	n013	S2H-usps	S2 A2DE grupo H	XA2DE	usps	1	8	{}	usps	0	results_accuracy_XA2DE_WareWulf_2026-12-01_23:25:21_1_7ur6s.json
+inicio	2026-12-02 14:35:45	270549	n013	S2H-madelon	S2 A2DE grupo H	XA2DE	madelon	1	8	{}	madelon		
+fin	2026-12-03 11:11:10	270549	n013	S2H-madelon	S2 A2DE grupo H	XA2DE	madelon	1	8	{}	madelon	0	results_accuracy_XA2DE_WareWulf_2026-12-02_14:35:47_1_J1ApO.json

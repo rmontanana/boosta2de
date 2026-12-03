@@ -1,0 +1,14 @@
+# Lista de datasets para --datasets-file (uno por línea; # = comentario).
+# A2DE grupo H (70–329 GB por tarea): un dataset por lanzamiento, una tarea cada vez, en este orden:
+# de más a menos memoria libre para las series ligeras (02 Necesidad de recursos §6); usps y madelon
+# al final, cuando las series ligeras ya han terminado. (El 2026-11-03 usps fue primero para medir
+# el tiempo: ~1 h por fold entre conteo y predicción; con usps residente, 267 GB, no cabe ningún
+# lote de XBA2DE ni de A2DE-L sin paginar.)
+scene
+mfeat-factors
+volkert
+philippine
+indian-pines
+cnae-9
+usps
+madelon

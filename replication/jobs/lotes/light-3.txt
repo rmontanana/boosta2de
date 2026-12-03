@@ -1,0 +1,13 @@
+# Lista de datasets para --datasets-file (uno por línea; # = comentario).
+# Lote 3 de 4 de las series ligeras (S1, S3, S4, S5–S8): los 40 datasets repartidos por instancias en serpentina.
+# Instancias del lote: 182.490
+jannis
+volkert
+har
+indian-pines
+first-order-theorem-proving
+texture
+splice
+jasmine
+mfeat-karhunen
+hill-valley

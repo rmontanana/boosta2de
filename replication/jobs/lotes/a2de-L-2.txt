@@ -1,0 +1,11 @@
+# Lista de datasets para --datasets-file (uno por línea; # = comentario).
+# Lote 2 de 3 de A2DE grupo L (<= 6 GB por tarea), repartidos por memoria estimada en serpentina.
+# Memoria A2DE máxima del lote: 3,44 GB
+mfeat-karhunen
+optdigits
+nomao
+otto
+waveform-5000
+splice
+steel-plates-fault
+connect-4

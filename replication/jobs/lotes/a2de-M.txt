@@ -1,0 +1,7 @@
+# Lista de datasets para --datasets-file (uno por línea; # = comentario).
+# A2DE grupo M (11–46 GB por tarea): 4 ranks como máximo (06 Memoria de A2DE §4).
+meta_stream_intervals
+musk
+bioresponse
+gas-drift
+madeline

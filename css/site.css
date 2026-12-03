@@ -128,3 +128,28 @@ html[lang="es"] .l-en, html[lang="en"] .l-es { display: none !important; }
 .cfg-card h4 { margin-bottom: var(--spacing-xs); }
 .cfg-card code { font-size: var(--font-size-xs); color: var(--text-secondary); }
 .cfg-card p { color: var(--text-secondary); font-size: var(--font-size-sm); margin-top: var(--spacing-sm); }
+.subnav a.active { color: var(--text-inverse); background: var(--accent-primary); border-color: var(--accent-primary); }
+[data-theme="dark"] .subnav a.active { color: #fff; }
+#chart-controls select { width: auto; }
+.prose { max-width: 100ch; }
+.prose ol { list-style: decimal; }
+.prose ul { list-style: disc; }
+.prose .data-table td, .prose .data-table th { white-space: nowrap; }
+.prose .data-table.wrap td { white-space: normal; }
+.level-grid { display: grid; gap: var(--spacing-md); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: var(--spacing-lg); }
+.level-grid .link-card h3 { font-size: var(--font-size-base); }
+
+/* AI prompt page */
+.ai-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--spacing-lg); align-items: start; }
+@media (max-width: 900px) { .ai-grid { grid-template-columns: 1fr; } }
+.ai-options label.opt { display: flex; gap: var(--spacing-sm); align-items: flex-start; padding: var(--spacing-sm); border: 1px solid var(--border-color);
+  border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); cursor: pointer; }
+.ai-options label.opt:has(input:checked) { border-color: var(--accent-primary); background: var(--bg-selected); }
+.ai-options label.opt small { display: block; color: var(--text-secondary); }
+.ai-options h4 { margin: var(--spacing-md) 0 var(--spacing-sm); }
+.ai-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin-bottom: var(--spacing-sm); }
+.ai-chips button { font-size: var(--font-size-xs); padding: 4px 10px; border-radius: var(--radius-full); border: 1px solid var(--border-color);
+  background: transparent; color: var(--text-secondary); cursor: pointer; text-align: left; }
+.ai-chips button:hover { color: var(--accent-primary); border-color: var(--accent-primary); }
+#ai-question { width: 100%; min-height: 90px; }
+#ai-output { width: 100%; min-height: 560px; font-family: var(--font-mono); font-size: var(--font-size-xs); line-height: 1.5; white-space: pre; overflow: auto; }

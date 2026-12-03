@@ -1,0 +1,13 @@
+# Lista de datasets para --datasets-file (uno por línea; # = comentario).
+# Lote 1 de 4 de las series ligeras (S1, S3, S4, S5–S8): los 40 datasets repartidos por instancias en serpentina.
+# Instancias del lote: 206.151
+miniboone
+nomao
+gas-drift
+naticusdroid
+musk
+spambase
+bioresponse
+scene
+cardiotocography
+qsar-biodeg

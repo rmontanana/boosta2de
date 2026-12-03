@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replicate — BoostA2DE</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="replicate">
+    <main class="container" id="main-content">
+        <div class="page-header">
+            <h1 data-i18n="rep.header"></h1>
+            <p data-i18n="rep.subtitle"></p>
+        </div>
+
+        <div class="with-toc">
+            <nav class="toc" id="rep-toc"></nav>
+            <div class="prose">
+
+                <h2 id="levels" data-i18n="rep.toc.levels"></h2>
+                <div class="level-grid">
+                    <a class="link-card" href="#analysis"><h3 data-i18n="rep.l1.title"></h3><p data-i18n="rep.l1.text"></p></a>
+                    <a class="link-card" href="#subset"><h3 data-i18n="rep.l2.title"></h3><p data-i18n="rep.l2.text"></p></a>
+                    <a class="link-card" href="#full"><h3 data-i18n="rep.l3.title"></h3><p data-i18n="rep.l3.text"></p></a>
+                </div>
+                <p class="l-en">Everything needed is public: the datasets on Zenodo, the software in the repositories of its author, and the
+                    result files, the analysis script, the job scripts and the expected output in the
+                    <a href="https://github.com/rmontanana/boosta2de" target="_blank" rel="noopener">repository of this site</a>.</p>
+                <p class="l-es">Todo lo necesario es público: los datasets en Zenodo, el software en los repositorios de su autor, y los
+                    ficheros de resultados, el script de análisis, los scripts de ejecución y la salida esperada en el
+                    <a href="https://github.com/rmontanana/boosta2de" target="_blank" rel="noopener">repositorio de este sitio</a>.</p>
+<pre><code>git clone https://github.com/rmontanana/boosta2de
+cd boosta2de</code></pre>
+                <div class="table-wrapper" id="rep-files"></div>
+
+                <!-- ============================ ANALYSIS ============================ -->
+                <h2 id="analysis" data-i18n="rep.toc.analysis"></h2>
+                <p class="l-en">The 40 result files of the second execution are in <code>results/</code>, one per launch, as Platform wrote them: for every
+                    dataset, the 25 test accuracies, the 25 confusion matrices, the times, the number of nodes and the size in cells. The analysis script
+                    reads them and produces every table and figure of the study. It needs Python 3.12 and the pinned packages of
+                    <code>analysis_lib/requirements.txt</code>.</p>
+                <p class="l-es">Los 40 ficheros de resultados de la segunda ejecución están en <code>results/</code>, uno por lanzamiento, tal como los escribió
+                    Platform: para cada dataset, los 25 aciertos de test, las 25 matrices de confusión, los tiempos, el número de nodos y el tamaño en celdas.
+                    El script de análisis los lee y produce todas las tablas y figuras del estudio. Necesita Python 3.12 y los paquetes con versión fijada de
+                    <code>analysis_lib/requirements.txt</code>.</p>
+<pre><code>python3.12 -m venv .venv
+.venv/bin/pip install -r analysis_lib/requirements.txt
+
+# the report: tables in Markdown and LaTeX, figures, datos.tsv and resultados.json
+.venv/bin/python analysis_lib/stats.py --results results --datasets datasets --out out
+
+# compare with the published output
+diff out/datos.tsv replication/expected/datos.tsv
+diff &lt;(grep -Ev '"generado"|"entrada_sha256"' out/resultados.json) \
+     &lt;(grep -Ev '"generado"|"entrada_sha256"' replication/expected/resultados.json)
+
+# the data served by this web, regenerated and compared byte for byte
+.venv/bin/python check_data.py</code></pre>
+                <p class="l-en">The two <code>diff</code> must print nothing: the analysis is deterministic, including the Bayesian test, whose posterior is
+                    sampled with a fixed seed. The two fields left out are the date of the run and the hash of the list of files read, which in the original run
+                    also listed the files of the first execution, ignored by the analysis. The integrity of the inputs can be checked first: <code>replication/expected/entrada.tsv</code> lists the SHA-256
+                    of every result file.</p>
+                <p class="l-es">Los dos <code>diff</code> no deben imprimir nada: el análisis es determinista, incluido el test bayesiano, cuya posterior se
+                    muestrea con semilla fija. Los dos campos que se dejan fuera son la fecha de la ejecución y el hash de la lista de ficheros leídos, que en la
+                    ejecución original incluía también los ficheros de la primera ejecución, ignorados por el análisis. Antes se puede comprobar la integridad de la entrada: <code>replication/expected/entrada.tsv</code> lista el SHA-256
+                    de cada fichero de resultados.</p>
+
+                <!-- ============================ SOFTWARE ============================ -->
+                <h2 id="software" data-i18n="rep.toc.software"></h2>
+                <p class="l-en">The classifiers are in <strong>BayesNet</strong> and the experiments are run by <strong>Platform</strong>, both in C++.
+                    Building Platform downloads the rest with Conan, from the public Conan repository of the author.</p>
+                <p class="l-es">Los clasificadores están en <strong>BayesNet</strong> y los experimentos los ejecuta <strong>Platform</strong>, los dos en C++.
+                    Al compilar Platform, Conan descarga lo demás del repositorio público de Conan del autor.</p>
+                <div class="table-wrapper" id="rep-software"></div>
+<pre><code># requirements: a C++20 compiler (GCC 14 was used), CMake, Make, Conan 2 and Open MPI
+conan remote add Cimmeria https://conan.rmontanana.es/artifactory/api/conan/Cimmeria
+
+git clone https://gitea.rmontanana.es/rmontanana/Platform
+cd Platform
+git checkout 948693d        # Platform 1.1.8, built on BayesNet 1.5.1
+make release
+make install                # copies b_main, b_grid, b_list... to ~/bin
+~/bin/b_main --version      # 1.1.8</code></pre>
+                <p class="l-en">Platform builds inside its own directory the Python environment and the Boost libraries it needs for other classifiers; the four
+                    models of this study do not use them. The versions that each classifier declares are written in every result file.</p>
+                <p class="l-es">Platform construye dentro de su propio directorio el entorno de Python y las bibliotecas de Boost que necesita para otros clasificadores;
+                    los cuatro modelos de este estudio no los usan. La versión que declara cada clasificador queda escrita en cada fichero de resultados.</p>
+
+                <!-- ============================ DATA ============================ -->
+                <h2 id="data" data-i18n="rep.toc.data"></h2>
+                <p class="l-en">The datasets are published on Zenodo: <a href="https://doi.org/10.5281/zenodo.24691391" target="_blank" rel="noopener">doi:10.5281/zenodo.24691391</a>.
+                    The package holds the CSV of 30 datasets, the metadata of the 40, the SHA-256 of every file and a script that rebuilds, byte for byte,
+                    the 10 datasets whose source grants no licence to redistribute them (two Kaggle competitions, five datasets of the ChaLearn AutoML
+                    challenge and three more). The only transformation with respect to OpenML is that the class is the last column and is named <code>target</code>.</p>
+                <p class="l-es">Los datasets están publicados en Zenodo: <a href="https://doi.org/10.5281/zenodo.24691391" target="_blank" rel="noopener">doi:10.5281/zenodo.24691391</a>.
+                    El paquete contiene el CSV de 30 datasets, los metadatos de los 40, el SHA-256 de cada fichero y un script que reconstruye, byte a byte,
+                    los 10 datasets cuyo origen no concede licencia para redistribuirlos (dos competiciones de Kaggle, cinco datasets del reto ChaLearn AutoML
+                    y tres más). La única transformación respecto a OpenML es que la clase es la última columna y se llama <code>target</code>.</p>
+<pre><code># an experiment directory: datasets/, results/ and the configuration of Platform
+mkdir experiment &amp;&amp; cd experiment
+curl -L -o datasets.zip "https://zenodo.org/records/24691391/files/boosta2de-datasets-1.0.0.zip?download=1"
+unzip datasets.zip &amp;&amp; mv boosta2de-datasets-1.0.0/* . &amp;&amp; rmdir boosta2de-datasets-1.0.0
+
+# the ten datasets that are not included, rebuilt from OpenML and checked
+pip install openml pandas pyarrow
+python fetch_not_included.py
+
+# all 80 files (40 CSV and 40 metadata) against the published checksums
+(cd datasets &amp;&amp; shasum -a 256 -c ../SHA256SUMS)
+
+# configuration of Platform used in the experiment
+cp ../boosta2de/replication/env.example .env
+mkdir -p results</code></pre>
+                <p class="l-en">In <code>.env</code>, <code>platform</code> is only a label that is written in the result files; the rest fixes the five seeds, the five
+                    folds, the <code>pkilog</code> discretisation and the smoothing.</p>
+                <p class="l-es">En <code>.env</code>, <code>platform</code> es solo una etiqueta que se escribe en los ficheros de resultados; lo demás fija las cinco semillas,
+                    las cinco particiones, la discretización <code>pkilog</code> y el suavizado.</p>
+
+                <!-- ============================ SUBSET ============================ -->
+                <h2 id="subset" data-i18n="rep.toc.subset"></h2>
+                <p class="l-en">One command runs one classifier on one dataset: the 5 seeds × 5 folds, discretising inside each fold. From the experiment directory:</p>
+                <p class="l-es">Una orden ejecuta un clasificador en un dataset: las 5 semillas × 5 particiones, discretizando dentro de cada fold. Desde el directorio del experimento:</p>
+<pre><code># the four classifiers on one dataset
+for m in XA1DE XA2DE XBAODE XBA2DE; do
+    b_main -m $m -d steel-plates-fault --discretize --discretize-algo pkilog --stratified --no-train-score --save
+done
+
+# the ablation variants of BoostA2DE
+b_main -m XBA2DE -d steel-plates-fault --discretize --discretize-algo pkilog --stratified --no-train-score --save \
+       --hyperparameters '{"beta": 0}'        # also {"beta": 5}, {"order": "rand"}, {"weightless": true}
+
+b_list results                                 # the results saved in results/</code></pre>
+                <p class="l-en">The accuracy of each fold has to match the published one (the <a href="results.html#datasets">by-fold table</a> of the Results page, or
+                    <code>scores_test</code> in the result files). The partitions depend only on the seed, and the four algorithms are deterministic. The
+                    execution was compiled with GCC on Linux; with another compiler or standard library the last decimals can differ. Times depend on the
+                    machine and on its load, and are not expected to match.</p>
+                <p class="l-es">El acierto de cada fold tiene que coincidir con el publicado (la <a href="results.html#datasets">tabla por fold</a> de la página de resultados, o
+                    <code>scores_test</code> en los ficheros de resultados). Las particiones dependen solo de la semilla, y los cuatro algoritmos son deterministas. La
+                    ejecución se compiló con GCC en Linux; con otro compilador u otra biblioteca estándar pueden diferir los últimos decimales. Los tiempos dependen
+                    de la máquina y de su carga, y no se espera que coincidan.</p>
+                <p class="l-en"><strong>Memory.</strong> AODE, BoostAODE and BoostA2DE need less than 4 GB per process on every dataset. A2DE is the limit:</p>
+                <p class="l-es"><strong>Memoria.</strong> AODE, BoostAODE y BoostA2DE necesitan menos de 4 GB por proceso en todos los datasets. El límite lo pone A2DE:</p>
+                <div class="table-wrapper" id="rep-memory"></div>
+
+                <!-- ============================ FULL ============================ -->
+                <h2 id="full" data-i18n="rep.toc.full"></h2>
+                <p class="l-en">The second execution was one Slurm job on one node used exclusively (two AMD EPYC 9655, 384 logical CPUs, 377 GiB of RAM, Rocky Linux 8.9),
+                    driven by <a href="replication/jobs/exclusive2.sh"><code>replication/jobs/exclusive2.sh</code></a>. The script is published as it ran, except
+                    for the line with the e-mail address for the notifications of Slurm. It runs two loops in parallel:</p>
+                <p class="l-es">La segunda ejecución fue un único trabajo de Slurm en un nodo en exclusiva (dos AMD EPYC 9655, 384 CPUs lógicas, 377 GiB de RAM, Rocky Linux 8.9),
+                    dirigido por <a href="replication/jobs/exclusive2.sh"><code>replication/jobs/exclusive2.sh</code></a>. El script se publica tal como se ejecutó, salvo
+                    la línea con la dirección de correo para los avisos de Slurm. Ejecuta dos bucles en paralelo:</p>
+                <ul class="l-en">
+                    <li>the eight high-memory datasets of A2DE, one at a time, with <code>b_main</code> bound to 8 logical CPUs;</li>
+                    <li>everything else with <code>mpirun -np 40 b_grid experiment</code>, each process bound to 8 logical CPUs, in batches of 10 datasets
+                        (<code>replication/jobs/lotes/</code>) in rotation; a launch starts only if the available memory covers its declared need.</li>
+                </ul>
+                <ul class="l-es">
+                    <li>los ocho datasets de más memoria de A2DE, de uno en uno, con <code>b_main</code> atado a 8 CPUs lógicas;</li>
+                    <li>todo lo demás con <code>mpirun -np 40 b_grid experiment</code>, cada proceso atado a 8 CPUs lógicas, en lotes de 10 datasets
+                        (<code>replication/jobs/lotes/</code>) en rotación; un lanzamiento solo arranca si la memoria disponible cubre la necesidad que declara.</li>
+                </ul>
+<pre><code># a batch of a light series, as the driver launches it
+mpirun -np 40 --use-hwthread-cpus --map-by slot:PE=8 --bind-to hwthread \
+    b_grid experiment -m XBA2DE --discretize --discretize-algo pkilog --stratified --no-train-score --save \
+    --hyperparameters '{}' --datasets-file lotes/light-1.txt --title "S4 BoostA2DE | S4-1"
+
+# the whole execution on a Slurm cluster (edit the node, the partition and PROJECT_DIR first)
+cd jobs &amp;&amp; sbatch exclusive2.sh</code></pre>
+                <p class="l-en">The driver starts with a smoke test that checks the versions of Platform and BayesNet and the binding of the processes. If the job
+                    dies it can be submitted again: the launches already finished are skipped. The record of the execution
+                    (<a href="replication/jobs/registro_e2.tsv"><code>registro_e2.tsv</code></a>, one line per start and end of each launch) and its log
+                    (<a href="replication/jobs/excl2-270549.txt"><code>excl2-270549.txt</code></a>) are published too. These are the 40 launches and what each one took:</p>
+                <p class="l-es">El conductor empieza con una prueba de humo que comprueba las versiones de Platform y de BayesNet y el anclaje de los procesos. Si el trabajo
+                    muere se puede volver a enviar: los lanzamientos ya terminados se saltan. El registro de la ejecución
+                    (<a href="replication/jobs/registro_e2.tsv"><code>registro_e2.tsv</code></a>, una línea por inicio y fin de cada lanzamiento) y su log
+                    (<a href="replication/jobs/excl2-270549.txt"><code>excl2-270549.txt</code></a>) también están publicados. Estos son los 40 lanzamientos y lo que tardó cada uno:</p>
+                <div class="table-wrapper" id="rep-launches"></div>
+                <p class="table-note" id="rep-launches-note"></p>
+                <p class="l-en">When it ends, the analysis is the one of the <a href="#analysis">first section</a>, pointing <code>--results</code> and <code>--datasets</code>
+                    to the experiment directory. The analysis only reads the result files whose title starts with <code>E2</code>, the mark of the second execution;
+                    the driver writes it.</p>
+                <p class="l-es">Al terminar, el análisis es el de la <a href="#analysis">primera sección</a>, apuntando <code>--results</code> y <code>--datasets</code>
+                    al directorio del experimento. El análisis solo lee los ficheros de resultados cuyo título empieza por <code>E2</code>, la marca de la segunda
+                    ejecución; la escribe el conductor.</p>
+
+                <h2 id="web" data-i18n="rep.toc.web"></h2>
+                <p class="l-en">This site is static: HTML, CSS and JavaScript with no build step. The numbers it shows are in four JSON files of <code>data/</code>,
+                    generated by <code>generate_data.py</code>, which calls the functions of the analysis script; <code>check_data.py</code> regenerates them and
+                    compares them with the ones served and with the output of the analysis.</p>
+                <p class="l-es">Este sitio es estático: HTML, CSS y JavaScript sin paso de compilación. Los números que muestra están en cuatro ficheros JSON de <code>data/</code>,
+                    generados por <code>generate_data.py</code>, que llama a las funciones del script de análisis; <code>check_data.py</code> los regenera y
+                    los compara con los servidos y con la salida del análisis.</p>
+<pre><code>.venv/bin/python generate_data.py
+.venv/bin/python check_data.py
+python3 -m http.server 8000      # http://localhost:8000</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/replicate.js"></script>
+</body>
+</html>
