@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experimental study of BoostA2DE, a boosted ensemble of two-superparent Bayesian network classifiers: design, results over 40 datasets, ablation and replication.">
+    <title>BoostA2DE — experimental study</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+
+    <main class="container" id="main-content">
+
+        <section class="hero">
+            <h1><span class="accent">BoostA2DE</span><br>
+                <span class="l-en">Boosting ensembles of two-superparent Bayesian classifiers</span>
+                <span class="l-es">Boosting de ensembles de clasificadores bayesianos con dos superpadres</span>
+            </h1>
+            <p class="lead l-en">A2DE averages one sub-model for every pair of attributes: with <em>n</em> attributes that is n(n−1)/2 sub-models, and
+                its memory grows until it cannot be run at all. BoostA2DE builds the same kind of sub-model one at a time,
+                choosing the pairs with boosting and stopping when the ensemble no longer improves. This site holds the complete
+                experimental study: its design, every result over 40 datasets, the ablation of its components and what is needed to replicate it.</p>
+            <p class="lead l-es">A2DE promedia un submodelo por cada par de atributos: con <em>n</em> atributos son n(n−1)/2 submodelos, y su
+                memoria crece hasta que no se puede ejecutar. BoostA2DE construye el mismo tipo de submodelo de uno en uno,
+                eligiendo los pares con boosting y deteniéndose cuando el ensemble deja de mejorar. Este sitio recoge el estudio
+                experimental completo: su diseño, todos los resultados sobre 40 datasets, la ablación de sus componentes y lo necesario para replicarlo.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="results.html" data-i18n="home.btnResults"></a>
+                <a class="btn btn-secondary" href="design.html" data-i18n="home.btnDesign"></a>
+                <a class="btn btn-secondary" href="replicate.html" data-i18n="home.btnReplicate"></a>
+            </div>
+        </section>
+
+        <div class="grid-4 section" id="home-stats"></div>
+
+        <section class="section">
+            <div class="section-header"><h2 class="section-title" data-i18n="home.clfTitle"></h2></div>
+            <div class="card"><div class="card-body">
+                <div class="table-wrapper" id="home-classifiers"></div>
+                <p class="table-note" data-i18n-html="home.clfNote"></p>
+            </div></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><h2 class="section-title" data-i18n="home.rqTitle"></h2></div>
+            <div class="rq-list" id="home-rqs"></div>
+            <p class="table-note" data-i18n-html="home.rqNote"></p>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><h2 class="section-title" data-i18n="home.exploreTitle"></h2></div>
+            <div class="grid-3" id="home-links"></div>
+        </section>
+
+        <section class="section">
+            <div class="note">
+                <strong data-i18n="home.dataTitle"></strong>
+                <span class="l-en">The 40 datasets, exactly as they were fed to the experiment, are published on Zenodo:
+                    <a class="design-link" href="https://doi.org/10.5281/zenodo.24691391" target="_blank" rel="noopener">doi:10.5281/zenodo.24691391</a>.
+                    The raw result files, the analysis script and the job scripts are in the
+                    <a class="design-link" href="https://github.com/rmontanana/boosta2de" target="_blank" rel="noopener">repository of this site</a>.</span>
+                <span class="l-es">Los 40 datasets, tal como entraron en el experimento, están publicados en Zenodo:
+                    <a class="design-link" href="https://doi.org/10.5281/zenodo.24691391" target="_blank" rel="noopener">doi:10.5281/zenodo.24691391</a>.
+                    Los ficheros de resultados, el script de análisis y los scripts de ejecución están en el
+                    <a class="design-link" href="https://github.com/rmontanana/boosta2de" target="_blank" rel="noopener">repositorio de este sitio</a>.</span>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

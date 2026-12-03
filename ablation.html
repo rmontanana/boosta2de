@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ablation — BoostA2DE</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="ablation">
+    <main class="container" id="main-content">
+        <div class="page-header">
+            <h1 data-i18n="abl.header"></h1>
+            <p data-i18n="abl.subtitle"></p>
+        </div>
+
+        <section class="section">
+            <div class="card"><div class="card-header"><h3 data-i18n="abl.intro.title"></h3><span class="badge badge-warning">RQ5 · H5</span></div>
+            <div class="card-body prose" style="max-width:none">
+                <p class="l-en">BoostA2DE has two components that can be switched off. The first is the <strong>order in which the pairs of
+                    attributes are tried</strong>: by default they are ranked by a score that adds the weighted mutual information of each
+                    attribute of the pair with the class and β times their joint relevance; β = 0 keeps only the marginal sum, β = 5 gives
+                    most of the weight to the joint term, and <code>order=rand</code> ignores the score and tries the pairs at random. The second is
+                    the <strong>boosting weights</strong>: with <code>weightless=true</code> there is no AdaBoost step, the instances keep
+                    uniform weights and every sub-model votes the same. Each variant is a complete run over the 40 datasets, with the same
+                    partitions as the default configuration, which is the control.</p>
+                <p class="l-es">BoostA2DE tiene dos componentes que se pueden desactivar. El primero es el <strong>orden en que se prueban los
+                    pares de atributos</strong>: por defecto se ordenan con una puntuación que suma la información mutua ponderada de cada atributo
+                    del par con la clase y β veces su relevancia conjunta; β = 0 deja solo la suma marginal, β = 5 da casi todo el peso al término
+                    conjunto y <code>order=rand</code> ignora la puntuación y prueba los pares al azar. El segundo son los <strong>pesos del
+                    boosting</strong>: con <code>weightless=true</code> no hay paso de AdaBoost, las instancias conservan pesos uniformes y todos
+                    los submodelos votan igual. Cada variante es una ejecución completa sobre los 40 datasets, con las mismas particiones que la
+                    configuración por defecto, que es el control.</p>
+            </div></div>
+        </section>
+
+        <div class="grid-4 section" id="abl-stats"></div>
+
+        <section class="section">
+            <div class="section-header"><h2 class="section-title" data-i18n="abl.cfg.title"></h2></div>
+            <div class="cfg-grid" id="abl-configs"></div>
+        </section>
+
+        <section class="section">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="abl.table.title"></h3><span class="badge badge-accent" data-i18n="abl.table.badge"></span></div>
+                <div class="card-body">
+                    <div class="table-wrapper" id="abl-table"></div>
+                    <p class="table-note" id="abl-friedman"></p>
+                    <p class="table-note" id="abl-weightless"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section grid-2">
+            <div class="card"><div class="card-body">
+                <div class="chart-card-head"><h3 data-i18n="abl.chart.ranks"></h3>
+                    <button class="btn btn-secondary btn-sm" data-png="abl-chart-ranks" data-i18n="common.downloadPNG"></button></div>
+                <div class="chart-box"><canvas id="abl-chart-ranks"></canvas></div>
+                <p class="chart-desc" data-i18n="abl.chart.ranksDesc"></p>
+            </div></div>
+            <div class="card"><div class="card-body">
+                <div class="chart-card-head"><h3 data-i18n="abl.chart.means"></h3>
+                    <button class="btn btn-secondary btn-sm" data-png="abl-chart-means" data-i18n="common.downloadPNG"></button></div>
+                <div class="chart-box"><canvas id="abl-chart-means"></canvas></div>
+                <p class="chart-desc" data-i18n="abl.chart.meansDesc"></p>
+            </div></div>
+        </section>
+
+        <section class="section">
+            <div class="card"><div class="card-body">
+                <div class="chart-card-head"><h3 data-i18n="abl.chart.diff"></h3>
+                    <select id="abl-variant" style="width:auto"></select>
+                    <select id="abl-diff-metric" style="width:auto"></select>
+                    <button class="btn btn-secondary btn-sm" data-png="abl-chart-diff" data-i18n="common.downloadPNG"></button></div>
+                <div class="chart-box chart-box--tall"><canvas id="abl-chart-diff"></canvas></div>
+                <p class="chart-desc" data-i18n="abl.chart.diffDesc"></p>
+            </div></div>
+        </section>
+
+        <section class="section">
+            <div class="section-header"><h2 class="section-title" data-i18n="abl.ds.title"></h2></div>
+            <div class="controls-bar">
+                <select id="abl-metric" style="width:auto"></select>
+                <div class="radio-group">
+                    <input type="radio" name="band" id="band-all" value="all" checked><label for="band-all" data-i18n="common.all"></label>
+                    <input type="radio" name="band" id="band-A" value="A"><label for="band-A" data-i18n="common.bandA"></label>
+                    <input type="radio" name="band" id="band-B" value="B"><label for="band-B" data-i18n="common.bandB"></label>
+                </div>
+                <div class="flex-1"></div>
+                <button class="btn btn-secondary btn-sm" id="abl-export"><span data-i18n="common.exportCSV"></span></button>
+            </div>
+            <div class="table-wrapper" id="abl-datasets"></div>
+            <p class="table-note" data-i18n="abl.ds.note"></p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/chart-common.js"></script>
+    <script src="js/ablation.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results — BoostA2DE</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="results">
+    <main class="container" id="main-content">
+        <div class="page-header">
+            <h1 data-i18n="res.header"></h1>
+            <p data-i18n="res.subtitle"></p>
+        </div>
+
+        <div class="subnav" id="res-subnav"></div>
+
+        <section class="section anchor" id="summary">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="res.summary.title"></h3><span class="badge badge-accent" data-i18n="res.summary.badge"></span></div>
+                <div class="card-body"><div class="table-wrapper" id="tbl-summary"></div><p class="table-note" data-i18n-html="res.summary.note"></p></div>
+            </div>
+        </section>
+
+        <section class="section anchor" id="pairwise">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="res.pair.title"></h3><span class="badge badge-accent">RQ1 · RQ2 · RQ3</span></div>
+                <div class="card-body">
+                    <div class="table-wrapper" id="tbl-pairwise"></div>
+                    <p class="table-note" data-i18n-html="res.pair.note"></p>
+                    <h4 class="mt-lg mb-sm" data-i18n="res.pair.bayesTitle"></h4>
+                    <div class="table-wrapper" id="tbl-bayes"></div>
+                    <p class="table-note" data-i18n-html="res.pair.bayesNote"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section anchor" id="clc">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="res.clc.title"></h3><span class="badge badge-accent">RQ1 · H4</span></div>
+                <div class="card-body">
+                    <div class="table-wrapper" id="tbl-clc"></div>
+                    <p class="table-note" data-i18n-html="res.clc.note"></p>
+                    <p class="table-note" id="clc-breakeven"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section anchor" id="friedman">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="res.fried.title"></h3><span class="badge badge-info">RQ4</span></div>
+                <div class="card-body"><div id="tbl-friedman"></div><p class="table-note" data-i18n-html="res.fried.note"></p></div>
+            </div>
+        </section>
+
+        <section class="section anchor" id="bands">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="res.bands.title"></h3><span class="badge badge-neutral">RQ6</span></div>
+                <div class="card-body"><div class="table-wrapper" id="tbl-bands"></div><p class="table-note" id="bands-note"></p></div>
+            </div>
+        </section>
+
+        <section class="section anchor" id="times">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="res.times.title"></h3><span class="badge badge-neutral">RQ7</span></div>
+                <div class="card-body"><div class="table-wrapper" id="tbl-times"></div><p class="table-note" data-i18n-html="res.times.note"></p></div>
+            </div>
+        </section>
+
+        <section class="section anchor" id="complementary">
+            <div class="card">
+                <div class="card-header"><h3 data-i18n="res.comp.title"></h3><span class="badge badge-neutral" data-i18n="res.comp.badge"></span></div>
+                <div class="card-body">
+                    <div class="table-wrapper" id="tbl-comp"></div>
+                    <p class="table-note" data-i18n-html="res.comp.note"></p>
+                    <h4 class="mt-lg mb-sm" data-i18n="res.imb.title"></h4>
+                    <div class="table-wrapper" id="tbl-imbalanced"></div>
+                    <p class="table-note" data-i18n-html="res.imb.note"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section anchor" id="datasets">
+            <div class="section-header"><h2 class="section-title" data-i18n="res.ds.title"></h2></div>
+            <div class="tab-group">
+                <button class="tab-item active" data-tab="summary"><span data-i18n="res.ds.tabSummary"></span></button>
+                <button class="tab-item" data-tab="folds"><span data-i18n="res.ds.tabFolds"></span></button>
+            </div>
+            <div class="controls-bar">
+                <div class="form-group" id="ctl-metric" style="flex-direction:row; align-items:center; gap:8px;">
+                    <label class="form-label" for="metric-select" style="white-space:nowrap; margin:0;" data-i18n="res.ds.metric"></label>
+                    <select id="metric-select"></select>
+                </div>
+                <div class="form-group" id="ctl-series" style="flex-direction:row; align-items:center; gap:8px; display:none">
+                    <label class="form-label" for="series-select" style="white-space:nowrap; margin:0;" data-i18n="common.classifier"></label>
+                    <select id="series-select"></select>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" name="band" id="band-all" value="all" checked><label for="band-all" data-i18n="common.all"></label>
+                    <input type="radio" name="band" id="band-A" value="A"><label for="band-A" data-i18n="common.bandA"></label>
+                    <input type="radio" name="band" id="band-B" value="B"><label for="band-B" data-i18n="common.bandB"></label>
+                </div>
+                <div class="flex-1"></div>
+                <input type="search" id="search-input" data-i18n-placeholder="common.search" style="max-width:220px">
+                <button class="btn btn-secondary btn-sm" id="export-csv"><span data-i18n="common.exportCSV"></span></button>
+            </div>
+            <div class="table-wrapper" id="tbl-datasets"></div>
+            <div id="ds-pagination"></div>
+            <p class="table-note" id="ds-note"></p>
+        </section>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/results.js"></script>
+</body>
+</html>
