@@ -20,6 +20,7 @@ output, so the study can be checked and replicated from here.
 | `results.html` | Summary by classifier, paired comparisons (Wilcoxon, Holm, Hodges–Lehmann, non-inferiority, Bayesian), CLC, Friedman, bands, times, complementary measures; table by dataset and by fold with CSV export |
 | `charts.html` | Nine charts (accuracy scatter and differences, critical-difference diagram, compression, model size, CLC, Bayesian posterior, times) with PNG export |
 | `ablation.html` | The five configurations of BoostA2DE: pair-selection criterion (β), random order, boosting without weights |
+| `answers.html` | Answers to the seven research questions, read with the rules of the frozen plan; post hoc observations kept apart |
 | `replicate.html` | Replication at three levels: re-run the analysis, re-run some datasets, repeat the whole execution |
 | `ai-prompt.html` | Builds a prompt with the data of the study to ask an AI assistant |
 
@@ -30,7 +31,7 @@ JavaScript, with Chart.js from a CDN; no build step. GitHub Pages serves the
 ## Structure
 
 ```
-index.html, design.html, results.html, charts.html, ablation.html, replicate.html, ai-prompt.html
+index.html, design.html, results.html, charts.html, ablation.html, answers.html, replicate.html, ai-prompt.html
 css/            theme.css, layout.css, components.css (shared look), site.css (this site)
 js/             theme.js, i18n.js, shell.js (navbar, footer, credits), data.js (loading and helpers),
                 chart-common.js and one script per page

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Answers to the seven research questions of the experimental study of BoostA2DE, read with the rules fixed in the frozen analysis plan.">
+    <title>Answers — BoostA2DE</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="answers">
+    <main class="container" id="main-content">
+        <div class="page-header">
+            <h1 data-i18n="ans.header"></h1>
+            <p data-i18n="ans.subtitle"></p>
+        </div>
+
+        <div class="with-toc">
+            <nav class="toc" id="ans-toc"></nav>
+
+            <div class="prose">
+
+                <!-- ============================ HOW TO READ ============================ -->
+                <div class="l-en">
+                    <div class="note"><strong>How to read this page.</strong> Each answer applies the reading rules fixed in the
+                        <a href="design.html#analysis">analysis plan</a>, frozen on 2026-10-31 before any result was seen, to the analysis of the
+                        second execution. What goes beyond those rules was looked at after seeing the data: it appears under
+                        <em>Post hoc observations</em> and is not a conclusion of the study. Every figure comes from the
+                        <a href="results.html">results</a> and <a href="ablation.html">ablation</a> pages and can be recomputed as described in
+                        <a href="replicate.html">Replicate</a>.</div>
+                </div>
+                <div class="l-es">
+                    <div class="note"><strong>Cómo leer esta página.</strong> Cada respuesta aplica al análisis de la segunda ejecución las reglas de
+                        lectura fijadas en el <a href="design.html#analysis">plan de análisis</a>, congelado el 2026-10-31 antes de ver ningún
+                        resultado. Lo que va más allá de esas reglas se miró después de ver los datos: aparece bajo
+                        <em>Observaciones post hoc</em> y no es una conclusión del estudio. Todas las cifras salen de las páginas de
+                        <a href="results.html">resultados</a> y de <a href="ablation.html">ablación</a>, y se pueden recalcular como se describe en
+                        <a href="replicate.html">Replicar</a>.</div>
+                </div>
+
+                <!-- ============================ SUMMARY ============================ -->
+                <h2 id="summary" data-i18n="ans.toc.summary"></h2>
+                <div class="table-wrapper" id="ans-summary"></div>
+
+                <!-- ============================ RQ1 ============================ -->
+                <h2 id="rq1">RQ1. <span data-i18n="ans.q1"></span></h2>
+                <div class="l-en">
+                    <p><strong>Yes, and it exceeds it.</strong> BoostA2DE is not inferior to A2DE in accuracy, it is in fact more accurate, and it
+                        uses 2.67 % of its sub-models. Hypotheses H1, H2 and H4 hold.</p>
+                    <ul>
+                        <li><strong>H1, size.</strong> BoostA2DE keeps on average 2.67 % of the C(n,2) sub-models of A2DE, from 0.003 % in
+                            <code>cnae-9</code> to 20.8 % in <code>gesture-phase</code>. In cells of the probability tables, A2DE is 68 times
+                            larger in median (between 4.8 and 23,558 times). Compression grows with the number of attributes: Spearman's
+                            ρ between T/C(n,2) and n is −0.947. In <code>har</code> and <code>isolet</code> A2DE cannot be run (about 3 TB and
+                            10 TB of memory) and BoostA2DE can.</li>
+                        <li><strong>H2, non-inferiority.</strong> The one-sided test with margin δ = 0.01 rejects inferiority: W = 658,
+                            p = 3.6·10⁻⁶ over 38 datasets.</li>
+                        <li><strong>Superiority (secondary).</strong> The two-sided test also rejects: 31 wins, 0 ties and 7 losses, p = 0.0004
+                            (Holm 0.0012); Hodges–Lehmann +0.0197 [+0.0076, +0.0318]; r = 0.63. Bayesian reading: P(better) = 0.999,
+                            «superior in practice».</li>
+                        <li><strong>H4, trade-off.</strong> In CLC<sub>α</sub> BoostA2DE wins on the 38 datasets for α from 0.5 to 0.9
+                            (p = 7.3·10⁻¹²) and on 31 of 38 at α = 1. Only seven datasets have a break-even α, all between 0.955 and 0.995.</li>
+                    </ul>
+                    <h3>Limits</h3>
+                    <ul>
+                        <li>A2DE is more accurate on seven datasets: <code>mfeat-karhunen</code> (−0.046), <code>mfeat-factors</code> (−0.038),
+                            <code>dota2</code> (−0.032), <code>scene</code> (−0.029), <code>waveform-5000</code> (−0.029), <code>usps</code> (−0.009)
+                            and <code>cnae-9</code> (−0.005).</li>
+                        <li>The boosted models fit their tables with 80 % of each training fold, because the other 20 % is the internal validation
+                            set; A2DE uses the whole fold.</li>
+                        <li>Imbalanced datasets: in <code>volkert</code> balanced accuracy goes the opposite way to accuracy against A2DE
+                            (accuracy +0.041, balanced accuracy −0.036).</li>
+                    </ul>
+                    <p class="evidence">Evidence: <a href="results.html#pairwise">paired comparisons</a>, <a href="results.html#clc">CLC</a>,
+                        <a href="results.html#complementary">complementary measures</a>, <a href="charts.html">charts</a>.</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>Sí, y lo supera.</strong> BoostA2DE no es inferior a A2DE en acierto, de hecho acierta más, y usa el 2,67 % de sus
+                        submodelos. Las hipótesis H1, H2 y H4 se cumplen.</p>
+                    <ul>
+                        <li><strong>H1, tamaño.</strong> BoostA2DE conserva de media el 2,67 % de los C(n,2) submodelos de A2DE, entre el 0,003 % en
+                            <code>cnae-9</code> y el 20,8 % en <code>gesture-phase</code>. En celdas de las tablas de probabilidad, A2DE es 68 veces
+                            mayor en mediana (entre 4,8 y 23.558 veces). La compresión crece con el número de atributos: la ρ de Spearman entre
+                            T/C(n,2) y n es −0,947. En <code>har</code> e <code>isolet</code> A2DE no es ejecutable (unos 3 TB y 10 TB de memoria)
+                            y BoostA2DE sí.</li>
+                        <li><strong>H2, no inferioridad.</strong> El test unilateral con margen δ = 0,01 rechaza la inferioridad: W = 658,
+                            p = 3,6·10⁻⁶ sobre 38 datasets.</li>
+                        <li><strong>Superioridad (secundaria).</strong> El test bilateral también rechaza: 31 victorias, 0 empates y 7 derrotas,
+                            p = 0,0004 (Holm 0,0012); Hodges–Lehmann +0,0197 [+0,0076; +0,0318]; r = 0,63. Lectura bayesiana: P(mejor) = 0,999,
+                            «superior en la práctica».</li>
+                        <li><strong>H4, compromiso.</strong> En CLC<sub>α</sub> BoostA2DE gana en los 38 datasets para α de 0,5 a 0,9
+                            (p = 7,3·10⁻¹²) y en 31 de 38 con α = 1. Solo siete datasets tienen α de equilibrio, todos entre 0,955 y 0,995.</li>
+                    </ul>
+                    <h3>Límites</h3>
+                    <ul>
+                        <li>A2DE acierta más en siete datasets: <code>mfeat-karhunen</code> (−0,046), <code>mfeat-factors</code> (−0,038),
+                            <code>dota2</code> (−0,032), <code>scene</code> (−0,029), <code>waveform-5000</code> (−0,029), <code>usps</code> (−0,009)
+                            y <code>cnae-9</code> (−0,005).</li>
+                        <li>Los modelos con boosting ajustan sus tablas con el 80 % de cada fold de entrenamiento, porque el otro 20 % es el
+                            conjunto de validación interna; A2DE usa el fold entero.</li>
+                        <li>Datasets desbalanceados: en <code>volkert</code> el acierto balanceado va en sentido contrario al acierto frente a
+                            A2DE (acierto +0,041, acierto balanceado −0,036).</li>
+                    </ul>
+                    <p class="evidence">Evidencia: <a href="results.html#pairwise">comparaciones pareadas</a>, <a href="results.html#clc">CLC</a>,
+                        <a href="results.html#complementary">medidas complementarias</a>, <a href="charts.html">gráficos</a>.</p>
+                </div>
+
+                <!-- ============================ RQ2 ============================ -->
+                <h2 id="rq2">RQ2. <span data-i18n="ans.q2"></span></h2>
+                <div class="l-en">
+                    <p><strong>There is no evidence that it adds accuracy. It does not lose accuracy, and the model is about nine times
+                        larger.</strong> Hypothesis H3 does not hold.</p>
+                    <ul>
+                        <li><strong>H3, superiority: not met.</strong> Two-sided Wilcoxon: 21 wins, 2 ties and 17 losses, p = 0.215;
+                            Hodges–Lehmann +0.0036 [−0.0023, +0.0136], with zero inside the interval; r = 0.23.</li>
+                        <li><strong>Bayesian.</strong> P(better) = 0.252, P(equivalent) = 0.741, P(worse) = 0.007. Since
+                            P(equivalent) + P(better) = 0.993 ≥ 0.95, the reading fixed in the plan is «does not lose accuracy». There is no
+                            practical superiority.</li>
+                        <li><strong>Cost.</strong> The model of BoostA2DE has 9.2 times the cells of that of BoostAODE over the 40 datasets
+                            (median per dataset 8.8; between 1.04 and 751). Training takes 9.4 times longer in median. Prediction takes the same
+                            (ratio 1.01).</li>
+                    </ul>
+                    <p>The plan fixed the conclusion for this outcome beforehand: <strong>the additional cost in size is not justified in general
+                        by accuracy.</strong></p>
+                    <h3>Post hoc observations</h3>
+                    <ul>
+                        <li>The effect is heterogeneous. The mean difference (+0.0126) is much larger than the median (+0.0026): a few datasets
+                            with large gains pull it, <code>volkert</code> (+0.146), <code>first-order-theorem-proving</code> (+0.116),
+                            <code>meta_stream_intervals</code> (+0.097), <code>madelon</code> (+0.089) and <code>madeline</code> (+0.081).</li>
+                        <li>In <code>volkert</code> and <code>first-order-theorem-proving</code> the gain comes from BoostAODE hardly building an
+                            ensemble (T = 1.0 and T = 2.2 sub-models on average): it is the behaviour of the AdaBoost.M1 stopping rule with many
+                            classes. It cannot be attributed to the second superparent as such.</li>
+                        <li>The plan expected an advantage on datasets with known interactions (<code>madelon</code>, <code>optdigits</code>,
+                            <code>usps</code>, <code>mfeat-*</code>). It appears only in <code>madelon</code>. In <code>usps</code> (−0.021),
+                            <code>mfeat-karhunen</code> (−0.020), <code>mfeat-factors</code> (−0.018) and <code>optdigits</code> (−0.007)
+                            BoostA2DE is below BoostAODE.</li>
+                        <li>Largest losses: <code>scene</code> (−0.057), <code>isolet</code> (−0.051) and <code>waveform-5000</code> (−0.041).</li>
+                        <li>Imbalanced datasets: in <code>jannis</code> and <code>scene</code> the complementary measures change the reading
+                            against BoostAODE. In <code>scene</code> accuracy falls 0.057 and balanced accuracy rises 0.082; in
+                            <code>jannis</code> accuracy rises 0.010 and balanced accuracy falls 0.031.</li>
+                    </ul>
+                    <p class="evidence">Evidence: <a href="results.html#pairwise">paired comparisons</a>,
+                        <a href="results.html#complementary">complementary measures</a>, <a href="results.html#datasets">table by dataset</a>.</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>No hay evidencia de que aporte acierto. No lo pierde, y el modelo es unas nueve veces mayor.</strong> La hipótesis H3
+                        no se cumple.</p>
+                    <ul>
+                        <li><strong>H3, superioridad: no se cumple.</strong> Wilcoxon bilateral: 21 victorias, 2 empates y 17 derrotas, p = 0,215;
+                            Hodges–Lehmann +0,0036 [−0,0023; +0,0136], con el cero dentro del intervalo; r = 0,23.</li>
+                        <li><strong>Bayesiano.</strong> P(mejor) = 0,252, P(equivalente) = 0,741, P(peor) = 0,007. Como
+                            P(equivalente) + P(mejor) = 0,993 ≥ 0,95, la lectura fijada en el plan es «no pierde acierto». No hay superioridad
+                            práctica.</li>
+                        <li><strong>Coste.</strong> El modelo de BoostA2DE tiene 9,2 veces las celdas del de BoostAODE sumando los 40 datasets
+                            (mediana por dataset 8,8; entre 1,04 y 751). El entrenamiento tarda 9,4 veces más en mediana. La predicción tarda lo
+                            mismo (razón 1,01).</li>
+                    </ul>
+                    <p>El plan fijó de antemano la conclusión para este resultado: <strong>el coste adicional en tamaño no se justifica en general
+                        por el acierto.</strong></p>
+                    <h3>Observaciones post hoc</h3>
+                    <ul>
+                        <li>El efecto es heterogéneo. La diferencia media (+0,0126) es mucho mayor que la mediana (+0,0026): la arrastran unos
+                            pocos datasets con ganancias grandes, <code>volkert</code> (+0,146), <code>first-order-theorem-proving</code> (+0,116),
+                            <code>meta_stream_intervals</code> (+0,097), <code>madelon</code> (+0,089) y <code>madeline</code> (+0,081).</li>
+                        <li>En <code>volkert</code> y <code>first-order-theorem-proving</code> la ganancia viene de que BoostAODE casi no construye
+                            ensemble (T = 1,0 y T = 2,2 submodelos de media): es el comportamiento de la regla de parada de AdaBoost.M1 con muchas
+                            clases. No se puede atribuir al segundo superpadre sin más.</li>
+                        <li>El plan esperaba ventaja en los datasets con interacciones conocidas (<code>madelon</code>, <code>optdigits</code>,
+                            <code>usps</code>, <code>mfeat-*</code>). Solo aparece en <code>madelon</code>. En <code>usps</code> (−0,021),
+                            <code>mfeat-karhunen</code> (−0,020), <code>mfeat-factors</code> (−0,018) y <code>optdigits</code> (−0,007)
+                            BoostA2DE queda por debajo de BoostAODE.</li>
+                        <li>Mayores pérdidas: <code>scene</code> (−0,057), <code>isolet</code> (−0,051) y <code>waveform-5000</code> (−0,041).</li>
+                        <li>Datasets desbalanceados: en <code>jannis</code> y <code>scene</code> las medidas complementarias cambian la lectura
+                            frente a BoostAODE. En <code>scene</code> el acierto baja 0,057 y el acierto balanceado sube 0,082; en
+                            <code>jannis</code> el acierto sube 0,010 y el acierto balanceado baja 0,031.</li>
+                    </ul>
+                    <p class="evidence">Evidencia: <a href="results.html#pairwise">comparaciones pareadas</a>,
+                        <a href="results.html#complementary">medidas complementarias</a>, <a href="results.html#datasets">tabla por dataset</a>.</p>
+                </div>
+
+                <!-- ============================ RQ3 ============================ -->
+                <h2 id="rq3">RQ3. <span data-i18n="ans.q3"></span></h2>
+                <div class="l-en">
+                    <p><strong>It is more accurate.</strong> 26 wins, 1 tie and 13 losses, p = 0.019 (Holm 0.038); Hodges–Lehmann +0.0166
+                        [+0.0032, +0.0328]; r = 0.43. Bayesian reading: P(better) = 0.992, «superior in practice».</p>
+                    <ul>
+                        <li>In size, the model of BoostA2DE has 2.8 times the cells of that of AODE in median, and it is smaller on 8 of the 40
+                            datasets.</li>
+                        <li>It clearly loses on <code>isolet</code> (−0.061), <code>waveform-5000</code> (−0.050) and
+                            <code>mfeat-karhunen</code> (−0.049).</li>
+                    </ul>
+                    <p class="evidence">Evidence: <a href="results.html#pairwise">paired comparisons</a>.</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>Lo supera en acierto.</strong> 26 victorias, 1 empate y 13 derrotas, p = 0,019 (Holm 0,038); Hodges–Lehmann +0,0166
+                        [+0,0032; +0,0328]; r = 0,43. Lectura bayesiana: P(mejor) = 0,992, «superior en la práctica».</p>
+                    <ul>
+                        <li>En tamaño, el modelo de BoostA2DE tiene 2,8 veces las celdas del de AODE en mediana, y es menor en 8 de los 40
+                            datasets.</li>
+                        <li>Pierde con claridad en <code>isolet</code> (−0,061), <code>waveform-5000</code> (−0,050) y
+                            <code>mfeat-karhunen</code> (−0,049).</li>
+                    </ul>
+                    <p class="evidence">Evidencia: <a href="results.html#pairwise">comparaciones pareadas</a>.</p>
+                </div>
+
+                <!-- ============================ RQ4 ============================ -->
+                <h2 id="rq4">RQ4. <span data-i18n="ans.q4"></span></h2>
+                <div class="l-en">
+                    <p><strong>With the four models, yes; without A2DE the global test does not reject.</strong></p>
+                    <ul>
+                        <li><strong>Four classifiers, 38 datasets.</strong> F<sub>F</sub> = 8.62, p = 3.4·10⁻⁵. Mean ranks: BoostA2DE 1.92,
+                            BoostAODE 2.24, AODE 2.62, A2DE 3.22. Holm post hoc with BoostA2DE as control: it differs from A2DE
+                            (p = 3.3·10⁻⁵) and from AODE (p = 0.037), not from BoostAODE (p = 0.286).</li>
+                        <li><strong>Three classifiers without A2DE, 40 datasets.</strong> F<sub>F</sub> = 2.91, p = 0.061. According to the plan,
+                            the post hoc is not interpreted.</li>
+                        <li><strong>Sensitivity.</strong> Giving A2DE the worst rank on <code>har</code> and <code>isolet</code> leads to the same
+                            conclusions as with 38 datasets.</li>
+                    </ul>
+                    <p>The global difference depends on A2DE being in the comparison. This agrees with the paired comparisons, which are the ones
+                        that support the conclusions of the study.</p>
+                    <p class="evidence">Evidence: <a href="results.html#friedman">Friedman tests</a>, critical-difference diagram in
+                        <a href="charts.html">charts</a>.</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>Con los cuatro modelos, sí; sin A2DE el test global no rechaza.</strong></p>
+                    <ul>
+                        <li><strong>Cuatro clasificadores, 38 datasets.</strong> F<sub>F</sub> = 8,62, p = 3,4·10⁻⁵. Rangos medios: BoostA2DE 1,92,
+                            BoostAODE 2,24, AODE 2,62, A2DE 3,22. Post hoc de Holm con BoostA2DE como control: difiere de A2DE
+                            (p = 3,3·10⁻⁵) y de AODE (p = 0,037), no de BoostAODE (p = 0,286).</li>
+                        <li><strong>Tres clasificadores sin A2DE, 40 datasets.</strong> F<sub>F</sub> = 2,91, p = 0,061. Según el plan, el post hoc
+                            no se interpreta.</li>
+                        <li><strong>Sensibilidad.</strong> Dar a A2DE el peor rango en <code>har</code> e <code>isolet</code> lleva a las mismas
+                            conclusiones que con 38 datasets.</li>
+                    </ul>
+                    <p>La diferencia global depende de que A2DE esté en la comparación. Es coherente con las comparaciones pareadas, que son las
+                        que sostienen las conclusiones del estudio.</p>
+                    <p class="evidence">Evidencia: <a href="results.html#friedman">tests de Friedman</a>, diagrama de diferencia crítica en
+                        <a href="charts.html">gráficos</a>.</p>
+                </div>
+
+                <!-- ============================ RQ5 ============================ -->
+                <h2 id="rq5">RQ5. <span data-i18n="ans.q5"></span></h2>
+                <div class="l-en">
+                    <p><strong>No variant differs from the default configuration (β = 1) after Holm's correction. Without weights the ensemble
+                        does not fall below A2DE:</strong> the first part of H5 holds and the second does not.</p>
+                    <ul>
+                        <li><strong>Accuracy.</strong> Friedman over the five variants rejects (F<sub>F</sub> = 3.06, p = 0.019), but no variant
+                            differs from β = 1 after Holm: β = 0, p = 0.208; β = 5, p = 0.944; <code>order=rand</code>, p = 0.093;
+                            <code>weightless</code>, p = 0.053.</li>
+                        <li><strong>Sub-models.</strong> There are no differences in T (F<sub>F</sub> = 1.66, p = 0.162).</li>
+                        <li><strong>H5, first part: holds.</strong> β = 1 is not worse than β = 0, β = 5 or the random order. β = 5 is practically
+                            tied with β = 1 in mean rank (2.54 against 2.56).</li>
+                        <li><strong>H5, second part: does not hold.</strong> It was expected that without weights accuracy would fall below that of
+                            A2DE, as observed in the BoostAODE study. The opposite happens: <code>weightless</code> beats A2DE, 24 wins, 0 ties
+                            and 14 losses, p = 0.010, mean difference +0.0177.</li>
+                    </ul>
+                    <p>Reading fixed in the plan: since no variant of the selection criterion differs significantly, the ordering of the pairs is
+                        secondary and compression is produced by convergence. The reading «the weights are what turns compression into an
+                        advantage» cannot be stated, because <code>weightless</code> does not differ from the control at 0.05.</p>
+                    <h3>Post hoc observations</h3>
+                    <ul>
+                        <li>The global test rejects and two comparisons are close to the threshold (<code>weightless</code> 0.053,
+                            <code>order=rand</code> 0.093). Both have the worst mean ranks (3.44 and 3.33). With 40 datasets power is limited:
+                            «does not differ» is not «is equal».</li>
+                        <li><code>order=rand</code> loses 0.164 in <code>madelon</code>; it wins on 14 datasets and loses on 25.</li>
+                        <li>β = 5 beats β = 1 on 23 datasets and loses on 16; in <code>madelon</code> it gains 0.009.</li>
+                    </ul>
+                    <p class="evidence">Evidence: <a href="ablation.html">ablation</a>.</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>Ninguna variante difiere de la configuración por defecto (β = 1) tras la corrección de Holm. Sin pesos, el ensemble
+                        no cae por debajo de A2DE:</strong> la primera parte de H5 se cumple y la segunda no.</p>
+                    <ul>
+                        <li><strong>Acierto.</strong> Friedman sobre las cinco variantes rechaza (F<sub>F</sub> = 3,06, p = 0,019), pero ninguna
+                            variante difiere de β = 1 tras Holm: β = 0, p = 0,208; β = 5, p = 0,944; <code>order=rand</code>, p = 0,093;
+                            <code>weightless</code>, p = 0,053.</li>
+                        <li><strong>Submodelos.</strong> No hay diferencias en T (F<sub>F</sub> = 1,66, p = 0,162).</li>
+                        <li><strong>H5, primera parte: se cumple.</strong> β = 1 no es peor que β = 0, β = 5 ni el orden aleatorio. β = 5 queda
+                            prácticamente empatado con β = 1 en rango medio (2,54 frente a 2,56).</li>
+                        <li><strong>H5, segunda parte: no se cumple.</strong> Se esperaba que sin pesos el acierto cayera por debajo del de A2DE,
+                            como se observó en el estudio de BoostAODE. Ocurre lo contrario: <code>weightless</code> supera a A2DE, 24 victorias,
+                            0 empates y 14 derrotas, p = 0,010, diferencia media +0,0177.</li>
+                    </ul>
+                    <p>Lectura fijada en el plan: como ninguna variante del criterio de selección difiere significativamente, la ordenación de los
+                        pares es secundaria y la compresión la produce la convergencia. La lectura «los pesos son lo que convierte la compresión en
+                        ventaja» no se puede afirmar, porque <code>weightless</code> no difiere del control al 0,05.</p>
+                    <h3>Observaciones post hoc</h3>
+                    <ul>
+                        <li>El test global rechaza y dos comparaciones quedan cerca del umbral (<code>weightless</code> 0,053,
+                            <code>order=rand</code> 0,093). Las dos tienen los peores rangos medios (3,44 y 3,33). Con 40 datasets la potencia es
+                            limitada: «no difiere» no es «es igual».</li>
+                        <li><code>order=rand</code> pierde 0,164 en <code>madelon</code>; gana en 14 datasets y pierde en 25.</li>
+                        <li>β = 5 gana a β = 1 en 23 datasets y pierde en 16; en <code>madelon</code> gana 0,009.</li>
+                    </ul>
+                    <p class="evidence">Evidencia: <a href="ablation.html">ablación</a>.</p>
+                </div>
+
+                <!-- ============================ RQ6 ============================ -->
+                <h2 id="rq6">RQ6. <span data-i18n="ans.q6"></span></h2>
+                <div class="l-en">
+                    <p><strong>There is no evidence that the advantage differs between bands</strong> (exploratory). What does depend on
+                        dimensionality is compression.</p>
+                    <ul>
+                        <li><strong>Against A2DE</strong> it wins in both: band A 18/0/2 (p = 0.004), band B 13/0/5 (p = 0.034); Mann–Whitney
+                            between bands p = 1.00.</li>
+                        <li><strong>Against BoostAODE</strong> there is no difference in either: band A 12/1/7 (p = 0.134), band B 9/1/10
+                            (p = 0.738); Mann–Whitney p = 0.41.</li>
+                        <li><strong>Against AODE</strong> the difference is significant in band A (p = 0.023) and not in band B (p = 0.277);
+                            Mann–Whitney p = 0.62.</li>
+                        <li>Compression grows with the number of attributes (ρ = −0.947), and A2DE stops being runnable on <code>har</code> and
+                            <code>isolet</code>, both in band B.</li>
+                    </ul>
+                    <p class="evidence">Evidence: <a href="results.html#bands">analysis by band</a>.</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>No hay evidencia de que la ventaja difiera entre bandas</strong> (exploratorio). Lo que sí depende de la
+                        dimensionalidad es la compresión.</p>
+                    <ul>
+                        <li><strong>Frente a A2DE</strong> gana en las dos: banda A 18/0/2 (p = 0,004), banda B 13/0/5 (p = 0,034); Mann–Whitney
+                            entre bandas p = 1,00.</li>
+                        <li><strong>Frente a BoostAODE</strong> no hay diferencia en ninguna: banda A 12/1/7 (p = 0,134), banda B 9/1/10
+                            (p = 0,738); Mann–Whitney p = 0,41.</li>
+                        <li><strong>Frente a AODE</strong> la diferencia es significativa en la banda A (p = 0,023) y no en la B (p = 0,277);
+                            Mann–Whitney p = 0,62.</li>
+                        <li>La compresión crece con el número de atributos (ρ = −0,947), y A2DE deja de ser ejecutable en <code>har</code> e
+                            <code>isolet</code>, los dos de la banda B.</li>
+                    </ul>
+                    <p class="evidence">Evidencia: <a href="results.html#bands">análisis por bandas</a>.</p>
+                </div>
+
+                <!-- ============================ RQ7 ============================ -->
+                <h2 id="rq7">RQ7. <span data-i18n="ans.q7"></span></h2>
+                <div class="l-en">
+                    <p><strong>BoostA2DE trains in a time of the same order as A2DE and about nine times that of BoostAODE; it predicts about
+                        fifty times faster than A2DE.</strong> Descriptive: times per fold measured on one node under the concurrent load of the
+                        experiment itself.</p>
+                </div>
+                <div class="l-es">
+                    <p><strong>BoostA2DE entrena en un tiempo del orden del de A2DE y unas nueve veces el de BoostAODE; predice unas cincuenta veces
+                        más rápido que A2DE.</strong> Descriptivo: tiempos por fold medidos en un nodo con la carga concurrente del propio
+                        experimento.</p>
+                </div>
+                <div class="table-wrapper" id="ans-times"></div>
+                <div class="l-en">
+                    <ul>
+                        <li><strong>Against A2DE.</strong> Training takes 0.85 times that of A2DE in median per dataset, but between 0.02 and 36
+                            times depending on the dataset: it is not uniformly faster. Prediction is 48 times faster in median.</li>
+                        <li><strong>Against BoostAODE.</strong> It trains 9.4 times slower in median and predicts in the same time.</li>
+                        <li><strong>Where A2DE cannot be run,</strong> BoostA2DE trains in 42 minutes per fold (<code>har</code>) and 77 minutes
+                            per fold (<code>isolet</code>).</li>
+                    </ul>
+                    <p class="evidence">Evidence: <a href="results.html#times">times</a>.</p>
+                </div>
+                <div class="l-es">
+                    <ul>
+                        <li><strong>Frente a A2DE.</strong> El entrenamiento tarda 0,85 veces el de A2DE en mediana por dataset, pero entre 0,02 y
+                            36 veces según el dataset: no es uniformemente más rápido. La predicción es 48 veces más rápida en mediana.</li>
+                        <li><strong>Frente a BoostAODE.</strong> Entrena 9,4 veces más lento en mediana y predice en el mismo tiempo.</li>
+                        <li><strong>Donde A2DE no es ejecutable,</strong> BoostA2DE entrena en 42 minutos por fold (<code>har</code>) y 77 minutos
+                            por fold (<code>isolet</code>).</li>
+                    </ul>
+                    <p class="evidence">Evidencia: <a href="results.html#times">tiempos</a>.</p>
+                </div>
+
+                <!-- ============================ OVERALL ============================ -->
+                <h2 id="overall" data-i18n="ans.toc.overall"></h2>
+                <div class="l-en">
+                    <p>BoostA2DE makes the two-superparent model usable: it matches and exceeds the accuracy of A2DE with a small fraction of its
+                        sub-models, and it runs where A2DE cannot. Against the one-superparent boosted ensemble, BoostAODE, the study finds no
+                        gain in accuracy that pays for a model nine times larger.</p>
+                    <p>The clearest counterexample is <code>isolet</code>: BoostA2DE can be run where A2DE cannot, but its accuracy is 0.854
+                        against 0.915 for AODE and 0.905 for BoostAODE.</p>
+                </div>
+                <div class="l-es">
+                    <p>BoostA2DE hace utilizable el modelo de dos superpadres: iguala y supera el acierto de A2DE con una pequeña fracción de sus
+                        submodelos, y se ejecuta donde A2DE no puede. Frente al ensemble con boosting de un superpadre, BoostAODE, el estudio no
+                        encuentra una ganancia de acierto que compense un modelo nueve veces mayor.</p>
+                    <p>El contraejemplo más claro es <code>isolet</code>: BoostA2DE es ejecutable donde A2DE no lo es, pero acierta 0,854 frente a
+                        0,915 de AODE y 0,905 de BoostAODE.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/answers.js"></script>
+</body>
+</html>

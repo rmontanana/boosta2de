@@ -79,7 +79,7 @@ function applyTranslations() { i18n.applyTranslations(); }
 i18n.add({
     en: {
         'nav.home': 'Home', 'nav.design': 'Design', 'nav.results': 'Results', 'nav.charts': 'Charts',
-        'nav.ablation': 'Ablation', 'nav.replicate': 'Replicate', 'nav.ai': 'AI Query',
+        'nav.ablation': 'Ablation', 'nav.answers': 'Answers', 'nav.replicate': 'Replicate', 'nav.ai': 'AI Query',
         'nav.themeTitle': 'Toggle theme',
         'common.loading': 'Loading data...', 'common.error': 'The data could not be loaded.',
         'common.search': 'Search dataset...', 'common.exportCSV': 'Export CSV', 'common.downloadPNG': 'Download PNG',
@@ -100,7 +100,7 @@ i18n.add({
     },
     es: {
         'nav.home': 'Inicio', 'nav.design': 'Diseño', 'nav.results': 'Resultados', 'nav.charts': 'Gráficos',
-        'nav.ablation': 'Ablación', 'nav.replicate': 'Replicar', 'nav.ai': 'Consulta IA',
+        'nav.ablation': 'Ablación', 'nav.answers': 'Respuestas', 'nav.replicate': 'Replicar', 'nav.ai': 'Consulta IA',
         'nav.themeTitle': 'Cambiar tema',
         'common.loading': 'Cargando datos...', 'common.error': 'No se han podido cargar los datos.',
         'common.search': 'Buscar dataset...', 'common.exportCSV': 'Exportar CSV', 'common.downloadPNG': 'Descargar PNG',

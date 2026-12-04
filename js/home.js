@@ -26,6 +26,7 @@ i18n.add({
         'home.link.results': 'Summary by classifier, paired comparisons, CLC, Friedman tests, bands, times and the full table by dataset and by fold.',
         'home.link.charts': 'Scatter plots, critical-difference diagram, compression, model size, CLC profiles, Bayesian posteriors and times.',
         'home.link.ablation': 'Five configurations of BoostA2DE: the pair-selection criterion (β), random order and boosting without weights.',
+        'home.link.answers': 'The answer to each of the seven research questions, with its evidence, its limits and what was observed post hoc.',
         'home.link.replicate': 'Software versions, datasets with checksums, commands for every series, resources needed and the expected output.',
         'home.link.ai': 'Build a prompt with the data of the study to ask an AI assistant about it.',
         'home.dataTitle': 'Data and code. '
@@ -56,17 +57,15 @@ i18n.add({
         'home.link.results': 'Resumen por clasificador, comparaciones pareadas, CLC, tests de Friedman, bandas, tiempos y la tabla completa por dataset y por fold.',
         'home.link.charts': 'Dispersión, diagrama de diferencia crítica, compresión, tamaño del modelo, perfiles de CLC, posteriores bayesianas y tiempos.',
         'home.link.ablation': 'Cinco configuraciones de BoostA2DE: el criterio de selección de pares (β), el orden aleatorio y el boosting sin pesos.',
+        'home.link.answers': 'La respuesta a cada una de las siete preguntas de investigación, con su evidencia, sus límites y lo observado post hoc.',
         'home.link.replicate': 'Versiones del software, datasets con sumas de comprobación, órdenes de cada serie, recursos necesarios y salida esperada.',
         'home.link.ai': 'Construye un prompt con los datos del estudio para preguntar a un asistente de IA.',
         'home.dataTitle': 'Datos y código. '
     }
 });
 
-const RQS = [
-    ['RQ1', 'conf', 'results.html#pairwise'], ['RQ2', 'conf', 'results.html#pairwise'], ['RQ3', 'sec', 'results.html#pairwise'],
-    ['RQ4', 'sec', 'results.html#friedman'], ['RQ5', 'abl', 'ablation.html'], ['RQ6', 'exp', 'results.html#bands'],
-    ['RQ7', 'desc', 'results.html#times']
-];
+const RQS = [['RQ1', 'conf'], ['RQ2', 'conf'], ['RQ3', 'sec'], ['RQ4', 'sec'], ['RQ5', 'abl'], ['RQ6', 'exp'], ['RQ7', 'desc']]
+    .map(([id, kind]) => [id, kind, 'answers.html#' + id.toLowerCase()]);
 const RQ_BADGE = { conf: 'badge-accent', sec: 'badge-info', abl: 'badge-warning', exp: 'badge-neutral', desc: 'badge-neutral' };
 
 function renderHome() {
@@ -100,7 +99,7 @@ function renderHome() {
 
     document.getElementById('home-links').innerHTML =
         [['design', 'design.html'], ['results', 'results.html'], ['charts', 'charts.html'], ['ablation', 'ablation.html'],
-            ['replicate', 'replicate.html'], ['ai', 'ai-prompt.html']]
+            ['answers', 'answers.html'], ['replicate', 'replicate.html'], ['ai', 'ai-prompt.html']]
             .map(([id, href]) => `<a class="link-card" href="${href}"><h3>${t('nav.' + id)}</h3><p>${t('home.link.' + id)}</p></a>`).join('');
 }
 
