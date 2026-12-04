@@ -54,19 +54,28 @@ cd boosta2de</code></pre>
 
 # compare with the published output
 diff out/datos.tsv replication/expected/datos.tsv
-diff &lt;(grep -Ev '"generado"|"entrada_sha256"' out/resultados.json) \
-     &lt;(grep -Ev '"generado"|"entrada_sha256"' replication/expected/resultados.json)
+python3 replication/scripts/compare_analysis.py out/resultados.json
 
-# the data served by this web, regenerated and compared byte for byte
+# the data served by this web, regenerated and compared
 .venv/bin/python check_data.py</code></pre>
-                <p class="l-en">The two <code>diff</code> must print nothing: the analysis is deterministic, including the Bayesian test, whose posterior is
-                    sampled with a fixed seed. The two fields left out are the date of the run and the hash of the list of files read, which in the original run
-                    also listed the files of the first execution, ignored by the analysis. The integrity of the inputs can be checked first: <code>replication/expected/entrada.tsv</code> lists the SHA-256
+                <p class="l-en">The <code>diff</code> must print nothing and the script must end with <code>OK</code>: the analysis is deterministic, including
+                    the Bayesian test, whose posterior is sampled with a fixed seed. The script compares every value of <code>resultados.json</code> with the
+                    published one, leaving out the date of the run and the hash of the list of files read, which in the original run
+                    also listed the files of the first execution, ignored by the analysis. The published output was generated on macOS with Apple silicon.
+                    On another processor or system library the last digit of a p-value can change, so numbers with decimals are compared with a relative
+                    tolerance of 10<sup>−12</sup>: in the check on Linux x86-64, 20 p-values differed, by less than 10<sup>−15</sup> in relative terms, and
+                    the rest, the posterior of the Bayesian test included, were identical; <code>datos.tsv</code> and every number of the report were the same.
+                    The integrity of the inputs can be checked first: <code>replication/expected/entrada.tsv</code> lists the SHA-256
                     of every result file.</p>
-                <p class="l-es">Los dos <code>diff</code> no deben imprimir nada: el análisis es determinista, incluido el test bayesiano, cuya posterior se
-                    muestrea con semilla fija. Los dos campos que se dejan fuera son la fecha de la ejecución y el hash de la lista de ficheros leídos, que en la
-                    ejecución original incluía también los ficheros de la primera ejecución, ignorados por el análisis. Antes se puede comprobar la integridad de la entrada: <code>replication/expected/entrada.tsv</code> lista el SHA-256
-                    de cada fichero de resultados.</p>
+                <p class="l-es">El <code>diff</code> no debe imprimir nada y el script tiene que terminar con <code>OK</code>: el análisis es determinista, incluido
+                    el test bayesiano, cuya posterior se muestrea con semilla fija. El script compara cada valor de <code>resultados.json</code> con el
+                    publicado, dejando fuera la fecha de la ejecución y el hash de la lista de ficheros leídos, que en la ejecución original
+                    incluía también los ficheros de la primera ejecución, ignorados por el análisis. La salida publicada se generó en macOS con Apple silicon.
+                    En otro procesador o con otra biblioteca del sistema puede cambiar el último dígito de un p-valor, así que los números con decimales se
+                    comparan con una tolerancia relativa de 10<sup>−12</sup>: en la comprobación en Linux x86-64 difirieron 20 p-valores, en menos de
+                    10<sup>−15</sup> en términos relativos, y el resto, incluida la posterior del test bayesiano, fue idéntico; <code>datos.tsv</code> y todos
+                    los números del informe salieron iguales. Antes se puede comprobar la integridad de la entrada: <code>replication/expected/entrada.tsv</code>
+                    lista el SHA-256 de cada fichero de resultados.</p>
                 <p class="l-en">The pinned packages install from binary wheels on Linux x86-64 and on macOS with Apple silicon. One of them, <code>httpstan</code>,
                     has no wheel for Linux on ARM, so this level cannot be run there as it is.</p>
                 <p class="l-es">Los paquetes con versión fijada se instalan desde binarios en Linux x86-64 y en macOS con Apple silicon. Uno de ellos, <code>httpstan</code>,
@@ -100,11 +109,18 @@ conan remote add Cimmeria https://conan.rmontanana.es/artifactory/api/conan/Cimm
 cd ..
 git clone https://gitea.rmontanana.es/rmontanana/Platform
 cd Platform
-git checkout 948693d
+git checkout ddc096e        # the 1.1.8 of the experiment plus b_env and the installation fixes
 make release                # the first time it also builds its Python 3.12 environment and Boost
-mkdir -p ~/bin
-make install                # compiles and copies b_main, b_grid, b_list... to ~/bin
+make install                # compiles and copies b_main, b_grid, b_list, b_env... to ~/bin
 cd ..</code></pre>
+                <p class="l-en">The experiment was run with commit <code>948693d</code>. The commit built here, <code>ddc096e</code>, is the same version 1.1.8
+                    with the changes that came out of testing these instructions: <code>make</code> lists the tools that are missing before building,
+                    the reports do not need the Spanish locale of the system, <code>--version</code> works without configuration, and the new command
+                    <code>b_env</code> creates and checks the configuration. Nothing changes in the classifiers, the partitions or the computation of the results.</p>
+                <p class="l-es">El experimento se ejecutó con el commit <code>948693d</code>. El que se compila aquí, <code>ddc096e</code>, es la misma versión 1.1.8
+                    con los cambios que salieron de probar estas instrucciones: <code>make</code> lista las herramientas que faltan antes de compilar,
+                    los informes no necesitan el locale español del sistema, <code>--version</code> funciona sin configuración, y la orden nueva
+                    <code>b_env</code> crea y comprueba la configuración. No cambia nada en los clasificadores, las particiones ni el cálculo de los resultados.</p>
                 <ul class="l-en">
                     <li><code>module load</code> has to be repeated in every new shell, before building and before running <code>mpirun</code>.</li>
                     <li>Conan compiles from source the libraries that have no binary for your compiler, BayesNet among them, with one job per CPU, and
@@ -123,10 +139,12 @@ cd ..</code></pre>
                     <li>Platform construye dentro de su propio directorio el entorno de Python y las bibliotecas de Boost que necesita para otros clasificadores;
                         los cuatro modelos de este estudio no los usan. El directorio tiene que quedarse donde se compiló.</li>
                 </ul>
-                <p class="l-en">These steps, and those of the two following sections, were run from scratch on 2026-12-04 in a clean AlmaLinux 10.3 container
-                    (aarch64, GCC 14.4.1, CMake 3.31.8, Conan 2.35.0, Open MPI 5.0.9). The versions that each classifier declares are written in every result file.</p>
-                <p class="l-es">Estos pasos, y los de las dos secciones siguientes, se ejecutaron desde cero el 2026-12-04 en un contenedor limpio de AlmaLinux 10.3
-                    (aarch64, GCC 14.4.1, CMake 3.31.8, Conan 2.35.0, Open MPI 5.0.9). La versión que declara cada clasificador queda escrita en cada fichero de resultados.</p>
+                <p class="l-en">The commands of this page were run from scratch on 2026-12-04 in a clean AlmaLinux 10.3
+                    container on x86-64 (GCC 14.4.1, CMake 3.31.8, Conan 2.35.0, Open MPI 5.0.9), with Platform at <code>ddc096e</code>; of the full execution, only a batch of two datasets with <code>mpirun -np 4</code>. The steps of this section and of the two following ones were also run on aarch64 with the
+                    commit of the experiment and the same versions of the tools. The versions that each classifier declares are written in every result file.</p>
+                <p class="l-es">Las órdenes de esta página se ejecutaron desde cero el 2026-12-04 en un contenedor limpio de
+                    AlmaLinux 10.3 en x86-64 (GCC 14.4.1, CMake 3.31.8, Conan 2.35.0, Open MPI 5.0.9), con Platform en <code>ddc096e</code>; de la ejecución completa, solo un lote de dos datasets con <code>mpirun -np 4</code>. Los pasos de esta sección y de las dos siguientes se ejecutaron también en aarch64 con el
+                    commit del experimento y las mismas versiones de las herramientas. La versión que declara cada clasificador queda escrita en cada fichero de resultados.</p>
 
                 <!-- ============================ DATA ============================ -->
                 <h2 id="data" data-i18n="rep.toc.data"></h2>
@@ -151,14 +169,27 @@ python3 -m venv .venv
 # all 80 files (40 CSV and 40 metadata) against the published checksums
 (cd datasets &amp;&amp; sha256sum -c ../SHA256SUMS)        # on macOS: shasum -a 256 -c ../SHA256SUMS
 
-# configuration of Platform used in the experiment
-cp ../boosta2de/replication/env.example .env
+# the configuration of Platform: b_env writes .env with that of the experiment and reads the 40 datasets
 mkdir -p results
 export PATH=$HOME/bin:$PATH
-b_main --version            # 1.1.8; Platform reads the .env of the current directory</code></pre>
-                <p class="l-en">In <code>.env</code>, <code>platform</code> is only a label that is written in the result files; the rest fixes the five seeds, the five
+b_main --version            # 1.1.8
+b_env --yes --load-all --set platform=replica --set discretize=1 --set discretize_algo=pkilog \
+      --set seeds="[42, 123, 456, 789, 1024]"</code></pre>
+                <p class="l-en">Platform reads its configuration from the file <code>.env</code> of the directory it is run from. <code>b_env</code> writes it:
+                    <code>--yes</code> takes the default value of every key that is not given with <code>--set</code>, and the format of the datasets
+                    is detected from the directory <code>datasets/</code>. Before writing, it checks every value and, with <code>--load-all</code>,
+                    loads the 40 datasets; it must end with <code>.env written</code>. Without options, <code>b_env</code> asks for each key, and
+                    <code>b_env --check</code> checks the file there is. The result is equivalent to
+                    <a href="replication/env.example"><code>replication/env.example</code></a>, the configuration of the experiment.
+                    In it, <code>platform</code> is only a label that is written in the result files; the rest fixes the five seeds, the five
                     folds, the <code>pkilog</code> discretisation and the smoothing.</p>
-                <p class="l-es">En <code>.env</code>, <code>platform</code> es solo una etiqueta que se escribe en los ficheros de resultados; lo demás fija las cinco semillas,
+                <p class="l-es">Platform lee su configuración del fichero <code>.env</code> del directorio desde el que se ejecuta. <code>b_env</code> lo escribe:
+                    <code>--yes</code> toma el valor por defecto de cada clave que no se da con <code>--set</code>, y el formato de los datasets
+                    se detecta en el directorio <code>datasets/</code>. Antes de escribir comprueba cada valor y, con <code>--load-all</code>,
+                    carga los 40 datasets; tiene que terminar con <code>.env written</code>. Sin opciones, <code>b_env</code> pregunta cada clave, y
+                    <code>b_env --check</code> comprueba el fichero que haya. El resultado equivale a
+                    <a href="replication/env.example"><code>replication/env.example</code></a>, la configuración del experimento.
+                    En él, <code>platform</code> es solo una etiqueta que se escribe en los ficheros de resultados; lo demás fija las cinco semillas,
                     las cinco particiones, la discretización <code>pkilog</code> y el suavizado.</p>
 
                 <!-- ============================ SUBSET ============================ -->
@@ -179,13 +210,13 @@ python3 ../boosta2de/replication/scripts/compare_results.py results</code></pre>
                 <p class="l-en">The accuracy of each fold has to match the published one: the script looks up, in the published result files, the same model,
                     hyperparameters and dataset, compares the 25 values of <code>scores_test</code> and prints <code>OK</code> when they are identical
                     (<code>--tolerance</code> accepts a difference). The partitions depend only on the seed, and the four algorithms are deterministic. The
-                    execution was compiled with GCC 14 on x86-64; in the check of 2026-12-04 on aarch64 the five runs above gave the 25 accuracies
+                    execution was compiled with GCC 14 on x86-64; in the checks of 2026-12-04, on x86-64 and on aarch64, the five runs above gave the 25 accuracies
                     identical to the last digit. With another compiler or standard library the last decimals could differ. Times depend on the
                     machine and on its load, and are not expected to match. The five runs take about half a minute in total.</p>
                 <p class="l-es">El acierto de cada fold tiene que coincidir con el publicado: el script busca en los ficheros de resultados publicados el mismo modelo,
                     hiperparámetros y dataset, compara los 25 valores de <code>scores_test</code> e imprime <code>OK</code> cuando son idénticos
                     (<code>--tolerance</code> admite una diferencia). Las particiones dependen solo de la semilla, y los cuatro algoritmos son deterministas. La
-                    ejecución se compiló con GCC 14 en x86-64; en la comprobación del 2026-12-04 en aarch64 las cinco ejecuciones de arriba dieron los 25 aciertos
+                    ejecución se compiló con GCC 14 en x86-64; en las comprobaciones del 2026-12-04, en x86-64 y en aarch64, las cinco ejecuciones de arriba dieron los 25 aciertos
                     idénticos hasta el último dígito. Con otro compilador u otra biblioteca estándar podrían diferir los últimos decimales. Los tiempos dependen
                     de la máquina y de su carga, y no se espera que coincidan. Las cinco ejecuciones tardan en total alrededor de medio minuto.</p>
                 <p class="l-en"><strong>Memory.</strong> AODE, BoostAODE and BoostA2DE need less than 4 GB per process on every dataset. A2DE is the limit:</p>

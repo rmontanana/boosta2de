@@ -42,7 +42,7 @@ analysis_lib/   stats.py, the analysis script of the experiment (unmodified copy
 replication/    expected/ (output of the analysis), jobs/ (driver, batches, record, log),
                 scripts/ (dataset download, comparison of results), docs/ (frozen analysis plan, dataset provenance), env.example
 generate_data.py   results/ + datasets/ -> data/, calling the functions of analysis_lib/stats.py
-check_data.py      regenerates data/ and compares it byte for byte; compares it with replication/expected/
+check_data.py      regenerates data/ and compares it (byte for byte, or value by value with tolerance); compares it with replication/expected/
 ```
 
 ## Data pipeline

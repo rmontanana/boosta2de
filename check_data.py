@@ -2,8 +2,11 @@
 """Data regression test.
 
 1. Regenerates the JSON of data/ in a temporary directory and compares them
-   byte for byte with the ones served (data/ was not edited by hand and matches
-   the pipeline).
+   with the ones served (data/ was not edited by hand and matches the
+   pipeline). They are identical byte for byte on the system where they were
+   generated; on another one the last digit of a p-value can change, so a file
+   that is not identical is compared value by value with a relative tolerance
+   of 1e-12.
 2. Compares data/analysis.json with replication/expected/resultados.json, the
    output of the analysis of the experiment (the web shows the numbers of the
    report).
@@ -44,6 +47,7 @@ def differences(a, b, path=""):
 
 def main():
     failures = []
+    not_identical = []
     with tempfile.TemporaryDirectory(prefix="boosta2de-data-check-") as tmp:
         generate_data.OUTPUT_DIR = tmp
         generate_data.main()
@@ -54,7 +58,14 @@ def main():
             if not os.path.exists(path):
                 failures.append(f"{name}: missing in data/")
             elif not filecmp.cmp(os.path.join(tmp, name), path, shallow=False):
-                failures.append(f"{name}: differs from the regenerated file")
+                with open(os.path.join(tmp, name), encoding="utf-8") as fh:
+                    new = json.load(fh)
+                with open(path, encoding="utf-8") as fh:
+                    old = json.load(fh)
+                diff = differences(new, old)
+                failures += [f"{name} regenerated vs served {d}" for d in diff[:20]]
+                if not diff:
+                    not_identical.append(name)
         failures += [f"{name}: in data/ but not generated" for name in served if name not in expected]
     with open(os.path.join(DATA_DIR, "analysis.json"), encoding="utf-8") as fh:
         web = json.load(fh)
@@ -72,6 +83,8 @@ def main():
         for f in failures:
             print(f"  - {f}")
         return 1
+    if not_identical:
+        print(f"Not identical byte for byte, but equal within a relative tolerance of 1e-12: {', '.join(not_identical)}")
     print(f"OK: the {len(expected)} JSON of data/ are reproducible and analysis.json matches replication/expected/resultados.json")
     return 0
 
