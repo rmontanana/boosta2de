@@ -20,7 +20,7 @@ i18n.add({
         'ans.a6': 'There is no evidence that the advantage differs between bands. Compression does grow with the number of attributes.',
         'ans.a7': 'BoostA2DE trains in a time of the same order as A2DE and about 9 times that of BoostAODE; it predicts about 50 times faster than A2DE.',
         'ans.kind.conf': 'confirmatory', 'ans.kind.sec': 'secondary', 'ans.kind.abl': 'ablation', 'ans.kind.exp': 'exploratory', 'ans.kind.desc': 'descriptive',
-        'ans.t.trainMed': 'Training, median (s)', 'ans.t.trainMean': 'Training, mean (s)', 'ans.t.predMed': 'Prediction, median (s)', 'ans.t.predMean': 'Prediction, mean (s)',
+        'ans.t.train': 'Training (s)', 'ans.t.pred': 'Prediction (s)', 'ans.t.median': 'median', 'ans.t.mean': 'mean',
         'ans.t.a2de': 'A2DE (38 datasets)'
     },
     es: {
@@ -43,7 +43,7 @@ i18n.add({
         'ans.a6': 'No hay evidencia de que la ventaja difiera entre bandas. La compresión sí crece con el número de atributos.',
         'ans.a7': 'BoostA2DE entrena en un tiempo del orden del de A2DE y unas 9 veces el de BoostAODE; predice unas 50 veces más rápido que A2DE.',
         'ans.kind.conf': 'confirmatoria', 'ans.kind.sec': 'secundaria', 'ans.kind.abl': 'ablación', 'ans.kind.exp': 'exploratoria', 'ans.kind.desc': 'descriptiva',
-        'ans.t.trainMed': 'Entrenamiento, mediana (s)', 'ans.t.trainMean': 'Entrenamiento, media (s)', 'ans.t.predMed': 'Predicción, mediana (s)', 'ans.t.predMean': 'Predicción, media (s)',
+        'ans.t.train': 'Entrenamiento (s)', 'ans.t.pred': 'Predicción (s)', 'ans.t.median': 'mediana', 'ans.t.mean': 'media',
         'ans.t.a2de': 'A2DE (38 datasets)'
     }
 });
@@ -61,8 +61,10 @@ function renderAnswers() {
         <th>${t('ans.col.kind')}</th></tr></thead><tbody>${ANS_KIND.map((k, i) => `<tr><td><a href="#rq${i + 1}"><strong>RQ${i + 1}</strong></a></td>
         <td>${t('ans.a' + (i + 1))}</td><td><span class="badge ${ANS_BADGE[k]}">${t('ans.kind.' + k)}</span></td></tr>`).join('')}</tbody></table>`;
     const dec = v => (v >= 10 ? 1 : 2);
-    document.getElementById('ans-times').innerHTML = `<table class="data-table"><thead><tr><th>${t('common.classifier')}</th>
-        ${['trainMed', 'trainMean', 'predMed', 'predMean'].map(k => `<th class="num">${t('ans.t.' + k)}</th>`).join('')}</tr></thead><tbody>
+    const grp = k => `<th class="num" colspan="2" style="text-align:center">${t('ans.t.' + k)}</th>`;
+    const sub = `<th class="num">${t('ans.t.median')}</th><th class="num">${t('ans.t.mean')}</th>`;
+    document.getElementById('ans-times').innerHTML = `<table class="data-table"><thead>
+        <tr><th rowspan="2">${t('common.classifier')}</th>${grp('train')}${grp('pred')}</tr><tr>${sub}${sub}</tr></thead><tbody>
         ${ANS_TIMES.map(([s, ...v]) => `<tr><td><span class="clf clf--${s}">${s === 'S2' ? t('ans.t.a2de') : SERIES[s].name}</span></td>
         ${v.map(x => `<td class="num">${fmt(x, dec(x))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
