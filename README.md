@@ -40,7 +40,7 @@ results/        the 40 result files of the second execution, as written by Platf
 datasets/       metadata of the 40 datasets, provenance.csv, SHA256SUMS
 analysis_lib/   stats.py, the analysis script of the experiment (unmodified copy), and its requirements
 replication/    expected/ (output of the analysis), jobs/ (driver, batches, record, log),
-                scripts/ (dataset download), docs/ (frozen analysis plan, dataset provenance), env.example
+                scripts/ (dataset download, comparison of results), docs/ (frozen analysis plan, dataset provenance), env.example
 generate_data.py   results/ + datasets/ -> data/, calling the functions of analysis_lib/stats.py
 check_data.py      regenerates data/ and compares it byte for byte; compares it with replication/expected/
 ```

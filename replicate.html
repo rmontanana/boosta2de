@@ -67,6 +67,10 @@ diff &lt;(grep -Ev '"generado"|"entrada_sha256"' out/resultados.json) \
                     muestrea con semilla fija. Los dos campos que se dejan fuera son la fecha de la ejecución y el hash de la lista de ficheros leídos, que en la
                     ejecución original incluía también los ficheros de la primera ejecución, ignorados por el análisis. Antes se puede comprobar la integridad de la entrada: <code>replication/expected/entrada.tsv</code> lista el SHA-256
                     de cada fichero de resultados.</p>
+                <p class="l-en">The pinned packages install from binary wheels on Linux x86-64 and on macOS with Apple silicon. One of them, <code>httpstan</code>,
+                    has no wheel for Linux on ARM, so this level cannot be run there as it is.</p>
+                <p class="l-es">Los paquetes con versión fijada se instalan desde binarios en Linux x86-64 y en macOS con Apple silicon. Uno de ellos, <code>httpstan</code>,
+                    no tiene binario para Linux en ARM, así que este nivel no se puede ejecutar ahí tal cual.</p>
 
                 <!-- ============================ SOFTWARE ============================ -->
                 <h2 id="software" data-i18n="rep.toc.software"></h2>
@@ -75,19 +79,54 @@ diff &lt;(grep -Ev '"generado"|"entrada_sha256"' out/resultados.json) \
                 <p class="l-es">Los clasificadores están en <strong>BayesNet</strong> y los experimentos los ejecuta <strong>Platform</strong>, los dos en C++.
                     Al compilar Platform, Conan descarga lo demás del repositorio público de Conan del autor.</p>
                 <div class="table-wrapper" id="rep-software"></div>
-<pre><code># requirements: a C++20 compiler (GCC 14 was used), CMake, Make, Conan 2 and Open MPI
+                <p class="l-en">Platform needs a C++20 compiler, CMake, Make, Git, Python 3, Conan 2 and Open MPI. These are the commands for a newly installed
+                    AlmaLinux, Rocky Linux or RHEL 10; on another system only the first one changes.</p>
+                <p class="l-es">Platform necesita un compilador de C++20, CMake, Make, Git, Python 3, Conan 2 y Open MPI. Estas son las órdenes para un AlmaLinux,
+                    Rocky Linux o RHEL 10 recién instalado; en otro sistema solo cambia la primera.</p>
+<pre><code># 1. system packages (as root)
+sudo dnf install -y gcc gcc-c++ make cmake git python3 python3-pip diffutils bzip2 which perl unzip \
+                    openmpi openmpi-devel
+
+# 2. open a new shell, so that the "module" command is defined, and put Open MPI in the PATH
+module load mpi/openmpi-$(uname -m)
+mpicxx --version
+
+# 3. Conan 2, with its default profile and the public repository of the author
+python3 -m pip install --user conan          # installs it in ~/.local/bin
+conan profile detect
 conan remote add Cimmeria https://conan.rmontanana.es/artifactory/api/conan/Cimmeria
 
+# 4. Platform 1.1.8, built on BayesNet 1.5.1 (next to the directory boosta2de)
+cd ..
 git clone https://gitea.rmontanana.es/rmontanana/Platform
 cd Platform
-git checkout 948693d        # Platform 1.1.8, built on BayesNet 1.5.1
-make release
-make install                # copies b_main, b_grid, b_list... to ~/bin
-~/bin/b_main --version      # 1.1.8</code></pre>
-                <p class="l-en">Platform builds inside its own directory the Python environment and the Boost libraries it needs for other classifiers; the four
-                    models of this study do not use them. The versions that each classifier declares are written in every result file.</p>
-                <p class="l-es">Platform construye dentro de su propio directorio el entorno de Python y las bibliotecas de Boost que necesita para otros clasificadores;
-                    los cuatro modelos de este estudio no los usan. La versión que declara cada clasificador queda escrita en cada fichero de resultados.</p>
+git checkout 948693d
+make release                # the first time it also builds its Python 3.12 environment and Boost
+mkdir -p ~/bin
+make install                # compiles and copies b_main, b_grid, b_list... to ~/bin
+cd ..</code></pre>
+                <ul class="l-en">
+                    <li><code>module load</code> has to be repeated in every new shell, before building and before running <code>mpirun</code>.</li>
+                    <li>Conan compiles from source the libraries that have no binary for your compiler, BayesNet among them, with one job per CPU, and
+                        each job can take about 2 GB of RAM. If the compiler is killed (<code>Killed signal terminated program cc1plus</code>), limit the
+                        jobs with <code>echo "tools.build:jobs=4" &gt;&gt; ~/.conan2/global.conf</code> and run <code>make release</code> again.</li>
+                    <li>The whole build needs about 5 GB of disk and network access.</li>
+                    <li>Platform builds inside its own directory the Python environment and the Boost libraries it needs for other classifiers; the four
+                        models of this study do not use them. The directory must stay where it was built.</li>
+                </ul>
+                <ul class="l-es">
+                    <li><code>module load</code> hay que repetirlo en cada shell nueva, antes de compilar y antes de ejecutar <code>mpirun</code>.</li>
+                    <li>Conan compila desde el código fuente las bibliotecas que no tienen binario para tu compilador, BayesNet entre ellas, con un trabajo
+                        por CPU, y cada trabajo puede ocupar unos 2 GB de RAM. Si el sistema mata al compilador (<code>Killed signal terminated program cc1plus</code>),
+                        limita los trabajos con <code>echo "tools.build:jobs=4" &gt;&gt; ~/.conan2/global.conf</code> y vuelve a ejecutar <code>make release</code>.</li>
+                    <li>La compilación completa necesita unos 5 GB de disco y acceso a la red.</li>
+                    <li>Platform construye dentro de su propio directorio el entorno de Python y las bibliotecas de Boost que necesita para otros clasificadores;
+                        los cuatro modelos de este estudio no los usan. El directorio tiene que quedarse donde se compiló.</li>
+                </ul>
+                <p class="l-en">These steps, and those of the two following sections, were run from scratch on 2026-12-04 in a clean AlmaLinux 10.3 container
+                    (aarch64, GCC 14.4.1, CMake 3.31.8, Conan 2.35.0, Open MPI 5.0.9). The versions that each classifier declares are written in every result file.</p>
+                <p class="l-es">Estos pasos, y los de las dos secciones siguientes, se ejecutaron desde cero el 2026-12-04 en un contenedor limpio de AlmaLinux 10.3
+                    (aarch64, GCC 14.4.1, CMake 3.31.8, Conan 2.35.0, Open MPI 5.0.9). La versión que declara cada clasificador queda escrita en cada fichero de resultados.</p>
 
                 <!-- ============================ DATA ============================ -->
                 <h2 id="data" data-i18n="rep.toc.data"></h2>
@@ -99,21 +138,24 @@ make install                # copies b_main, b_grid, b_list... to ~/bin
                     El paquete contiene el CSV de 30 datasets, los metadatos de los 40, el SHA-256 de cada fichero y un script que reconstruye, byte a byte,
                     los 10 datasets cuyo origen no concede licencia para redistribuirlos (dos competiciones de Kaggle, cinco datasets del reto ChaLearn AutoML
                     y tres más). La única transformación respecto a OpenML es que la clase es la última columna y se llama <code>target</code>.</p>
-<pre><code># an experiment directory: datasets/, results/ and the configuration of Platform
+<pre><code># an experiment directory, next to boosta2de and Platform: datasets/, results/ and the configuration
 mkdir experiment &amp;&amp; cd experiment
 curl -L -o datasets.zip "https://zenodo.org/records/24691391/files/boosta2de-datasets-1.0.0.zip?download=1"
-unzip datasets.zip &amp;&amp; mv boosta2de-datasets-1.0.0/* . &amp;&amp; rmdir boosta2de-datasets-1.0.0
+unzip -q datasets.zip &amp;&amp; mv boosta2de-datasets-1.0.0/* . &amp;&amp; rmdir boosta2de-datasets-1.0.0
 
 # the ten datasets that are not included, rebuilt from OpenML and checked
-pip install openml pandas pyarrow
-python fetch_not_included.py
+python3 -m venv .venv
+.venv/bin/pip install openml pandas pyarrow
+.venv/bin/python fetch_not_included.py
 
 # all 80 files (40 CSV and 40 metadata) against the published checksums
-(cd datasets &amp;&amp; shasum -a 256 -c ../SHA256SUMS)
+(cd datasets &amp;&amp; sha256sum -c ../SHA256SUMS)        # on macOS: shasum -a 256 -c ../SHA256SUMS
 
 # configuration of Platform used in the experiment
 cp ../boosta2de/replication/env.example .env
-mkdir -p results</code></pre>
+mkdir -p results
+export PATH=$HOME/bin:$PATH
+b_main --version            # 1.1.8; Platform reads the .env of the current directory</code></pre>
                 <p class="l-en">In <code>.env</code>, <code>platform</code> is only a label that is written in the result files; the rest fixes the five seeds, the five
                     folds, the <code>pkilog</code> discretisation and the smoothing.</p>
                 <p class="l-es">En <code>.env</code>, <code>platform</code> es solo una etiqueta que se escribe en los ficheros de resultados; lo demás fija las cinco semillas,
@@ -132,15 +174,20 @@ done
 b_main -m XBA2DE -d steel-plates-fault --discretize --discretize-algo pkilog --stratified --no-train-score --save \
        --hyperparameters '{"beta": 0}'        # also {"beta": 5}, {"order": "rand"}, {"weightless": true}
 
-b_list results                                 # the results saved in results/</code></pre>
-                <p class="l-en">The accuracy of each fold has to match the published one (the <a href="results.html#datasets">by-fold table</a> of the Results page, or
-                    <code>scores_test</code> in the result files). The partitions depend only on the seed, and the four algorithms are deterministic. The
-                    execution was compiled with GCC on Linux; with another compiler or standard library the last decimals can differ. Times depend on the
-                    machine and on its load, and are not expected to match.</p>
-                <p class="l-es">El acierto de cada fold tiene que coincidir con el publicado (la <a href="results.html#datasets">tabla por fold</a> de la página de resultados, o
-                    <code>scores_test</code> en los ficheros de resultados). Las particiones dependen solo de la semilla, y los cuatro algoritmos son deterministas. La
-                    ejecución se compiló con GCC en Linux; con otro compilador u otra biblioteca estándar pueden diferir los últimos decimales. Los tiempos dependen
-                    de la máquina y de su carga, y no se espera que coincidan.</p>
+# every result saved in results/ against the published one, fold by fold
+python3 ../boosta2de/replication/scripts/compare_results.py results</code></pre>
+                <p class="l-en">The accuracy of each fold has to match the published one: the script looks up, in the published result files, the same model,
+                    hyperparameters and dataset, compares the 25 values of <code>scores_test</code> and prints <code>OK</code> when they are identical
+                    (<code>--tolerance</code> accepts a difference). The partitions depend only on the seed, and the four algorithms are deterministic. The
+                    execution was compiled with GCC 14 on x86-64; in the check of 2026-12-04 on aarch64 the five runs above gave the 25 accuracies
+                    identical to the last digit. With another compiler or standard library the last decimals could differ. Times depend on the
+                    machine and on its load, and are not expected to match. The five runs take about half a minute in total.</p>
+                <p class="l-es">El acierto de cada fold tiene que coincidir con el publicado: el script busca en los ficheros de resultados publicados el mismo modelo,
+                    hiperparámetros y dataset, compara los 25 valores de <code>scores_test</code> e imprime <code>OK</code> cuando son idénticos
+                    (<code>--tolerance</code> admite una diferencia). Las particiones dependen solo de la semilla, y los cuatro algoritmos son deterministas. La
+                    ejecución se compiló con GCC 14 en x86-64; en la comprobación del 2026-12-04 en aarch64 las cinco ejecuciones de arriba dieron los 25 aciertos
+                    idénticos hasta el último dígito. Con otro compilador u otra biblioteca estándar podrían diferir los últimos decimales. Los tiempos dependen
+                    de la máquina y de su carga, y no se espera que coincidan. Las cinco ejecuciones tardan en total alrededor de medio minuto.</p>
                 <p class="l-en"><strong>Memory.</strong> AODE, BoostAODE and BoostA2DE need less than 4 GB per process on every dataset. A2DE is the limit:</p>
                 <p class="l-es"><strong>Memoria.</strong> AODE, BoostAODE y BoostA2DE necesitan menos de 4 GB por proceso en todos los datasets. El límite lo pone A2DE:</p>
                 <div class="table-wrapper" id="rep-memory"></div>
