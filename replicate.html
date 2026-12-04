@@ -98,6 +98,7 @@ sudo dnf install -y gcc gcc-c++ make cmake git python3 python3-pip diffutils bzi
 
 # 2. open a new shell, so that the "module" command is defined, and put Open MPI in the PATH
 module load mpi/openmpi-$(uname -m)
+export MPI_HOME=/usr/lib64/openmpi          # where the build looks for Open MPI
 mpicxx --version
 
 # 3. Conan 2, with its default profile and the public repository of the author
@@ -122,7 +123,9 @@ cd ..</code></pre>
                     los informes no necesitan el locale español del sistema, <code>--version</code> funciona sin configuración, y la orden nueva
                     <code>b_env</code> crea y comprueba la configuración. No cambia nada en los clasificadores, las particiones ni el cálculo de los resultados.</p>
                 <ul class="l-en">
-                    <li><code>module load</code> has to be repeated in every new shell, before building and before running <code>mpirun</code>.</li>
+                    <li><code>module load</code> and the <code>export</code> of <code>MPI_HOME</code> have to be repeated in every new shell, before building and before
+                        running <code>mpirun</code>. Without <code>MPI_HOME</code>, <code>make release</code> can stop because it does not find MPI, even
+                        with Open MPI installed; <code>/usr/lib64/openmpi</code> is where AlmaLinux, Rocky Linux and RHEL install it.</li>
                     <li>Conan compiles from source the libraries that have no binary for your compiler, BayesNet among them, with one job per CPU, and
                         each job can take about 2 GB of RAM. If the compiler is killed (<code>Killed signal terminated program cc1plus</code>), limit the
                         jobs with <code>echo "tools.build:jobs=4" &gt;&gt; ~/.conan2/global.conf</code> and run <code>make release</code> again.</li>
@@ -131,7 +134,9 @@ cd ..</code></pre>
                         models of this study do not use them. The directory must stay where it was built.</li>
                 </ul>
                 <ul class="l-es">
-                    <li><code>module load</code> hay que repetirlo en cada shell nueva, antes de compilar y antes de ejecutar <code>mpirun</code>.</li>
+                    <li><code>module load</code> y el <code>export</code> de <code>MPI_HOME</code> hay que repetirlos en cada shell nueva, antes de compilar y antes de
+                        ejecutar <code>mpirun</code>. Sin <code>MPI_HOME</code>, <code>make release</code> puede detenerse porque no encuentra MPI, aunque
+                        Open MPI esté instalado; <code>/usr/lib64/openmpi</code> es donde lo instalan AlmaLinux, Rocky Linux y RHEL.</li>
                     <li>Conan compila desde el código fuente las bibliotecas que no tienen binario para tu compilador, BayesNet entre ellas, con un trabajo
                         por CPU, y cada trabajo puede ocupar unos 2 GB de RAM. Si el sistema mata al compilador (<code>Killed signal terminated program cc1plus</code>),
                         limita los trabajos con <code>echo "tools.build:jobs=4" &gt;&gt; ~/.conan2/global.conf</code> y vuelve a ejecutar <code>make release</code>.</li>
