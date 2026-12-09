@@ -4,7 +4,7 @@
 Cálculos añadidos el 2026-12-04, después de ver los resultados de la segunda ejecución,
 para la discusión de RQ2, de la segunda parte de H5 de los datasets donde A2DE no es
 ejecutable y, el 2026-12-06, el desglose por clase de los tres pares desbalanceados que la
-enmienda 3 obliga a comentar. Según la P3 §9, se presentan en el artículo como post hoc: son descriptivos,
+enmienda 3 obliga a comentar; el 2026-12-09, la carga con la que se midieron los tiempos de RQ7. Según la P3 §9, se presentan en el artículo como post hoc: son descriptivos,
 sus p no llevan ajuste por multiplicidad y no cambian ninguna conclusión del plan.
 
 Lee ``datos.tsv`` (la observación por serie y dataset que escribe ``stats.py``), los JSON
@@ -12,7 +12,7 @@ de ``results/`` (matrices de confusión) y los del piloto SAMME, y escribe ``pos
 Usa el mismo tratamiento de empates y el mismo Wilcoxon que ``stats.py``.
 
     analysis/.venv/bin/python analysis/posthoc.py
-    python posthoc.py --datos out/datos.tsv --results results --datasets datasets --samme DIR --out out
+    python posthoc.py --datos out/datos.tsv --results results --datasets datasets --samme DIR --registro TSV --out out
 
 Sin opciones usa las rutas del repositorio del experimento. ``--samme`` es una carpeta con los
 JSON del piloto, o con las subcarpetas ``results`` (WareWulf) y ``galgo``; del piloto solo se
@@ -20,6 +20,7 @@ usan las variantes M1 y SAMME de S3 y S4 en los tres datasets de ``M1_AFECTADOS`
 """
 import argparse
 import csv
+import datetime as dt
 import glob
 import json
 import os
@@ -106,6 +107,59 @@ def desbalanceados(L, results, datasets):
               f"acierto balanceado {num(o_b.bal_acc)}, T = {num(o_b.T, 1)}.", ""]
 
 
+def condiciones_tiempos(L, registro, results, datos):
+    """Carga real de cada lanzamiento de S1–S4: tareas simultáneas de media = tiempo de CPU de reloj sumado / duración."""
+    def t(x):
+        return dt.datetime.strptime(x, "%Y-%m-%d %H:%M:%S")
+    with open(registro, encoding="utf-8") as f:
+        filas = list(csv.DictReader(f, delimiter="\t"))
+    L += ["## 6. Carga del nodo en cada lanzamiento de S1–S4 (condiciones de la medida de tiempos, RQ7)", "",
+          "Del registro de la segunda ejecución y de los tiempos por fold de cada JSON. «Tareas simultáneas» es la suma de "
+          "los tiempos de entrenamiento y predicción de todos los folds del lanzamiento dividida por su duración: el número "
+          "medio de folds del propio lanzamiento que se ejecutaban a la vez. «Grupo H» es el dataset de A2DE que corría "
+          "en paralelo, un fold cada vez, al empezar y al terminar.", "",
+          "| Lanzamiento | Modelo | Procesos MPI | Datasets | Inicio | Duración (min) | Tareas simultáneas | Fold más largo (min) | Grupo H |",
+          "| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |"]
+    inicio = {}
+    grupo = {}   # dataset -> L, M o H: con qué carga se midió A2DE
+    trabajos, nodos, fallos = set(), set(), 0
+    for r in filas:
+        trabajos.add(r["trabajo"])
+        nodos.add(r["nodo"])
+        if r["evento"] == "inicio":
+            inicio[r["clave"]] = r
+            continue
+        fallos += r["rc"] != "0"
+        if not r["clave"].startswith(("S1", "S2", "S3", "S4")):
+            continue
+        with open(os.path.join(results, r["json"]), encoding="utf-8") as f:
+            res = json.load(f)["results"]
+        if r["clave"].startswith("S2"):
+            grupo.update({x["dataset"]: r["clave"][2] for x in res})
+        ini = inicio[r["clave"]]
+        pared = (t(r["fecha"]) - t(ini["fecha"])).total_seconds()
+        total = sum(sum(x["times_train"]) + sum(x["times_test"]) for x in res)
+        largo = max(max(a + b for a, b in zip(x["times_train"], x["times_test"])) for x in res)
+        h = ini["H_activo"] if ini["H_activo"] == r["H_activo"] else f"{ini['H_activo']} → {r['H_activo']}"
+        L.append(f"| {r['clave']} | {r['serie'].split(' ', 1)[1]} | {r['ranks']} | {len(res)} | {ini['fecha'][5:16]} | "
+                 f"{num(pared / 60, 1)} | {num(total / pared, 1)} | {num(largo / 60, 1)} | {h} |")
+    fechas = sorted(r["fecha"] for r in filas)
+    L += ["", f"Todo el registro: {len(filas) // 2} lanzamientos, trabajo(s) de Slurm {', '.join(sorted(trabajos))} en "
+          f"{', '.join(sorted(nodos))}, del {fechas[0]} al {fechas[-1]}; lanzamientos con código de salida distinto de 0: {fallos}.", "",
+          "Razón de tiempos entre BoostA2DE y A2DE según la carga con que se midió A2DE (grupo L: 40 procesos, como "
+          "BoostA2DE; grupo M: 4 procesos; grupo H: un fold cada vez):", "",
+          "| A2DE medido en | datasets | entrenamiento BoostA2DE / A2DE, mediana | mínimo | máximo | BoostA2DE más rápido en | "
+          "predicción A2DE / BoostA2DE, mediana |",
+          "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for nombre, letras in (("grupo L", "L"), ("grupo M", "M"), ("grupo H", "H"), ("grupos M y H", "MH"), ("todos", "LMH")):
+        ds = [d for d in sorted(grupo) if grupo[d] in letras]
+        tr = np.array([float(datos[("BoostA2DE", d)]["train_time"]) / float(datos[("A2DE", d)]["train_time"]) for d in ds])
+        te = np.array([float(datos[("A2DE", d)]["test_time"]) / float(datos[("BoostA2DE", d)]["test_time"]) for d in ds])
+        L.append(f"| {nombre} | {len(ds)} | {num(float(np.median(tr)), 2)} | {num(tr.min(), 2)} | {num(tr.max(), 2)} | "
+                 f"{int((tr < 1).sum())} | {num(float(np.median(te)), 1)} |")
+    L.append("")
+
+
 def fila_test(etiqueta, d):
     w = stats.wilcoxon(d)
     v, e, p = stats.wde(d)
@@ -124,6 +178,7 @@ def main(argv=None):
     ap.add_argument("--results", default=os.path.join(ROOT, "results"), help="JSON de Platform")
     ap.add_argument("--datasets", default=os.path.join(ROOT, "datasets"), help="metadatos de los datasets")
     ap.add_argument("--samme", default=os.path.join(ROOT, "exploratorio", "samme"), help="JSON del piloto SAMME")
+    ap.add_argument("--registro", default=os.path.join(ROOT, "jobs", "registro_e2.tsv"), help="registro de la segunda ejecución")
     ap.add_argument("--out", default=os.path.join(HERE, "out_e2"), help="carpeta de salida")
     args = ap.parse_args(argv)
     obs = carga(args.datos)
@@ -188,6 +243,7 @@ def main(argv=None):
     L.append("")
 
     desbalanceados(L, args.results, args.datasets)
+    condiciones_tiempos(L, args.registro, args.results, obs)
 
     os.makedirs(args.out, exist_ok=True)
     destino = os.path.join(args.out, "posthoc.md")

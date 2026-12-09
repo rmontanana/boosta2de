@@ -57,7 +57,7 @@ diff out/datos.tsv replication/expected/datos.tsv
 python3 replication/scripts/compare_analysis.py out/resultados.json
 
 # the post hoc tables of the Answers page (outside the analysis plan)
-.venv/bin/python analysis_lib/posthoc.py --datos out/datos.tsv --results results --datasets datasets --samme replication/samme --out out
+.venv/bin/python analysis_lib/posthoc.py --datos out/datos.tsv --results results --datasets datasets --samme replication/samme --registro replication/jobs/registro_e2.tsv --out out
 diff out/posthoc.md replication/expected/posthoc.md
 
 # the data served by this web, regenerated and compared

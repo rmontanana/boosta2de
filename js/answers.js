@@ -18,7 +18,7 @@ i18n.add({
         'ans.a4': 'With the four models there are differences, and BoostA2DE separates from A2DE and from AODE, not from BoostAODE. Without A2DE the global test does not reject.',
         'ans.a5': 'No variant differs from the default configuration after Holm. Without weights the ensemble does not fall below A2DE: the second part of H5 does not hold.',
         'ans.a6': 'There is no evidence that the advantage differs between bands. Compression does grow with the number of attributes.',
-        'ans.a7': 'BoostA2DE trains in a time of the same order as A2DE and about 9 times that of BoostAODE; it predicts about 50 times faster than A2DE.',
+        'ans.a7': 'BoostA2DE takes about 9 times as long to train as BoostAODE and predicts about 50 times faster than A2DE. Against A2DE, training is slower where the model of A2DE is small (1.9 times, 25 datasets) and faster where it is large (0.32 times, 13 datasets).',
         'ans.kind.conf': 'confirmatory', 'ans.kind.sec': 'secondary', 'ans.kind.abl': 'ablation', 'ans.kind.exp': 'exploratory', 'ans.kind.desc': 'descriptive',
         'ans.t.train': 'Training (s)', 'ans.t.pred': 'Prediction (s)', 'ans.t.median': 'median', 'ans.t.mean': 'mean',
         'ans.t.a2de': 'A2DE (38 datasets)'
@@ -41,7 +41,7 @@ i18n.add({
         'ans.a4': 'Con los cuatro modelos hay diferencias, y BoostA2DE se separa de A2DE y de AODE, no de BoostAODE. Sin A2DE el test global no rechaza.',
         'ans.a5': 'Ninguna variante difiere de la configuración por defecto tras Holm. Sin pesos, el ensemble no cae por debajo de A2DE: la segunda parte de H5 no se cumple.',
         'ans.a6': 'No hay evidencia de que la ventaja difiera entre bandas. La compresión sí crece con el número de atributos.',
-        'ans.a7': 'BoostA2DE entrena en un tiempo del orden del de A2DE y unas 9 veces el de BoostAODE; predice unas 50 veces más rápido que A2DE.',
+        'ans.a7': 'BoostA2DE tarda en entrenar unas 9 veces lo que BoostAODE y predice unas 50 veces más rápido que A2DE. Frente a A2DE, el entrenamiento es más lento donde el modelo de A2DE es pequeño (1,9 veces, 25 datasets) y más rápido donde es grande (0,32 veces, 13 datasets).',
         'ans.kind.conf': 'confirmatoria', 'ans.kind.sec': 'secundaria', 'ans.kind.abl': 'ablación', 'ans.kind.exp': 'exploratoria', 'ans.kind.desc': 'descriptiva',
         'ans.t.train': 'Entrenamiento (s)', 'ans.t.pred': 'Predicción (s)', 'ans.t.median': 'mediana', 'ans.t.mean': 'media',
         'ans.t.a2de': 'A2DE (38 datasets)'

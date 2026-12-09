@@ -495,35 +495,90 @@
                 <!-- ============================ RQ7 ============================ -->
                 <h2 id="rq7">RQ7. <span data-i18n="ans.q7"></span></h2>
                 <div class="l-en">
-                    <p><strong>BoostA2DE trains in a time of the same order as A2DE and about nine times that of BoostAODE; it predicts about
-                        fifty times faster than A2DE.</strong> Descriptive: times per fold measured on one node under the concurrent load of the
-                        experiment itself.</p>
+                    <p><strong>BoostA2DE takes about nine times as long to train as BoostAODE and predicts about fifty times faster than A2DE.
+                        Against A2DE, training is slower where the model of A2DE is small and faster where it is large.</strong> Descriptive:
+                        times per fold measured on one node under the concurrent load of the experiment itself, which was not the same for
+                        every measurement.</p>
                 </div>
                 <div class="l-es">
-                    <p><strong>BoostA2DE entrena en un tiempo del orden del de A2DE y unas nueve veces el de BoostAODE; predice unas cincuenta veces
-                        más rápido que A2DE.</strong> Descriptivo: tiempos por fold medidos en un nodo con la carga concurrente del propio
-                        experimento.</p>
+                    <p><strong>BoostA2DE tarda en entrenar unas nueve veces lo que BoostAODE y predice unas cincuenta veces más rápido que A2DE.
+                        Frente a A2DE, el entrenamiento es más lento donde el modelo de A2DE es pequeño y más rápido donde es grande.</strong>
+                        Descriptivo: tiempos por fold medidos en un nodo con la carga concurrente del propio experimento, que no fue la misma
+                        en todas las medidas.</p>
                 </div>
                 <div class="table-wrapper" id="ans-times"></div>
                 <div class="l-en">
                     <ul>
-                        <li><strong>Against A2DE.</strong> Training takes 0.85 times that of A2DE in median per dataset, but between 0.02 and 36
-                            times depending on the dataset: it is not uniformly faster. Prediction is 48 times faster in median.</li>
+                        <li><strong>Against A2DE.</strong> Over the 38 datasets training takes 0.85 times that of A2DE in median, between 0.02
+                            and 36 times, and prediction is 48 times faster. That median mixes two situations, shown in the table below.</li>
                         <li><strong>Against BoostAODE.</strong> It trains 9.4 times slower in median and predicts in the same time.</li>
                         <li><strong>Where A2DE cannot be run,</strong> BoostA2DE trains in 42 minutes per fold (<code>har</code>) and 77 minutes
                             per fold (<code>isolet</code>).</li>
                     </ul>
-                    <p class="evidence">Evidence: <a href="results.html#times">times</a>.</p>
+                    <h3>Conditions of the measurement</h3>
+                    <p>A single Slurm job on one node reserved for the experiment (2 × AMD EPYC 9655, 384 logical CPUs, 377 GiB), from
+                        2026-11-29 to 2026-12-03, with 40 launches and no restart. Every process was bound to 8 logical CPUs. The time of
+                        training is that of <code>fit</code> alone and the time of prediction that of <code>predict_proba</code> alone, both
+                        wall-clock; they are not times on an idle machine.</p>
+                    <p>The analysis plan stated that the load would be the same for every model. It was not for A2DE. AODE, BoostAODE,
+                        BoostA2DE and A2DE on 25 datasets ran with 40 MPI processes, between 5 and 32 folds at a time on average depending on
+                        the launch. A2DE on the 13 datasets that need most memory ran with 4 processes (5 datasets) or one fold at a time
+                        (8 datasets; <code>usps</code> and <code>madelon</code> with the node otherwise empty). The ratios against A2DE are
+                        therefore given separately (post hoc):</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>A2DE measured with</th><th class="num">Datasets</th><th class="num">Training, BoostA2DE / A2DE (median)</th><th class="num">Range</th><th class="num">BoostA2DE faster on</th><th class="num">Prediction, A2DE / BoostA2DE (median)</th></tr></thead>
+                        <tbody>
+                            <tr><td>40 processes, the same load as BoostA2DE</td><td class="num">25</td><td class="num">1.88</td><td class="num">0.11 – 36.0</td><td class="num">9</td><td class="num">16</td></tr>
+                            <tr><td>4 processes or one at a time, less load</td><td class="num">13</td><td class="num">0.32</td><td class="num">0.02 – 1.53</td><td class="num">11</td><td class="num">842</td></tr>
+                            <tr><td>All</td><td class="num">38</td><td class="num">0.85</td><td class="num">0.02 – 36.0</td><td class="num">20</td><td class="num">48</td></tr>
+                        </tbody></table></div>
+                    <ul>
+                        <li>Under the same load, on the 25 datasets with the smaller A2DE models, BoostA2DE trains more slowly than A2DE:
+                            1.9 times in median.</li>
+                        <li>On the 13 datasets where the model of A2DE is large, BoostA2DE trains faster although A2DE had less load. If load
+                            lengthens the times, the real ratio is more favourable to BoostA2DE; how much has not been measured.</li>
+                        <li>The groups were defined by the memory of A2DE, so group and problem size are confounded: the difference between
+                            1.88 and 0.32 cannot be attributed to the load.</li>
+                    </ul>
+                    <p class="evidence">Evidence: <a href="results.html#times">times</a>; load of every launch in
+                        <a href="replication/expected/posthoc.md">posthoc.md</a>, section 6.</p>
                 </div>
                 <div class="l-es">
                     <ul>
-                        <li><strong>Frente a A2DE.</strong> El entrenamiento tarda 0,85 veces el de A2DE en mediana por dataset, pero entre 0,02 y
-                            36 veces según el dataset: no es uniformemente más rápido. La predicción es 48 veces más rápida en mediana.</li>
+                        <li><strong>Frente a A2DE.</strong> En los 38 datasets el entrenamiento tarda 0,85 veces el de A2DE en mediana, entre
+                            0,02 y 36 veces, y la predicción es 48 veces más rápida. Esa mediana mezcla dos situaciones, que se separan en la
+                            tabla de abajo.</li>
                         <li><strong>Frente a BoostAODE.</strong> Entrena 9,4 veces más lento en mediana y predice en el mismo tiempo.</li>
                         <li><strong>Donde A2DE no es ejecutable,</strong> BoostA2DE entrena en 42 minutos por fold (<code>har</code>) y 77 minutos
                             por fold (<code>isolet</code>).</li>
                     </ul>
-                    <p class="evidence">Evidencia: <a href="results.html#times">tiempos</a>.</p>
+                    <h3>Condiciones de la medida</h3>
+                    <p>Un único trabajo de Slurm en un nodo reservado para el experimento (2 × AMD EPYC 9655, 384 CPUs lógicas, 377 GiB), del
+                        2026-11-29 al 2026-12-03, con 40 lanzamientos y sin reinicios. Cada proceso estuvo atado a 8 CPUs lógicas. El tiempo
+                        de entrenamiento es solo el de <code>fit</code> y el de predicción solo el de <code>predict_proba</code>, los dos con
+                        reloj de pared; no son tiempos en máquina vacía.</p>
+                    <p>El plan de análisis decía que la carga sería la misma para todos los modelos. Para A2DE no lo fue. AODE, BoostAODE,
+                        BoostA2DE y A2DE en 25 datasets se ejecutaron con 40 procesos MPI, entre 5 y 32 folds a la vez de media según el
+                        lanzamiento. A2DE en los 13 datasets que más memoria necesitan se ejecutó con 4 procesos (5 datasets) o de fold en
+                        fold (8 datasets; <code>usps</code> y <code>madelon</code> con el resto del nodo vacío). Por eso las razones frente a
+                        A2DE se dan por separado (post hoc):</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>A2DE medido con</th><th class="num">Datasets</th><th class="num">Entrenamiento, BoostA2DE / A2DE (mediana)</th><th class="num">Rango</th><th class="num">BoostA2DE más rápido en</th><th class="num">Predicción, A2DE / BoostA2DE (mediana)</th></tr></thead>
+                        <tbody>
+                            <tr><td>40 procesos, la misma carga que BoostA2DE</td><td class="num">25</td><td class="num">1,88</td><td class="num">0,11 – 36,0</td><td class="num">9</td><td class="num">16</td></tr>
+                            <tr><td>4 procesos o de uno en uno, menos carga</td><td class="num">13</td><td class="num">0,32</td><td class="num">0,02 – 1,53</td><td class="num">11</td><td class="num">842</td></tr>
+                            <tr><td>Todos</td><td class="num">38</td><td class="num">0,85</td><td class="num">0,02 – 36,0</td><td class="num">20</td><td class="num">48</td></tr>
+                        </tbody></table></div>
+                    <ul>
+                        <li>Con la misma carga, en los 25 datasets con los modelos de A2DE más pequeños, BoostA2DE entrena más lento que A2DE:
+                            1,9 veces en mediana.</li>
+                        <li>En los 13 datasets donde el modelo de A2DE es grande, BoostA2DE entrena más rápido aunque A2DE tuvo menos carga.
+                            Si la carga alarga los tiempos, la razón real es más favorable a BoostA2DE; no se ha medido cuánto.</li>
+                        <li>Los grupos se definieron por la memoria de A2DE, así que grupo y tamaño del problema están confundidos: la
+                            diferencia entre 1,88 y 0,32 no se puede atribuir a la carga.</li>
+                    </ul>
+                    <p class="evidence">Evidencia: <a href="results.html#times">tiempos</a>; carga de cada lanzamiento en
+                        <a href="replication/expected/posthoc.md">posthoc.md</a>, sección 6.</p>
                 </div>
 
                 <!-- ============================ OVERALL ============================ -->

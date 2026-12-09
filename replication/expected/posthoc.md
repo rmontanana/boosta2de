@@ -85,3 +85,46 @@ BoostAODE: acierto 0,6574, F1 macro 0,5146, acierto balanceado 0,5182, T = 11,7.
 | 1 | 0,179 | 0,558 | 0,856 | +0,298 | 0,118 | 0,281 |
 
 BoostAODE: acierto 0,9031, F1 macro 0,8065, acierto balanceado 0,7683, T = 26,1. BoostA2DE: acierto 0,8463, F1 macro 0,7847, acierto balanceado 0,8502, T = 8,7.
+
+## 6. Carga del nodo en cada lanzamiento de S1–S4 (condiciones de la medida de tiempos, RQ7)
+
+Del registro de la segunda ejecución y de los tiempos por fold de cada JSON. «Tareas simultáneas» es la suma de los tiempos de entrenamiento y predicción de todos los folds del lanzamiento dividida por su duración: el número medio de folds del propio lanzamiento que se ejecutaban a la vez. «Grupo H» es el dataset de A2DE que corría en paralelo, un fold cada vez, al empezar y al terminar.
+
+| Lanzamiento | Modelo | Procesos MPI | Datasets | Inicio | Duración (min) | Tareas simultáneas | Fold más largo (min) | Grupo H |
+| --- | --- | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| S1-1 | AODE | 40 | 10 | 11-29 15:46 | 0,1 | 5,4 | 0,0 | ninguno → scene |
+| S3-1 | BoostAODE | 40 | 10 | 11-29 15:46 | 2,9 | 24,8 | 1,9 | scene |
+| S4-1 | BoostA2DE | 40 | 10 | 11-29 15:49 | 14,8 | 26,9 | 9,4 | scene |
+| S2L-1 | A2DE grupo L | 40 | 9 | 11-29 16:03 | 19,9 | 28,1 | 17,1 | scene |
+| S1-2 | AODE | 40 | 10 | 11-29 16:23 | 0,8 | 20,4 | 0,7 | scene |
+| S3-2 | BoostAODE | 40 | 10 | 11-29 16:24 | 8,2 | 17,9 | 8,0 | scene |
+| S2H-scene | A2DE grupo H | 1 | 1 | 11-29 15:46 | 158,3 | 1,0 | 8,9 | scene |
+| S2H-mfeat-factors | A2DE grupo H | 1 | 1 | 11-29 18:24 | 76,5 | 1,0 | 3,2 | mfeat-factors |
+| S4-2 | BoostA2DE | 40 | 10 | 11-29 16:32 | 229,1 | 10,2 | 228,8 | scene → volkert |
+| S2L-2 | A2DE grupo L | 40 | 8 | 11-29 20:21 | 14,2 | 27,5 | 8,5 | volkert |
+| S1-3 | AODE | 40 | 10 | 11-29 20:36 | 0,6 | 20,1 | 0,4 | volkert |
+| S3-3 | BoostAODE | 40 | 10 | 11-29 20:36 | 2,1 | 17,7 | 1,3 | volkert |
+| S4-3 | BoostA2DE | 40 | 10 | 11-29 20:38 | 87,4 | 21,7 | 64,7 | volkert |
+| S2L-3 | A2DE grupo L | 40 | 8 | 11-29 22:06 | 4,5 | 32,0 | 2,3 | volkert |
+| S1-4 | AODE | 40 | 10 | 11-29 22:10 | 0,2 | 14,3 | 0,1 | volkert |
+| S3-4 | BoostAODE | 40 | 10 | 11-29 22:10 | 2,7 | 11,1 | 2,1 | volkert |
+| S4-4 | BoostA2DE | 40 | 10 | 11-29 22:13 | 19,0 | 18,4 | 14,9 | volkert |
+| S2M | A2DE grupo M | 4 | 5 | 11-29 22:32 | 317,6 | 2,9 | 22,5 | volkert |
+| S2H-volkert | A2DE grupo H | 1 | 1 | 11-29 19:40 | 1015,0 | 1,0 | 44,8 | volkert |
+| S2H-philippine | A2DE grupo H | 1 | 1 | 11-30 12:35 | 428,1 | 1,0 | 17,8 | philippine |
+| S2H-indian-pines | A2DE grupo H | 1 | 1 | 11-30 19:43 | 318,2 | 1,0 | 13,1 | indian-pines |
+| S2H-cnae-9 | A2DE grupo H | 1 | 1 | 12-01 01:02 | 1343,2 | 1,0 | 55,0 | cnae-9 |
+| S2H-usps | A2DE grupo H | 1 | 1 | 12-01 23:25 | 910,4 | 1,0 | 37,5 | usps |
+| S2H-madelon | A2DE grupo H | 1 | 1 | 12-02 14:35 | 1235,4 | 1,0 | 50,2 | madelon |
+
+Todo el registro: 40 lanzamientos, trabajo(s) de Slurm 270549 en n013, del 2026-11-29 15:46:04 al 2026-12-03 11:11:10; lanzamientos con código de salida distinto de 0: 0.
+
+Razón de tiempos entre BoostA2DE y A2DE según la carga con que se midió A2DE (grupo L: 40 procesos, como BoostA2DE; grupo M: 4 procesos; grupo H: un fold cada vez):
+
+| A2DE medido en | datasets | entrenamiento BoostA2DE / A2DE, mediana | mínimo | máximo | BoostA2DE más rápido en | predicción A2DE / BoostA2DE, mediana |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| grupo L | 25 | 1,88 | 0,11 | 36,03 | 9 | 16,3 |
+| grupo M | 5 | 0,46 | 0,16 | 1,53 | 4 | 842,0 |
+| grupo H | 8 | 0,27 | 0,02 | 1,10 | 7 | 1641,4 |
+| grupos M y H | 13 | 0,32 | 0,02 | 1,53 | 11 | 842,0 |
+| todos | 38 | 0,85 | 0,02 | 36,03 | 20 | 48,5 |
