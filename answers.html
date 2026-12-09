@@ -29,7 +29,9 @@
                         second execution. What goes beyond those rules was looked at after seeing the data: it appears under
                         <em>Post hoc observations</em> and is not a conclusion of the study. Every figure comes from the
                         <a href="results.html">results</a> and <a href="ablation.html">ablation</a> pages and can be recomputed as described in
-                        <a href="replicate.html">Replicate</a>.</div>
+                        <a href="replicate.html">Replicate</a>. The post hoc tables of this page were computed on 2026-12-04 and 2026-12-06 by a
+                        separate script, <code>analysis_lib/posthoc.py</code>, whose output is <a href="replication/expected/posthoc.md">posthoc.md</a>; their p-values are not adjusted for
+                        multiplicity.</div>
                 </div>
                 <div class="l-es">
                     <div class="note"><strong>Cómo leer esta página.</strong> Cada respuesta aplica al análisis de la segunda ejecución las reglas de
@@ -37,7 +39,9 @@
                         resultado. Lo que va más allá de esas reglas se miró después de ver los datos: aparece bajo
                         <em>Observaciones post hoc</em> y no es una conclusión del estudio. Todas las cifras salen de las páginas de
                         <a href="results.html">resultados</a> y de <a href="ablation.html">ablación</a>, y se pueden recalcular como se describe en
-                        <a href="replicate.html">Replicar</a>.</div>
+                        <a href="replicate.html">Replicar</a>. Las tablas post hoc de esta página se calcularon el 2026-12-04 y el 2026-12-06 con
+                        un script aparte, <code>analysis_lib/posthoc.py</code>, cuya salida es <a href="replication/expected/posthoc.md">posthoc.md</a>; sus p no llevan ajuste por
+                        multiplicidad.</div>
                 </div>
 
                 <!-- ============================ SUMMARY ============================ -->
@@ -71,8 +75,21 @@
                         <li>The boosted models fit their tables with 80 % of each training fold, because the other 20 % is the internal validation
                             set; A2DE uses the whole fold.</li>
                         <li>Imbalanced datasets: in <code>volkert</code> balanced accuracy goes the opposite way to accuracy against A2DE
-                            (accuracy +0.041, balanced accuracy −0.036).</li>
+                            (accuracy +0.041, balanced accuracy −0.036). Broken down by class (post hoc), BoostA2DE is more accurate because it
+                            recognises the frequent classes better: recall rises in the four largest, by up to 0.175. It pays for it in the four
+                            smallest, 13 % of the instances, where recall falls between 0.07 and 0.26 and which it almost stops predicting
+                            (from 18 % of the predictions of A2DE to 6 %).</li>
+                        <li>Runnable does not mean preferable (post hoc). On the two datasets where A2DE cannot be run the outcomes are opposite:
+                            on <code>har</code> BoostA2DE is level with BoostAODE (+0.0036, inside the margin δ = 0.01) and above AODE; on
+                            <code>isolet</code> it is the worst of the three, with a model the size of that of AODE and 77 minutes of training
+                            per fold. No cause is proposed.</li>
                     </ul>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Dataset</th><th class="num">n</th><th class="num">Classes</th><th class="num">AODE</th><th class="num">BoostAODE</th><th class="num">BoostA2DE</th><th class="num">T</th><th class="num">C(n,2)</th><th class="num">Cells / AODE</th><th class="num">Training (min/fold)</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>har</code></td><td class="num">561</td><td class="num">6</td><td class="num">0.9594</td><td class="num">0.9758</td><td class="num">0.9794</td><td class="num">90.3</td><td class="num">157,080</td><td class="num">1.46</td><td class="num">42.1</td></tr>
+                            <tr><td><code>isolet</code></td><td class="num">617</td><td class="num">26</td><td class="num">0.9152</td><td class="num">0.9055</td><td class="num">0.8544</td><td class="num">97.6</td><td class="num">190,036</td><td class="num">1.14</td><td class="num">76.9</td></tr>
+                        </tbody></table></div>
                     <p class="evidence">Evidence: <a href="results.html#pairwise">paired comparisons</a>, <a href="results.html#clc">CLC</a>,
                         <a href="results.html#complementary">complementary measures</a>, <a href="charts.html">charts</a>.</p>
                 </div>
@@ -101,8 +118,21 @@
                         <li>Los modelos con boosting ajustan sus tablas con el 80 % de cada fold de entrenamiento, porque el otro 20 % es el
                             conjunto de validación interna; A2DE usa el fold entero.</li>
                         <li>Datasets desbalanceados: en <code>volkert</code> el acierto balanceado va en sentido contrario al acierto frente a
-                            A2DE (acierto +0,041, acierto balanceado −0,036).</li>
+                            A2DE (acierto +0,041, acierto balanceado −0,036). Desglosado por clase (post hoc), BoostA2DE acierta más porque
+                            reconoce mejor las clases frecuentes: el recall sube en las cuatro mayores, hasta 0,175. Lo paga en las cuatro
+                            menores, el 13 % de las instancias, donde el recall baja entre 0,07 y 0,26 y que casi deja de predecir (del 18 % de
+                            las predicciones de A2DE al 6 %).</li>
+                        <li>Ejecutable no significa preferible (post hoc). En los dos datasets donde A2DE no es ejecutable los resultados son
+                            opuestos: en <code>har</code> BoostA2DE queda al nivel de BoostAODE (+0,0036, dentro del margen δ = 0,01) y por
+                            encima de AODE; en <code>isolet</code> es el peor de los tres, con un modelo del tamaño del de AODE y 77 minutos de
+                            entrenamiento por fold. No se propone causa.</li>
                     </ul>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Dataset</th><th class="num">n</th><th class="num">Clases</th><th class="num">AODE</th><th class="num">BoostAODE</th><th class="num">BoostA2DE</th><th class="num">T</th><th class="num">C(n,2)</th><th class="num">Celdas / AODE</th><th class="num">Entrenamiento (min/fold)</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>har</code></td><td class="num">561</td><td class="num">6</td><td class="num">0,9594</td><td class="num">0,9758</td><td class="num">0,9794</td><td class="num">90,3</td><td class="num">157.080</td><td class="num">1,46</td><td class="num">42,1</td></tr>
+                            <tr><td><code>isolet</code></td><td class="num">617</td><td class="num">26</td><td class="num">0,9152</td><td class="num">0,9055</td><td class="num">0,8544</td><td class="num">97,6</td><td class="num">190.036</td><td class="num">1,14</td><td class="num">76,9</td></tr>
+                        </tbody></table></div>
                     <p class="evidence">Evidencia: <a href="results.html#pairwise">comparaciones pareadas</a>, <a href="results.html#clc">CLC</a>,
                         <a href="results.html#complementary">medidas complementarias</a>, <a href="charts.html">gráficos</a>.</p>
                 </div>
@@ -129,18 +159,60 @@
                         <li>The effect is heterogeneous. The mean difference (+0.0126) is much larger than the median (+0.0026): a few datasets
                             with large gains pull it, <code>volkert</code> (+0.146), <code>first-order-theorem-proving</code> (+0.116),
                             <code>meta_stream_intervals</code> (+0.097), <code>madelon</code> (+0.089) and <code>madeline</code> (+0.081).</li>
-                        <li>In <code>volkert</code> and <code>first-order-theorem-proving</code> the gain comes from BoostAODE hardly building an
-                            ensemble (T = 1.0 and T = 2.2 sub-models on average): it is the behaviour of the AdaBoost.M1 stopping rule with many
-                            classes. It cannot be attributed to the second superparent as such.</li>
+                        <li>Three of those five gains are on datasets where BoostAODE stops very early: T = 1.0 sub-models on average in
+                            <code>volkert</code>, 2.2 in <code>first-order-theorem-proving</code> and 10.1 in
+                            <code>meta_stream_intervals</code>. It is the behaviour of the AdaBoost.M1 threshold (error below 0.5) with many
+                            classes. The gain does not come from the ensemble of BoostA2DE modelling the problem better, but from that of
+                            BoostAODE hardly being built. The second superparent does play a part, in another way: its sub-models pass the M1
+                            threshold more easily (T = 79.6, 22.7 and 43.2 in BoostA2DE). With the published algorithm, which is the one
+                            evaluated, BoostA2DE is more robust to that threshold.</li>
                         <li>The plan expected an advantage on datasets with known interactions (<code>madelon</code>, <code>optdigits</code>,
                             <code>usps</code>, <code>mfeat-*</code>). It appears only in <code>madelon</code>. In <code>usps</code> (−0.021),
                             <code>mfeat-karhunen</code> (−0.020), <code>mfeat-factors</code> (−0.018) and <code>optdigits</code> (−0.007)
                             BoostA2DE is below BoostAODE.</li>
                         <li>Largest losses: <code>scene</code> (−0.057), <code>isolet</code> (−0.051) and <code>waveform-5000</code> (−0.041).</li>
-                        <li>Imbalanced datasets: in <code>jannis</code> and <code>scene</code> the complementary measures change the reading
-                            against BoostAODE. In <code>scene</code> accuracy falls 0.057 and balanced accuracy rises 0.082; in
-                            <code>jannis</code> accuracy rises 0.010 and balanced accuracy falls 0.031.</li>
                     </ul>
+                    <p><strong>Sensitivity without those datasets.</strong> The comparison does not change sign, but the mean difference falls
+                        to half without the first two and to a third without the three:</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Datasets</th><th class="num">m</th><th class="num">mean d</th><th class="num">median</th><th class="num">W/T/L</th><th class="num">p</th><th class="num">Hodges–Lehmann [95 % CI]</th></tr></thead>
+                        <tbody>
+                            <tr><td>All (plan)</td><td class="num">40</td><td class="num">+0.0126</td><td class="num">+0.0026</td><td class="num">21/2/17</td><td class="num">0.215</td><td class="num">+0.0036 [−0.0023, +0.0136]</td></tr>
+                            <tr><td>Without <code>volkert</code> and <code>first-order-theorem-proving</code></td><td class="num">38</td><td class="num">+0.0063</td><td class="num">+0.0012</td><td class="num">19/2/17</td><td class="num">0.451</td><td class="num">+0.0018 [−0.0038, +0.0090]</td></tr>
+                            <tr><td>Without those two and <code>meta_stream_intervals</code></td><td class="num">37</td><td class="num">+0.0039</td><td class="num">+0.0001</td><td class="num">18/2/17</td><td class="num">0.622</td><td class="num">+0.0012 [−0.0047, +0.0071]</td></tr>
+                        </tbody></table></div>
+                    <p><strong>The same datasets with SAMME.</strong> An exploratory pilot, outside the analysis plan, ran both models with
+                        SAMME, which relaxes the threshold to 1 − 1/K for K classes. With SAMME in both models the difference
+                        BoostA2DE − BoostAODE stays at about two hundredths. The pilot enters no test and changes no default; its result
+                        files for these three datasets are in <code>replication/samme/</code>.</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Dataset</th><th class="num">Classes</th><th class="num">BoostAODE, M1</th><th class="num">BoostA2DE, M1</th><th class="num">Δ with M1</th><th class="num">BoostAODE, SAMME</th><th class="num">BoostA2DE, SAMME</th><th class="num">Δ with SAMME</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>volkert</code></td><td class="num">10</td><td class="num">0.4402</td><td class="num">0.5858</td><td class="num">+0.1456</td><td class="num">0.5819</td><td class="num">0.6023</td><td class="num">+0.0204</td></tr>
+                            <tr><td><code>first-order-theorem-proving</code></td><td class="num">6</td><td class="num">0.4596</td><td class="num">0.5758</td><td class="num">+0.1162</td><td class="num">0.5572</td><td class="num">0.5694</td><td class="num">+0.0122</td></tr>
+                            <tr><td><code>meta_stream_intervals</code></td><td class="num">11</td><td class="num">0.8778</td><td class="num">0.9743</td><td class="num">+0.0965</td><td class="num">0.9531</td><td class="num">0.9726</td><td class="num">+0.0194</td></tr>
+                        </tbody></table></div>
+                    <p>Read together, the little that pointed in favour of the second superparent comes largely from the AdaBoost.M1 threshold,
+                        which penalises BoostAODE on problems with many classes. The three datasets were singled out after seeing the results.</p>
+                    <p><strong>Imbalanced datasets.</strong> The rule of the plan selects three of the twenty pairs: those where macro F1 or
+                        balanced accuracy go the opposite way to accuracy by more than δ = 0.01. Two are against BoostAODE (the third,
+                        <code>volkert</code> against A2DE, is under RQ1).</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Pair</th><th class="num">Δ accuracy</th><th class="num">Δ macro F1</th><th class="num">Δ balanced accuracy</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>volkert</code>, against A2DE</td><td class="num">+0.0412</td><td class="num">+0.0206</td><td class="num">−0.0362</td></tr>
+                            <tr><td><code>jannis</code>, against BoostAODE</td><td class="num">+0.0095</td><td class="num">−0.0211</td><td class="num">−0.0307</td></tr>
+                            <tr><td><code>scene</code>, against BoostAODE</td><td class="num">−0.0568</td><td class="num">−0.0218</td><td class="num">+0.0819</td></tr>
+                        </tbody></table></div>
+                    <ul>
+                        <li><code>jannis</code>: the difference in accuracy is inside the margin. BoostA2DE gains in the second class (recall
+                            +0.094) and loses in the third (−0.153) and in the minority class, 2 % of the instances, which neither model
+                            recognises (recall 0.088 and 0.012).</li>
+                        <li><code>scene</code>: the opposite case. BoostAODE is more accurate because it leans towards the majority class
+                            (recall 0.978 in it and 0.558 in the minority one); BoostA2DE is balanced (0.844 and 0.856).</li>
+                    </ul>
+                    <p>The three cases do not point in one direction and no conclusion of RQ1 or RQ2 changes. It is not claimed that boosting
+                        harms minority classes in general: these are three datasets, without a test. Recall by class is in <a href="replication/expected/posthoc.md">posthoc.md</a>.</p>
                     <p class="evidence">Evidence: <a href="results.html#pairwise">paired comparisons</a>,
                         <a href="results.html#complementary">complementary measures</a>, <a href="results.html#datasets">table by dataset</a>.</p>
                 </div>
@@ -164,18 +236,60 @@
                         <li>El efecto es heterogéneo. La diferencia media (+0,0126) es mucho mayor que la mediana (+0,0026): la arrastran unos
                             pocos datasets con ganancias grandes, <code>volkert</code> (+0,146), <code>first-order-theorem-proving</code> (+0,116),
                             <code>meta_stream_intervals</code> (+0,097), <code>madelon</code> (+0,089) y <code>madeline</code> (+0,081).</li>
-                        <li>En <code>volkert</code> y <code>first-order-theorem-proving</code> la ganancia viene de que BoostAODE casi no construye
-                            ensemble (T = 1,0 y T = 2,2 submodelos de media): es el comportamiento de la regla de parada de AdaBoost.M1 con muchas
-                            clases. No se puede atribuir al segundo superpadre sin más.</li>
+                        <li>Tres de esas cinco ganancias están en datasets donde BoostAODE se detiene muy pronto: T = 1,0 submodelos de media
+                            en <code>volkert</code>, 2,2 en <code>first-order-theorem-proving</code> y 10,1 en
+                            <code>meta_stream_intervals</code>. Es el comportamiento del umbral de AdaBoost.M1 (error menor que 0,5) con muchas
+                            clases. La ganancia no viene de que el ensemble de BoostA2DE modele mejor el problema, sino de que el de BoostAODE
+                            apenas llega a formarse. El segundo superpadre sí interviene, de otra manera: sus submodelos superan el umbral de M1
+                            con más facilidad (T = 79,6, 22,7 y 43,2 en BoostA2DE). Con el algoritmo publicado, que es el que se evalúa,
+                            BoostA2DE es más robusto a ese umbral.</li>
                         <li>El plan esperaba ventaja en los datasets con interacciones conocidas (<code>madelon</code>, <code>optdigits</code>,
                             <code>usps</code>, <code>mfeat-*</code>). Solo aparece en <code>madelon</code>. En <code>usps</code> (−0,021),
                             <code>mfeat-karhunen</code> (−0,020), <code>mfeat-factors</code> (−0,018) y <code>optdigits</code> (−0,007)
                             BoostA2DE queda por debajo de BoostAODE.</li>
                         <li>Mayores pérdidas: <code>scene</code> (−0,057), <code>isolet</code> (−0,051) y <code>waveform-5000</code> (−0,041).</li>
-                        <li>Datasets desbalanceados: en <code>jannis</code> y <code>scene</code> las medidas complementarias cambian la lectura
-                            frente a BoostAODE. En <code>scene</code> el acierto baja 0,057 y el acierto balanceado sube 0,082; en
-                            <code>jannis</code> el acierto sube 0,010 y el acierto balanceado baja 0,031.</li>
                     </ul>
+                    <p><strong>Sensibilidad sin esos datasets.</strong> La comparación no cambia de signo, pero la diferencia media se reduce a
+                        la mitad sin los dos primeros y a un tercio sin los tres:</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Datasets</th><th class="num">m</th><th class="num">d media</th><th class="num">mediana</th><th class="num">V/E/D</th><th class="num">p</th><th class="num">Hodges–Lehmann [IC 95 %]</th></tr></thead>
+                        <tbody>
+                            <tr><td>Todos (plan)</td><td class="num">40</td><td class="num">+0,0126</td><td class="num">+0,0026</td><td class="num">21/2/17</td><td class="num">0,215</td><td class="num">+0,0036 [−0,0023; +0,0136]</td></tr>
+                            <tr><td>Sin <code>volkert</code> ni <code>first-order-theorem-proving</code></td><td class="num">38</td><td class="num">+0,0063</td><td class="num">+0,0012</td><td class="num">19/2/17</td><td class="num">0,451</td><td class="num">+0,0018 [−0,0038; +0,0090]</td></tr>
+                            <tr><td>Sin esos dos ni <code>meta_stream_intervals</code></td><td class="num">37</td><td class="num">+0,0039</td><td class="num">+0,0001</td><td class="num">18/2/17</td><td class="num">0,622</td><td class="num">+0,0012 [−0,0047; +0,0071]</td></tr>
+                        </tbody></table></div>
+                    <p><strong>Los mismos datasets con SAMME.</strong> Un piloto exploratorio, fuera del plan de análisis, ejecutó los dos
+                        modelos con SAMME, que relaja el umbral a 1 − 1/K para K clases. Con SAMME en los dos modelos la diferencia
+                        BoostA2DE − BoostAODE queda en unas dos centésimas. El piloto no entra en ningún test ni cambia ningún valor por
+                        defecto; sus ficheros de resultados para estos tres datasets están en <code>replication/samme/</code>.</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Dataset</th><th class="num">Clases</th><th class="num">BoostAODE, M1</th><th class="num">BoostA2DE, M1</th><th class="num">Δ con M1</th><th class="num">BoostAODE, SAMME</th><th class="num">BoostA2DE, SAMME</th><th class="num">Δ con SAMME</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>volkert</code></td><td class="num">10</td><td class="num">0,4402</td><td class="num">0,5858</td><td class="num">+0,1456</td><td class="num">0,5819</td><td class="num">0,6023</td><td class="num">+0,0204</td></tr>
+                            <tr><td><code>first-order-theorem-proving</code></td><td class="num">6</td><td class="num">0,4596</td><td class="num">0,5758</td><td class="num">+0,1162</td><td class="num">0,5572</td><td class="num">0,5694</td><td class="num">+0,0122</td></tr>
+                            <tr><td><code>meta_stream_intervals</code></td><td class="num">11</td><td class="num">0,8778</td><td class="num">0,9743</td><td class="num">+0,0965</td><td class="num">0,9531</td><td class="num">0,9726</td><td class="num">+0,0194</td></tr>
+                        </tbody></table></div>
+                    <p>Leído en conjunto, lo poco que apuntaba a favor del segundo superpadre procede en buena parte del umbral de AdaBoost.M1,
+                        que penaliza a BoostAODE en problemas con muchas clases. Los tres datasets se señalaron después de ver los resultados.</p>
+                    <p><strong>Datasets desbalanceados.</strong> La regla del plan selecciona tres de los veinte pares: aquellos en que F1 macro
+                        o el acierto balanceado van en sentido contrario al acierto por más de δ = 0,01. Dos son frente a BoostAODE (el tercero,
+                        <code>volkert</code> frente a A2DE, está en RQ1).</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Par</th><th class="num">Δ acierto</th><th class="num">Δ F1 macro</th><th class="num">Δ acierto balanceado</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>volkert</code>, frente a A2DE</td><td class="num">+0,0412</td><td class="num">+0,0206</td><td class="num">−0,0362</td></tr>
+                            <tr><td><code>jannis</code>, frente a BoostAODE</td><td class="num">+0,0095</td><td class="num">−0,0211</td><td class="num">−0,0307</td></tr>
+                            <tr><td><code>scene</code>, frente a BoostAODE</td><td class="num">−0,0568</td><td class="num">−0,0218</td><td class="num">+0,0819</td></tr>
+                        </tbody></table></div>
+                    <ul>
+                        <li><code>jannis</code>: la diferencia en acierto está dentro del margen. BoostA2DE gana en la segunda clase (recall
+                            +0,094) y pierde en la tercera (−0,153) y en la minoritaria, el 2 % de las instancias, que ninguno de los dos
+                            reconoce (recall 0,088 y 0,012).</li>
+                        <li><code>scene</code>: el caso inverso. BoostAODE acierta más porque se inclina hacia la clase mayoritaria (recall
+                            0,978 en ella y 0,558 en la minoritaria); BoostA2DE queda equilibrado (0,844 y 0,856).</li>
+                    </ul>
+                    <p>Los tres casos no apuntan en una dirección y ninguna conclusión de RQ1 ni de RQ2 cambia. No se afirma que el boosting
+                        perjudique en general a las clases minoritarias: son tres datasets y sin test. El recall por clase está en <a href="replication/expected/posthoc.md">posthoc.md</a>.</p>
                     <p class="evidence">Evidencia: <a href="results.html#pairwise">comparaciones pareadas</a>,
                         <a href="results.html#complementary">medidas complementarias</a>, <a href="results.html#datasets">tabla por dataset</a>.</p>
                 </div>
@@ -267,6 +381,30 @@
                         <li><code>order=rand</code> loses 0.164 in <code>madelon</code>; it wins on 14 datasets and loses on 25.</li>
                         <li>β = 5 beats β = 1 on 23 datasets and loses on 16; in <code>madelon</code> it gains 0.009.</li>
                     </ul>
+                    <p><strong>A2DE as the reference.</strong> The prediction of H5 came from the BoostAODE study, where the ensemble without
+                        weights fell below AODE. On these 38 datasets A2DE is not a reference of that strength: AODE matches or beats it and
+                        BoostAODE beats it. Each variant of the ablation against A2DE:</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Against A2DE (38 datasets)</th><th class="num">mean d</th><th class="num">W/T/L</th><th class="num">p</th><th class="num">Hodges–Lehmann [95 % CI]</th></tr></thead>
+                        <tbody>
+                            <tr><td>AODE</td><td class="num">+0.0027</td><td class="num">25/1/12</td><td class="num">0.208</td><td class="num">+0.0051 [−0.0029, +0.0121]</td></tr>
+                            <tr><td>BoostAODE</td><td class="num">+0.0091</td><td class="num">28/0/10</td><td class="num">0.026</td><td class="num">+0.0122 [+0.0026, +0.0217]</td></tr>
+                            <tr><td>BoostA2DE β = 1 (RQ1, plan)</td><td class="num">+0.0235</td><td class="num">31/0/7</td><td class="num">0.0004</td><td class="num">+0.0197 [+0.0076, +0.0318]</td></tr>
+                            <tr><td>BoostA2DE β = 5</td><td class="num">+0.0199</td><td class="num">28/0/10</td><td class="num">0.0014</td><td class="num">+0.0208 [+0.0090, +0.0327]</td></tr>
+                            <tr><td>BoostA2DE <code>weightless</code> (plan)</td><td class="num">+0.0177</td><td class="num">24/0/14</td><td class="num">0.010</td><td class="num">+0.0119 [+0.0027, +0.0230]</td></tr>
+                            <tr><td>BoostA2DE β = 0</td><td class="num">+0.0130</td><td class="num">24/0/14</td><td class="num">0.014</td><td class="num">+0.0134 [+0.0024, +0.0230]</td></tr>
+                            <tr><td>BoostA2DE <code>order=rand</code></td><td class="num">+0.0031</td><td class="num">25/0/13</td><td class="num">0.161</td><td class="num">+0.0082 [−0.0028, +0.0178]</td></tr>
+                        </tbody></table></div>
+                    <p>The only variant that does not beat A2DE is the one that picks the pairs at random, not the one that removes the weights.
+                        It suggests that, against A2DE, which pairs are chosen matters more than the boosting weights: the opposite of what H5
+                        assumed.</p>
+                    <ul>
+                        <li>One variant giving p &lt; 0.05 against A2DE and another not does not prove that they differ from each other:
+                            <code>order=rand</code> beats A2DE on 25 of 38 datasets, one more than <code>weightless</code>, and its low mean
+                            is pulled by <code>madelon</code>.</li>
+                        <li>Within the ablation no variant differs from β = 1 after Holm, which the plan reads as «the ordering is secondary».
+                            The two readings are not compatible as they stand: this table is a lead for future work, not a conclusion.</li>
+                    </ul>
                     <p class="evidence">Evidence: <a href="ablation.html">ablation</a>.</p>
                 </div>
                 <div class="l-es">
@@ -293,6 +431,30 @@
                             limitada: «no difiere» no es «es igual».</li>
                         <li><code>order=rand</code> pierde 0,164 en <code>madelon</code>; gana en 14 datasets y pierde en 25.</li>
                         <li>β = 5 gana a β = 1 en 23 datasets y pierde en 16; en <code>madelon</code> gana 0,009.</li>
+                    </ul>
+                    <p><strong>A2DE como referencia.</strong> La predicción de H5 venía del estudio de BoostAODE, donde el ensemble sin pesos
+                        cayó por debajo de AODE. En estos 38 datasets A2DE no es una referencia de esa fuerza: AODE lo iguala o supera y
+                        BoostAODE lo supera. Cada variante de la ablación frente a A2DE:</p>
+                    <div class="table-wrapper"><table class="data-table wrap">
+                        <thead><tr><th>Frente a A2DE (38 datasets)</th><th class="num">d media</th><th class="num">V/E/D</th><th class="num">p</th><th class="num">Hodges–Lehmann [IC 95 %]</th></tr></thead>
+                        <tbody>
+                            <tr><td>AODE</td><td class="num">+0,0027</td><td class="num">25/1/12</td><td class="num">0,208</td><td class="num">+0,0051 [−0,0029; +0,0121]</td></tr>
+                            <tr><td>BoostAODE</td><td class="num">+0,0091</td><td class="num">28/0/10</td><td class="num">0,026</td><td class="num">+0,0122 [+0,0026; +0,0217]</td></tr>
+                            <tr><td>BoostA2DE β = 1 (RQ1, plan)</td><td class="num">+0,0235</td><td class="num">31/0/7</td><td class="num">0,0004</td><td class="num">+0,0197 [+0,0076; +0,0318]</td></tr>
+                            <tr><td>BoostA2DE β = 5</td><td class="num">+0,0199</td><td class="num">28/0/10</td><td class="num">0,0014</td><td class="num">+0,0208 [+0,0090; +0,0327]</td></tr>
+                            <tr><td>BoostA2DE <code>weightless</code> (plan)</td><td class="num">+0,0177</td><td class="num">24/0/14</td><td class="num">0,010</td><td class="num">+0,0119 [+0,0027; +0,0230]</td></tr>
+                            <tr><td>BoostA2DE β = 0</td><td class="num">+0,0130</td><td class="num">24/0/14</td><td class="num">0,014</td><td class="num">+0,0134 [+0,0024; +0,0230]</td></tr>
+                            <tr><td>BoostA2DE <code>order=rand</code></td><td class="num">+0,0031</td><td class="num">25/0/13</td><td class="num">0,161</td><td class="num">+0,0082 [−0,0028; +0,0178]</td></tr>
+                        </tbody></table></div>
+                    <p>La única variante que no supera a A2DE es la que elige los pares al azar, no la que quita los pesos. Sugiere que, frente a
+                        A2DE, cuenta más qué pares se eligen que los pesos del boosting: lo contrario de lo que H5 suponía.</p>
+                    <ul>
+                        <li>Que una variante dé p &lt; 0,05 frente a A2DE y otra no, no prueba que difieran entre sí:
+                            <code>order=rand</code> gana a A2DE en 25 de 38 datasets, uno más que <code>weightless</code>, y su media baja la
+                            arrastra <code>madelon</code>.</li>
+                        <li>Dentro de la ablación ninguna variante difiere de β = 1 tras Holm, y el plan lee eso como «la ordenación es
+                            secundaria». Las dos lecturas no son compatibles sin más: esta tabla es una pista para trabajo futuro, no una
+                            conclusión.</li>
                     </ul>
                     <p class="evidence">Evidencia: <a href="ablation.html">ablación</a>.</p>
                 </div>

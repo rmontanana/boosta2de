@@ -38,8 +38,8 @@ js/             theme.js, i18n.js, shell.js (navbar, footer, credits), data.js (
 data/           the four JSON files the pages load (generated; do not edit)
 results/        the 40 result files of the second execution, as written by Platform
 datasets/       metadata of the 40 datasets, provenance.csv, SHA256SUMS
-analysis_lib/   stats.py, the analysis script of the experiment (unmodified copy), and its requirements
-replication/    expected/ (output of the analysis), jobs/ (driver, batches, record, log),
+analysis_lib/   stats.py, the analysis script of the experiment (unmodified copy), posthoc.py (post hoc tables of the Answers page) and the requirements
+replication/    expected/ (output of the analysis and of posthoc.py), samme/ (12 result files of the exploratory SAMME pilot, read by posthoc.py), jobs/ (driver, batches, record, log),
                 scripts/ (dataset download, comparison of results), docs/ (frozen analysis plan, dataset provenance), env.example
 generate_data.py   results/ + datasets/ -> data/, calling the functions of analysis_lib/stats.py
 check_data.py      regenerates data/ and compares it (byte for byte, or value by value with tolerance); compares it with replication/expected/

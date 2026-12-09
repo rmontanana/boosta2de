@@ -10,8 +10,9 @@ i18n.add({
         'rep.f.path': 'Path', 'rep.f.what': 'What it is',
         'rep.f.results': 'The 40 result files of the second execution, as written by Platform',
         'rep.f.datasets': 'Metadata of the 40 datasets, provenance table and SHA-256 of the data files',
-        'rep.f.stats': 'The analysis script of the study, unmodified, and its pinned Python requirements',
-        'rep.f.expected': 'Output of the analysis: report, tables in LaTeX, figures, datos.tsv, resultados.json and the list of input files with their SHA-256',
+        'rep.f.samme': 'Twelve result files of the exploratory SAMME pilot, outside the analysis plan, read by posthoc.py',
+        'rep.f.stats': 'The analysis script of the study, unmodified, the script of the post hoc tables and the pinned Python requirements',
+        'rep.f.expected': 'Output of the analysis: report, tables in LaTeX, figures, datos.tsv, resultados.json, the list of input files with their SHA-256 and the post hoc tables (posthoc.md)',
         'rep.f.jobs': 'Driver of the second execution, lists of datasets of each batch, record of the launches and log of the job',
         'rep.f.scripts': 'Download of the datasets from OpenML, and comparison of new result files and of the output of the analysis with the published ones',
         'rep.f.docs': 'The frozen analysis plan with its amendments, and the provenance and licences of the datasets (in Spanish)',
@@ -39,8 +40,9 @@ i18n.add({
         'rep.f.path': 'Ruta', 'rep.f.what': 'Qué es',
         'rep.f.results': 'Los 40 ficheros de resultados de la segunda ejecución, tal como los escribió Platform',
         'rep.f.datasets': 'Metadatos de los 40 datasets, tabla de procedencia y SHA-256 de los ficheros de datos',
-        'rep.f.stats': 'El script de análisis del estudio, sin modificar, y sus requisitos de Python con versión fijada',
-        'rep.f.expected': 'Salida del análisis: informe, tablas en LaTeX, figuras, datos.tsv, resultados.json y la lista de ficheros de entrada con su SHA-256',
+        'rep.f.samme': 'Doce ficheros de resultados del piloto exploratorio de SAMME, fuera del plan de análisis, que lee posthoc.py',
+        'rep.f.stats': 'El script de análisis del estudio, sin modificar, el de las tablas post hoc y los requisitos de Python con versión fijada',
+        'rep.f.expected': 'Salida del análisis: informe, tablas en LaTeX, figuras, datos.tsv, resultados.json, la lista de ficheros de entrada con su SHA-256 y las tablas post hoc (posthoc.md)',
         'rep.f.jobs': 'Conductor de la segunda ejecución, listas de datasets de cada lote, registro de los lanzamientos y log del trabajo',
         'rep.f.scripts': 'Descarga de los datasets desde OpenML, y comparación de ficheros de resultados nuevos y de la salida del análisis con los publicados',
         'rep.f.docs': 'El plan de análisis congelado con sus enmiendas, y la procedencia y licencias de los datasets',
@@ -77,7 +79,7 @@ function renderReplicate() {
         .map(id => `<a href="#${id}">${RT('rep.toc.' + id)}</a>`).join('');
 
     document.getElementById('rep-files').innerHTML = rtbl([[RT('rep.f.path')], [RT('rep.f.what')]], [
-        ['results/', 'results'], ['datasets/', 'datasets'], ['analysis_lib/stats.py, requirements.txt', 'stats'], ['replication/expected/', 'expected'],
+        ['results/', 'results'], ['datasets/', 'datasets'], ['analysis_lib/stats.py, posthoc.py, requirements.txt', 'stats'], ['replication/expected/', 'expected'], ['replication/samme/', 'samme'],
         ['replication/jobs/', 'jobs'], ['replication/scripts/', 'scripts'], ['replication/docs/', 'docs'], ['replication/env.example', 'env'],
         ['generate_data.py, check_data.py', 'web']
     ].map(([p, k]) => `<tr><td><code>${p}</code></td><td>${RT('rep.f.' + k)}</td></tr>`), 'wrap');

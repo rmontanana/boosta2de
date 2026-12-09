@@ -136,6 +136,8 @@ html[lang="es"] .l-en, html[lang="en"] .l-es { display: none !important; }
 .prose ul { list-style: disc; }
 .prose .data-table td, .prose .data-table th { white-space: nowrap; }
 .prose .data-table.wrap td { white-space: normal; }
+.prose .data-table.wrap th { white-space: normal; }
+.prose .data-table.wrap td.num { white-space: nowrap; }
 .level-grid { display: grid; gap: var(--spacing-md); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: var(--spacing-lg); }
 .level-grid .link-card h3 { font-size: var(--font-size-base); }
 
